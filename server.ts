@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import { getQuestionsByDevice } from './src/data/quizzes/index.ts';
 import { getDeviceById } from './src/data/devices/index.ts';
@@ -80,7 +79,9 @@ interface SessionEntry {
 }
 
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.resolve('/tmp', 'meddevice-academy-data')
+  : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'academy-store.json');
 const SESSION_COOKIE_NAME = 'mda_session';
 const CSRF_HEADER_NAME = 'x-requested-with';
@@ -258,10 +259,14 @@ function loadStore(): StoreFile {
 }
 
 function saveStore(storeData: StoreFile): void {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tempPath = `${STORE_PATH}.tmp`;
-  fs.writeFileSync(tempPath, JSON.stringify(storeData, null, 2), { encoding: 'utf-8', mode: 0o600 });
-  fs.renameSync(tempPath, STORE_PATH);
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tempPath = `${STORE_PATH}.tmp`;
+    fs.writeFileSync(tempPath, JSON.stringify(storeData, null, 2), { encoding: 'utf-8', mode: 0o600 });
+    fs.renameSync(tempPath, STORE_PATH);
+  } catch (err) {
+    console.error('Failed to persist academy store:', err);
+  }
 }
 
 let store: StoreFile = loadStore();
@@ -635,7 +640,7 @@ function getAiClient(): GoogleGenAI | null {
   });
 }
 
-async function startServer(): Promise<void> {
+export function createApiApp(): express.Express {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '512kb' }));
@@ -1957,9 +1962,30 @@ async function startServer(): Promise<void> {
     });
   });
 
+  // Always return JSON for unmatched API routes or unexpected API errors
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
+  app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+    if (req.path.startsWith('/api')) {
+      console.error('API error:', err);
+      res.status(500).json({ error: 'Internal server error.' });
+      return;
+    }
+    next(err);
+  });
+
+  return app;
+}
+
+async function startServer(): Promise<void> {
+  const app = createApiApp();
+
   // ---- Frontend Serving ----
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -1978,7 +2004,12 @@ async function startServer(): Promise<void> {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Server startup failed:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Server startup failed:', err);
+    process.exit(1);
+  });
+}
+
+const appInstance = process.env.VERCEL ? createApiApp() : undefined;
+export default appInstance;

@@ -164,37 +164,59 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       student.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL,
   );
 
-  const login = useCallback(async (email: string, password: string) => {
+  const safeReadJson = useCallback(async <T,>(res: Response): Promise<T | null> => {
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return null;
+    }
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
-        },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = (await res.json()) as {
-        token?: string;
-        student?: StudentProfile;
-        progress?: StudentProgressState;
-        error?: string;
-      };
-      if (!res.ok || !data.student) {
-        return { ok: false, error: data.error || 'Unable to sign in.' };
-      }
-      setToken(data.token ?? null);
-      setStudent(data.student);
-      setProgress({
-        ...EMPTY_PROGRESS,
-        ...(data.progress ?? {}),
-      });
-      return { ok: true };
+      return (await res.json()) as T;
     } catch {
-      return { ok: false, error: 'Network error. Please try again.' };
+      return null;
     }
   }, []);
+
+  const login = useCallback(
+    async (email: string, password: string) => {
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
+          },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await safeReadJson<{
+          token?: string;
+          student?: StudentProfile;
+          progress?: StudentProgressState;
+          error?: string;
+        }>(res);
+        if (!res.ok || !data?.student) {
+          return {
+            ok: false,
+            error:
+              data?.error ||
+              (data === null
+                ? `Server error (${res.status}). API endpoint unavailable.`
+                : 'Unable to sign in.'),
+          };
+        }
+        setToken(data.token ?? null);
+        setStudent(data.student);
+        setProgress({
+          ...EMPTY_PROGRESS,
+          ...(data.progress ?? {}),
+        });
+        return { ok: true };
+      } catch {
+        return { ok: false, error: 'Network error. Please try again.' };
+      }
+    },
+    [safeReadJson],
+  );
 
   const register = useCallback(
     async (payload: {
@@ -214,14 +236,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           },
           body: JSON.stringify(payload),
         });
-        const data = (await res.json()) as {
+        const data = await safeReadJson<{
           token?: string;
           student?: StudentProfile;
           progress?: StudentProgressState;
           error?: string;
-        };
-        if (!res.ok || !data.student) {
-          return { ok: false, error: data.error || 'Unable to create account.' };
+        }>(res);
+        if (!res.ok || !data?.student) {
+          return {
+            ok: false,
+            error:
+              data?.error ||
+              (data === null
+                ? `Server error (${res.status}). API endpoint unavailable.`
+                : 'Unable to create account.'),
+          };
         }
         setToken(data.token ?? null);
         setStudent(data.student);
@@ -234,7 +263,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: 'Network error. Please try again.' };
       }
     },
-    [],
+    [safeReadJson],
   );
 
   const updateProfile = useCallback(
@@ -247,9 +276,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           headers: authHeaders(token),
           body: JSON.stringify(payload),
         });
-        const data = (await res.json()) as { student?: StudentProfile; error?: string };
-        if (!res.ok || !data.student) {
-          return { ok: false, error: data.error || 'Unable to update profile.' };
+        const data = await safeReadJson<{ student?: StudentProfile; error?: string }>(res);
+        if (!res.ok || !data?.student) {
+          return {
+            ok: false,
+            error:
+              data?.error ||
+              (data === null
+                ? `Server error (${res.status}). API endpoint unavailable.`
+                : 'Unable to update profile.'),
+          };
         }
         setStudent(data.student);
         return { ok: true };
@@ -257,7 +293,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: 'Network error updating profile.' };
       }
     },
-    [authHeaders, isAuthenticated, token],
+    [authHeaders, isAuthenticated, safeReadJson, token],
   );
 
   const logout = useCallback(async () => {
