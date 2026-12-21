@@ -53,7 +53,7 @@ begin
   where id = new.id;
 
   -- Never allow any account other than youceffares600@gmail.com to hold role = 'admin'
-  if new.role = 'admin' and user_email <> 'youceffares600@gmail.com' then
+  if new.role = 'admin' and coalesce(user_email, '') <> 'youceffares600@gmail.com' then
     raise exception 'Unauthorized role assignment: only the designated administrator account may hold admin privileges.';
   end if;
 
@@ -62,13 +62,13 @@ begin
     if current_setting('role', true) in ('authenticated', 'anon') and not public.is_admin() then
       raise exception 'Permission denied: users cannot change account roles.';
     end if;
-    if user_email <> 'youceffares600@gmail.com' and new.role = 'admin' then
+    if coalesce(user_email, '') <> 'youceffares600@gmail.com' and new.role = 'admin' then
       raise exception 'Unauthorized role escalation blocked.';
     end if;
   end if;
 
   -- Default non-admin inserts safely to 'student'
-  if tg_op = 'INSERT' and user_email <> 'youceffares600@gmail.com' then
+  if tg_op = 'INSERT' and coalesce(user_email, '') <> 'youceffares600@gmail.com' then
     new.role := 'student';
   end if;
 
