@@ -1,7 +1,7 @@
 import type { QuizQuestion } from '../../types/academy.ts';
 
 export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
-  // ===================== 6. PATIENT MONITOR (10 questions) =====================
+  // ===================== 6. PATIENT MONITOR (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'mon-1',
     deviceId: 'monitor',
@@ -10,17 +10,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle couleur d’alarme désigne une urgence vitale de haute priorité selon la norme IEC 60601-1-8 ?',
       ar: 'أي لون إنذار يشير إلى خطر حيوي عالي الأولوية وفق المعيار IEC 60601-1-8؟',
+      en: 'Which alarm color denotes a high-priority life-threatening emergency under IEC 60601-1-8?',
     },
     options: [
-      { fr: 'Rouge', ar: 'أحمر' },
-      { fr: 'Vert', ar: 'أخضر' },
-      { fr: 'Bleu / Cyan', ar: 'أزرق / سماوي' },
-      { fr: 'Blanc', ar: 'أبيض' },
+      { fr: 'Rouge', ar: 'أحمر', en: 'Red' },
+      { fr: 'Vert', ar: 'أخضر', en: 'Green' },
+      { fr: 'Bleu / Cyan', ar: 'أزرق / سماوي', en: 'Blue / Cyan' },
+      { fr: 'Blanc', ar: 'أبيض', en: 'White' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La norme IEC 60601-1-8 réserve le rouge aux alarmes de haute priorité (ex : asystolie, apnée), le jaune à la priorité moyenne et le cyan/bleu aux alertes techniques ou basses.',
       ar: 'يخصص المعيار اللون الأحمر للخطر الحيوي العاجل، والأصفر للمتوسط، والسماوي للتنبيهات التقنية.',
+      en: 'IEC 60601-1-8 assigns red to high priority (e.g., asystole, apnea), yellow to medium priority, and cyan/blue to low or technical alerts.',
     },
   },
   {
@@ -31,17 +33,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Comment un moniteur patient mesure-t-il généralement la fréquence respiratoire sans capteur nasal ?',
       ar: 'كيف يقيس جهاز المراقبة معدل التنفس عادةً بدون حساس أنفي؟',
+      en: 'How does a bedside patient monitor commonly measure respiration rate without a nasal cannula?',
     },
     options: [
-      { fr: 'Par variation d’impédance thoracique entre les électrodes ECG', ar: 'عبر تغير معاوقة الصدر الكهربائية بين أقطاب ECG' },
-      { fr: 'Par la température du brassard NIBP', ar: 'عبر حرارة كفة الضغط' },
-      { fr: 'Par le capteur SpO2 seul', ar: 'عبر حساس SpO2 فقط' },
-      { fr: 'Par ultrasons abdominaux', ar: 'بالموجات فوق الصوتية' },
+      { fr: 'Par variation d’impédance thoracique entre les électrodes ECG', ar: 'عبر تغير معاوقة الصدر الكهربائية بين أقطاب ECG', en: 'By thoracic impedance changes across ECG electrodes' },
+      { fr: 'Par la température du brassard NIBP', ar: 'عبر حرارة كفة الضغط', en: 'By NIBP cuff temperature' },
+      { fr: 'Par le capteur SpO2 seul', ar: 'عبر حساس SpO2 فقط', en: 'By the SpO2 clip alone' },
+      { fr: 'Par ultrasons abdominaux', ar: 'بالموجات فوق الصوتية', en: 'By abdominal ultrasound' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’inspiration augmente le volume d’air dans le thorax, faisant varier l’impédance mesurée par un très faible courant haute fréquence sur les câbles ECG.',
       ar: 'يغير دخول الهواء أثناء الشهيق المعاوقة الكهربائية للصدر مما يسمح بحساب معدل التنفس.',
+      en: 'Air filling the lungs changes chest impedance, sensed using a tiny high-frequency current over the ECG lead wires.',
     },
   },
   {
@@ -52,15 +56,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Il est recommandé de sélectionner correctement le profil patient (Adulte, Pédiatrique, Néonatal) avant de lancer une mesure NIBP.',
       ar: 'يجب اختيار فئة المريض (بالغ، طفل، حديث ولادة) قبل بدء قياس ضغط الدم على جهاز المراقبة.',
+      en: 'The correct patient profile (Adult, Pediatric, Neonatal) must be selected before starting an NIBP measurement.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : le mode néonatal limite drastiquement la pression maximale de gonflage pour éviter toute lésion vasculaire chez le nouveau-né.',
       ar: 'صحيح: وضع حديثي الولادة يخفض الضغط الأقصى للكفة لحماية الرضيع.',
+      en: 'True: neonatal mode strictly caps maximum cuff inflation pressure to protect delicate infant vessels.',
     },
   },
   {
@@ -71,17 +77,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'À quoi sert la batterie interne d’un moniteur patient multiparamétrique ?',
       ar: 'ما أهمية البطارية الداخلية في جهاز مراقبة العلامات الحيوية؟',
+      en: 'What is the purpose of the internal backup battery in a multiparameter patient monitor?',
     },
     options: [
-      { fr: 'Assurer la surveillance continue lors des coupures secteur et transports', ar: 'استمرار المراقبة عند انقطاع الكهرباء وأثناء نقل المريض' },
-      { fr: 'Refroidir la salle de soins', ar: 'تبريد الغرفة' },
-      { fr: 'Augmenter la tension du réseau électrique', ar: 'رفع جهد الشبكة' },
-      { fr: 'Remplacer le câble ECG', ar: 'الاستغناء عن كابل ECG' },
+      { fr: 'Assurer la surveillance continue lors des coupures secteur et transports', ar: 'استمرار المراقبة عند انقطاع الكهرباء وأثناء نقل المريض', en: 'Maintain continuous monitoring during power loss and patient transport' },
+      { fr: 'Refroidir la salle de soins', ar: 'تبريد الغرفة', en: 'Cool the ICU room' },
+      { fr: 'Augmenter la tension du réseau électrique', ar: 'رفع جهد الشبكة', en: 'Boost wall mains voltage' },
+      { fr: 'Remplacer le câble ECG', ar: 'الاستغناء عن كابل ECG', en: 'Replace the ECG trunk cable' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Une autonomie minimale (souvent ≥ 2 h) protège le patient pendant les déplacements vers le bloc ou l’imagerie.',
       ar: 'تؤمن استمرارية رصد العلامات الحيوية أثناء نقل المريض أو انقطاع التيار.',
+      en: 'Minimum battery autonomy (typically ≥ 2 hours) ensures uninterrupted monitoring during transfers and outages.',
     },
   },
   {
@@ -92,17 +100,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel phénomène survient lorsque trop de fausses alarmes amènent le personnel à moins réagir aux vraies alertes ?',
       ar: 'ما الظاهرة التي تحدث عندما تؤدي كثرة الإنذارات الكاذبة إلى ضعف استجابة الفريق الطبي؟',
+      en: 'Which safety hazard happens when excessive false alarms desensitize staff to true alerts?',
     },
     options: [
-      { fr: 'La fatigue d’alarme (Alarm fatigue)', ar: 'إرهاق الإنذارات (Alarm fatigue)' },
-      { fr: 'L’effet projectile', ar: 'تأثير المقذوف' },
-      { fr: 'Le quench magnétique', ar: 'الإخماد المغناطيسي' },
-      { fr: 'L’effet Doppler', ar: 'تأثير دوبلر' },
+      { fr: 'La fatigue d’alarme (Alarm fatigue)', ar: 'إرهاق الإنذارات (Alarm fatigue)', en: 'Alarm fatigue' },
+      { fr: 'L’effet projectile', ar: 'تأثير المقذوف', en: 'Projectile effect' },
+      { fr: 'Le quench magnétique', ar: 'الإخماد المغناطيسي', en: 'Magnet quench' },
+      { fr: 'L’effet Doppler', ar: 'تأثير دوبلر', en: 'Doppler shift' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Un réglage individualisé des seuils et une bonne pose des capteurs réduisent la fatigue d’alarme et améliorent la sécurité patient.',
       ar: 'يقلل ضبط العتبات المناسبة وجودة تثبيت الحساسات من هذه الظاهرة الخطيرة.',
+      en: 'Tailored alarm limits and proper electrode/sensor placement reduce alarm fatigue and improve clinical response.',
     },
   },
   {
@@ -113,15 +123,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'La capnographie (EtCO2) mesure la concentration de dioxyde de carbone en fin d’expiration.',
       ar: 'يقيس جهاز الكابنوغرافيا (EtCO2) تركيز ثاني أكسيد الكربون في نهاية الزفير.',
+      en: 'Capnography (EtCO2) measures carbon dioxide concentration at the end of expiration.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : l’EtCO2 confirme l’intubation trachéale et évalue l’efficacité de la ventilation alvéolaire.',
       ar: 'صحيح: يؤكد موضع أنبوب التنفس ويقيم كفاءة التهوية.',
+      en: 'True: EtCO2 confirms endotracheal tube placement and assesses alveolar ventilation.',
     },
   },
   {
@@ -132,17 +144,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel appareil utilise-t-on en maintenance biomédicale pour vérifier simultanément ECG, SpO2, NIBP et température ?',
       ar: 'ما الجهاز المستخدم في الصيانة الطبية الحيوية لفحص القنوات الحيوية مجتمعةً؟',
+      en: 'Which test instrument verifies ECG, SpO2, NIBP, and temperature channels during biomedical maintenance?',
     },
     options: [
-      { fr: 'Un simulateur patient multiparamétrique', ar: 'محاكي المريض متعدد المعلمات' },
-      { fr: 'Un autoclave vapeur', ar: 'جهاز أوتوكلاف' },
-      { fr: 'Une centrifugeuse', ar: 'جهاز طرد مركزي' },
-      { fr: 'Un bistouri électrique', ar: 'مشرط كهربائي' },
+      { fr: 'Un simulateur patient multiparamétrique', ar: 'محاكي المريض متعدد المعلمات', en: 'A multiparameter patient simulator' },
+      { fr: 'Un autoclave vapeur', ar: 'جهاز أوتوكلاف', en: 'A steam autoclave' },
+      { fr: 'Une centrifugeuse', ar: 'جهاز طرد مركزي', en: 'A centrifuge' },
+      { fr: 'Un bistouri électrique', ar: 'مشرط كهربائي', en: 'An electrosurgical unit' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le simulateur génère des signaux physiologiques étalonnés permettant de valider la précision de chaque module.',
       ar: 'يولد المحاكي إشارات فسيولوجية معايرة للتحقق من دقة كل وحدة قياس.',
+      en: 'A calibrated patient simulator injects reference physiological signals to verify accuracy across modules.',
     },
   },
   {
@@ -153,17 +167,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Une alarme technique (couleur cyan) signale généralement :',
       ar: 'يشير الإنذار التقني (اللون السماوي) عادةً إلى:',
+      en: 'A cyan technical alarm on a patient monitor typically indicates:',
     },
     options: [
-      { fr: 'Un capteur débranché ou un défaut de signal', ar: 'انفصال حساس أو ضعف في الإشارة' },
-      { fr: 'Une fibrillation ventriculaire immédiate', ar: 'رجفان بطيني فوري' },
-      { fr: 'Un quench de l’IRM', ar: 'إخماد مغناطيس الرنين' },
-      { fr: 'Une stérilisation terminée', ar: 'انتهاء التعقيم' },
+      { fr: 'Un capteur débranché ou un défaut de signal', ar: 'انفصال حساس أو ضعف في الإشارة', en: 'A disconnected sensor or signal quality issue' },
+      { fr: 'Une fibrillation ventriculaire immédiate', ar: 'رجفان بطيني فوري', en: 'Immediate ventricular fibrillation' },
+      { fr: 'Un quench de l’IRM', ar: 'إخماد مغناطيس الرنين', en: 'An MRI quench' },
+      { fr: 'Une stérilisation terminée', ar: 'انتهاء التعقيم', en: 'Completed sterilization' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les alarmes techniques attirent l’attention sur l’équipement ou le capteur avant de compromettre la surveillance.',
       ar: 'تنبه الإنذارات التقنية الطاقم إلى مشكلة في الحساس أو التوصيل.',
+      en: 'Technical alerts warn staff about leads-off, probe faults, or low battery before monitoring is lost.',
     },
   },
   {
@@ -174,15 +190,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'La désactivation permanente des alarmes vitales d’un moniteur en soins intensifs est une pratique sûre.',
       ar: 'يُعد تعطيل الإنذارات الحيوية نهائياً في العناية المركزة ممارسة آمنة.',
+      en: 'Permanently silencing critical alarms on an ICU monitor is a safe routine practice.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 1,
     explanation: {
       fr: 'Faux : seule une mise en pause temporaire (audio paused) durant les soins est autorisée.',
       ar: 'خطأ: يُسمح فقط بكتم مؤقت للصوت أثناء التعامل المباشر مع المريض.',
+      en: 'False: only a temporary audio pause during bedside care is permitted; alarms must never be permanently disabled.',
     },
   },
   {
@@ -193,21 +211,67 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel standard de communication hospitalier permet souvent d’envoyer les constantes vers le dossier patient informatisé ?',
       ar: 'أي معيار اتصال استشفائي يُستخدم غالباً لإرسال المؤشرات الحيوية إلى ملف المريض الإلكتروني؟',
+      en: 'Which healthcare interoperability standard commonly sends vital signs to electronic health records?',
     },
     options: [
-      { fr: 'HL7', ar: 'HL7' },
-      { fr: 'Bowie-Dick', ar: 'Bowie-Dick' },
-      { fr: 'PZT', ar: 'PZT' },
-      { fr: 'PEEP', ar: 'PEEP' },
+      { fr: 'HL7', ar: 'HL7', en: 'HL7' },
+      { fr: 'Bowie-Dick', ar: 'Bowie-Dick', en: 'Bowie-Dick' },
+      { fr: 'PZT', ar: 'PZT', en: 'PZT' },
+      { fr: 'PEEP', ar: 'PEEP', en: 'PEEP' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'HL7 (Health Level 7) structure l’échange des données cliniques entre moniteurs, centrales et dossiers patients.',
       ar: 'يوحد معيار HL7 تبادل البيانات السريرية بين أجهزة المراقبة ونظام المستشفى.',
+      en: 'HL7 (Health Level 7) structures clinical messaging between bedside monitors, central stations, and EHRs.',
+    },
+  },
+  {
+    id: 'mon-11',
+    deviceId: 'monitor',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Lors d’une mesure de pression artérielle invasive (IBP), où doit impérativement être positionné et mis à zéro le capteur ?',
+      ar: 'أين يجب وضع وتصفير حساس ضغط الدم الغازي (IBP) بالنسبة للمريض؟',
+      en: 'Where must an invasive blood pressure (IBP) transducer be leveled and zeroed?',
+    },
+    options: [
+      { fr: 'Au niveau de l’axe phlébostatique (oreillette droite)', ar: 'عند مستوى المحور الوريدي (الأذين الأيمن)', en: 'At the phlebostatic axis (level of the right atrium)' },
+      { fr: 'Au niveau des chevilles', ar: 'عند مستوى الكاحلين', en: 'At ankle level' },
+      { fr: 'Directement au plafond', ar: 'قرب السقف', en: 'Near the ceiling' },
+      { fr: 'Sur le sol à côté du lit', ar: 'على الأرض بجانب السرير', en: 'On the floor beside the bed' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Un décalage vertical du capteur introduit une erreur hydrostatique d’environ 0,77 mmHg par centimètre d’erreur.',
+      ar: 'يسبب أي فرق ارتفاع خطأ هيدروستاتيكياً قدره نحو 0.77 ملم زئبق لكل سنتيمتر.',
+      en: 'Each centimeter of height mismatch introduces ~0.77 mmHg of hydrostatic pressure error.',
+    },
+  },
+  {
+    id: 'mon-12',
+    deviceId: 'monitor',
+    kind: 'tf',
+    difficulty: 'hard',
+    question: {
+      fr: 'Les alarmes de priorité moyenne (jaunes) doivent avoir une cadence sonore différente des alarmes de haute priorité (rouges).',
+      ar: 'يجب أن تختلف نغمة وإيقاع الإنذار المتوسط (الأصفر) عن الإنذار العالي الأولوية (الأحمر).',
+      en: 'Medium-priority (yellow) alarms must use a distinct audible pattern from high-priority (red) alarms.',
+    },
+    options: [
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Vrai : la norme IEC 60601-1-8 impose des motifs acoustiques distincts (burst de 3 sons en moyen vs 5+5 sons en haute priorité).',
+      ar: 'صحيح: يفرض المعيار تمييزاً صوتياً وبصرياً واضحاً لكل مستوى خطورة.',
+      en: 'True: IEC 60601-1-8 mandates distinct audible bursts (3 pulses for medium vs 10-pulse pattern for high priority).',
     },
   },
 
-  // ===================== 7. DEFIBRILLATOR (10 questions) =====================
+  // ===================== 7. DEFIBRILLATOR (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'def-1',
     deviceId: 'defibrillator',
@@ -216,17 +280,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle est l’unité de mesure de l’énergie électrique délivrée par un défibrillateur ?',
       ar: 'ما هي وحدة قياس الطاقة الكهربائية التي يطلقها مزيل الرجفان القلبي؟',
+      en: 'What unit measures the electrical energy delivered by a defibrillator?',
     },
     options: [
-      { fr: 'Le joule (J)', ar: 'الجول (J)' },
-      { fr: 'Le Tesla (T)', ar: 'التسلا (T)' },
-      { fr: 'Le millimètre de mercure (mmHg)', ar: 'ملم زئبق (mmHg)' },
-      { fr: 'Le hertz (Hz)', ar: 'الهرتز (Hz)' },
+      { fr: 'Le joule (J)', ar: 'الجول (J)', en: 'Joule (J)' },
+      { fr: 'Le Tesla (T)', ar: 'التسلا (T)', en: 'Tesla (T)' },
+      { fr: 'Le millimètre de mercure (mmHg)', ar: 'ملم زئبق (mmHg)', en: 'Millimeter of mercury (mmHg)' },
+      { fr: 'Le hertz (Hz)', ar: 'الهرتز (Hz)', en: 'Hertz (Hz)' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’énergie stockée dans le condensateur HT s’exprime en joules (E = ½·C·V²), typiquement 120 à 200 J en biphasique.',
       ar: 'تقاس الطاقة المخزنة بالجول، وتكون عادة بين 120 و200 جول للموجة ثنائية الطور.',
+      en: 'Energy stored in the high-voltage capacitor is measured in joules (typical biphasic range: 120–200 J).',
     },
   },
   {
@@ -237,17 +303,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Sur quelle onde ECG se synchronise un défibrillateur en mode cardioversion synchrone ?',
       ar: 'على أي موجة في تخطيط القلب يتزامن مزيل الرجفان في وضع التقويم المتزامن؟',
+      en: 'On which ECG wave does a defibrillator synchronize during synchronized cardioversion?',
     },
     options: [
-      { fr: 'L’onde R du complexe QRS', ar: 'موجة R من مركب QRS' },
-      { fr: 'L’onde T', ar: 'موجة T' },
-      { fr: 'La ligne isoélectrique', ar: 'خط الأساس المستوي' },
-      { fr: 'L’onde P uniquement', ar: 'موجة P فقط' },
+      { fr: 'L’onde R du complexe QRS', ar: 'موجة R من مركب QRS', en: 'The R wave of the QRS complex' },
+      { fr: 'L’onde T', ar: 'موجة T', en: 'The T wave' },
+      { fr: 'La ligne isoélectrique', ar: 'خط الأساس المستوي', en: 'The isoelectric baseline' },
+      { fr: 'L’onde P uniquement', ar: 'موجة P فقط', en: 'The P wave only' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Synchroniser sur l’onde R évite de choquer durant la période vulnérable (onde T), ce qui risquerait de déclencher une fibrillation ventriculaire.',
       ar: 'يتجنب التزامن مع موجة R إطلاق الصدمة أثناء موجة T الحساسة التي قد تسبب رجفاناً بطينياً.',
+      en: 'Syncing on the R wave avoids shocking during the vulnerable T wave period, which could induce ventricular fibrillation.',
     },
   },
   {
@@ -258,15 +326,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'La défibrillation est le traitement de référence de l’asystolie (ligne plate cardiaque).',
       ar: 'إزالة الرجفان هو العلاج القياسي لتوقف القلب الكامل (خط مستوٍ بدون نشاط كهربائي).',
+      en: 'Defibrillation is the standard shockable treatment for asystole (flatline).',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 1,
     explanation: {
       fr: 'Faux : l’asystolie n’est pas un rythme choquable ; elle nécessite RCP et adrénaline. Seules la FV et la TV sans pouls sont choquables.',
       ar: 'خطأ: الخط المستوي غير قابل للصدمة؛ فقط الرجفان البطيني والتسارع البطيني بدون نبض قابلان للصدمة.',
+      en: 'False: asystole is non-shockable. Only ventricular fibrillation (VF) and pulseless ventricular tachycardia (pVT) are shockable.',
     },
   },
   {
@@ -277,17 +347,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel avantage principal offre une onde biphasique par rapport à une onde monophasique ?',
       ar: 'ما الميزة الرئيسية للموجة ثنائية الطور مقارنة بأحادية الطور؟',
+      en: 'What is the main advantage of a biphasic waveform over a monophasic waveform?',
     },
     options: [
-      { fr: 'Efficacité équivalente ou supérieure à plus faible énergie', ar: 'فعالية أعلى بطاقة كهربائية أقل' },
-      { fr: 'Aucun besoin de batterie', ar: 'لا تحتاج إلى بطارية' },
-      { fr: 'Mesure directe des Unités Hounsfield', ar: 'قياس وحدات هاونسفيلد' },
-      { fr: 'Charge du condensateur en 5 minutes', ar: 'شحن المكثف خلال 5 دقائق' },
+      { fr: 'Efficacité équivalente ou supérieure à plus faible énergie', ar: 'فعالية أعلى بطاقة كهربائية أقل', en: 'Equal or higher efficacy at lower delivered energy' },
+      { fr: 'Aucun besoin de batterie', ar: 'لا تحتاج إلى بطارية', en: 'Requires no battery' },
+      { fr: 'Mesure directe des Unités Hounsfield', ar: 'قياس وحدات هاونسفيلد', en: 'Measures Hounsfield Units directly' },
+      { fr: 'Charge du condensateur en 5 minutes', ar: 'شحن المكثف خلال 5 دقائق', en: '5-minute capacitor charge time' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’inversion de polarité réduit le seuil de défibrillation (120–200 J vs 360 J) et limite les lésions myocardiques.',
       ar: 'تقلل الموجة ثنائية الطور الطاقة المطلوبة وتحد من الأذى القلبي والحروق الجلدية.',
+      en: 'Polarity reversal lowers defibrillation energy requirements (120–200 J vs 360 J) and reduces myocardial injury.',
     },
   },
   {
@@ -298,17 +370,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle charge standard simule l’impédance thoracique du patient lors de la calibration d’un défibrillateur ?',
       ar: 'ما قيمة المقاومة القياسية المستخدمة لمحاكاة الصدر عند معايرة مزيل الرجفان؟',
+      en: 'What standard test load resistance simulates chest impedance during defibrillator energy verification?',
     },
     options: [
-      { fr: '50 Ω', ar: '50 أوم' },
-      { fr: '10 MΩ', ar: '10 ميغاأوم' },
-      { fr: '500 kΩ', ar: '500 كيلو أوم' },
-      { fr: '1 Ω', ar: '1 أوم' },
+      { fr: '50 Ω', ar: '50 أوم', en: '50 Ω' },
+      { fr: '10 MΩ', ar: '10 ميغاأوم', en: '10 MΩ' },
+      { fr: '500 kΩ', ar: '500 كيلو أوم', en: '500 kΩ' },
+      { fr: '1 Ω', ar: '1 أوم', en: '1 Ω' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Selon la norme IEC 60601-2-4, la mesure d’énergie de référence s’effectue sur une résistance de charge de 50 Ω (tolérance ±15 %).',
       ar: 'وفق معيار IEC 60601-2-4 تُقاس الطاقة المرجعية على حمل 50 أوم بتفاوت مسموح ±15%.',
+      en: 'Under IEC 60601-2-4, reference energy calibration is performed into a 50 Ω test load (±15% tolerance).',
     },
   },
   {
@@ -319,15 +393,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Avant de délivrer le choc, il faut éloigner les sources d’oxygène libre à plus d’un mètre du thorax.',
       ar: 'قبل إطلاق الصدمة الكهربائية، يجب إبعاد مصادر الأكسجين الحر عن صدر المريض.',
+      en: 'Before shocking, free-flowing oxygen sources must be moved well away from the chest.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : une étincelle en atmosphère enrichie en oxygène peut déclencher un incendie immédiat.',
       ar: 'صحيح: قد تتسبب الشرارة الكهربائية بوجود أكسجين مركز في اشتعال فوري.',
+      en: 'True: an electrical arc in an oxygen-enriched environment can ignite an immediate fire.',
     },
   },
   {
@@ -338,17 +414,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel élément doit être vérifié régulièrement sur un DSA/AED en libre accès ?',
       ar: 'ما العنصر الأساسي الواجب فحصه دورياً في جهاز مزيل الرجفان الآلي؟',
+      en: 'Which routine check is essential on a public-access AED?',
     },
     options: [
-      { fr: 'Le voyant d’autotest et la date de péremption des électrodes/batterie', ar: 'مؤشر الفحص الذاتي وتاريخ صلاحية الأقطاب والبطارية' },
-      { fr: 'Le niveau de dialysat', ar: 'مستوى محلول الديلزة' },
-      { fr: 'Le filtre HEPA respiratoire', ar: 'فلتر التنفس HEPA' },
-      { fr: 'La lampe halogène', ar: 'المصباح الهالوجيني' },
+      { fr: 'Le voyant d’autotest et la date de péremption des électrodes/batterie', ar: 'مؤشر الفحص الذاتي وتاريخ صلاحية الأقطاب والبطارية', en: 'Readiness indicator and pad/battery expiration dates' },
+      { fr: 'Le niveau de dialysat', ar: 'مستوى محلول الديلزة', en: 'Dialysate level' },
+      { fr: 'Le filtre HEPA respiratoire', ar: 'فلتر التنفس HEPA', en: 'Breathing HEPA filter' },
+      { fr: 'La lampe halogène', ar: 'المصباح الهالوجيني', en: 'Halogen bulb' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Un gel sec ou une batterie expirée empêche la délivrance du choc en situation critique.',
       ar: 'جفاف جل الأقطاب أو انتهاء البطارية يعطل عمل الجهاز لحظة الطوارئ.',
+      en: 'Dried-out electrode gel or an expired battery can prevent shock delivery during a cardiac emergency.',
     },
   },
   {
@@ -359,17 +437,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle formule exprime l’énergie stockée dans le condensateur haute tension ?',
       ar: 'أي معادلة تعبّر عن الطاقة المخزنة داخل المكثف عالي الجهد؟',
+      en: 'Which equation expresses the energy stored in a high-voltage defibrillator capacitor?',
     },
     options: [
-      { fr: 'E = ½ · C · V²', ar: 'E = ½ · C · V²' },
-      { fr: 'A = ε · c · l', ar: 'A = ε · c · l' },
-      { fr: 'd = c · t / 2', ar: 'd = c · t / 2' },
-      { fr: 'PAM = (PAS + 2·PAD) / 3', ar: 'PAM = (PAS + 2·PAD) / 3' },
+      { fr: 'E = ½ · C · V²', ar: 'E = ½ · C · V²', en: 'E = ½ · C · V²' },
+      { fr: 'A = ε · c · l', ar: 'A = ε · c · l', en: 'A = ε · c · l' },
+      { fr: 'd = c · t / 2', ar: 'd = c · t / 2', en: 'd = c · t / 2' },
+      { fr: 'PAM = (PAS + 2·PAD) / 3', ar: 'PAM = (PAS + 2·PAD) / 3', en: 'MAP = (SBP + 2·DBP) / 3' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’énergie électrique dépend de la capacité C (en farads) et du carré de la tension V (en volts).',
       ar: 'تعتمد الطاقة المخزنة على سعة المكثف ومربع الجهد الكهربائي.',
+      en: 'Stored electrical energy grows linearly with capacitance C (farads) and quadratically with voltage V (volts).',
     },
   },
   {
@@ -380,17 +460,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Que faire si le condensateur est chargé mais que le médecin décide finalement de ne pas choquer ?',
       ar: 'ماذا يجب فعله إذا شُحن المكثف ثم تقرر عدم إطلاق الصدمة؟',
+      en: 'What is the safe action if the capacitor is charged but the shock is aborted?',
     },
     options: [
-      { fr: 'Activer la décharge interne sécurisée (désarmement)', ar: 'تفعيل التفريغ الداخلي الآمن للجهاز' },
-      { fr: 'Décharger les palettes en l’air', ar: 'تفريغ المجاديف في الهواء' },
-      { fr: 'Débrancher le câble de terre', ar: 'فصل سلك التأريض' },
-      { fr: 'Poser les palettes sur le lit métallique', ar: 'وضع المجاديف على السرير المعدني' },
+      { fr: 'Activer la décharge interne sécurisée (désarmement)', ar: 'تفعيل التفريغ الداخلي الآمن للجهاز', en: 'Use the internal safe disarm / dump circuit' },
+      { fr: 'Décharger les palettes en l’air', ar: 'تفريغ المجاديف في الهواء', en: 'Discharge the paddles into open air' },
+      { fr: 'Débrancher le câble de terre', ar: 'فصل سلك التأريض', en: 'Disconnect the earth ground lead' },
+      { fr: 'Poser les palettes sur le lit métallique', ar: 'وضع المجاديف على السرير المعدني', en: 'Touch paddles to the metal bedframe' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La résistance interne de décharge dissipe l’énergie en toute sécurité sans arc électrique.',
       ar: 'تفرغ المقاومة الداخلية الطاقة بأمان تام دون إحداث قوس كهربائي.',
+      en: 'The internal dump resistor safely dissipates stored energy as controlled heat without arcing.',
     },
   },
   {
@@ -401,19 +483,67 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Un défibrillateur moderne mesure l’impédance thoracique du patient afin d’adapter la forme d’onde délivrée.',
       ar: 'يقيس مزيل الرجفان الحديث معاوقة صدر المريض لتكييف شكل موجة الصدمة.',
+      en: 'Modern biphasic defibrillators measure transthoracic impedance to adapt the delivered pulse.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : la compensation d’impédance garantit un courant optimal malgré les variations morphologiques.',
       ar: 'صحيح: يضمن تعويض المعاوقة إيصال التيار الفعال لمختلف بنيات المرضى.',
+      en: 'True: impedance compensation adjusts pulse width/voltage to deliver effective current across diverse body sizes.',
+    },
+  },
+  {
+    id: 'def-11',
+    deviceId: 'defibrillator',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel composant électronique inverse la polarité en cours d’impulsion pour créer une onde biphasique ?',
+      ar: 'أي دارة إلكترونية تعكس قطبية التيار لتوليد موجة ثنائية الطور؟',
+      en: 'Which switching circuit reverses current polarity mid-pulse to generate a biphasic waveform?',
+    },
+    options: [
+      { fr: 'Un pont en H à transistors IGBT/thyristors', ar: 'جسر H بمفاتيح IGBT/ثايرستور', en: 'An H-bridge of high-voltage IGBT/thyristor switches' },
+      { fr: 'Un filtre Notch 50 Hz', ar: 'مرشح Notch 50 هرتز', en: 'A 50 Hz notch filter' },
+      { fr: 'Un capteur piézorésistif', ar: 'حساس ضغط كهرومقاومي', en: 'A piezoresistive transducer' },
+      { fr: 'Un monochromateur optique', ar: 'موحّد طول موجي', en: 'An optical monochromator' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Le pont en H commande d’abord la décharge positive puis bascule rapidement vers la phase négative contrôlée.',
+      ar: 'يتحكم جسر H بإطلاق الطور الموجب ثم عكس القطبية لتوليد الطور السالب بدقة.',
+      en: 'An H-bridge delivers the positive phase first and then rapidly switches to invert polarity for the negative phase.',
+    },
+  },
+  {
+    id: 'def-12',
+    deviceId: 'defibrillator',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Selon la norme IEC 60601-2-4, quel est le temps maximal typique de charge du condensateur à énergie maximale ?',
+      ar: 'وفق معيار IEC 60601-2-4، ما هو الزمن الأقصى النموذجي لشحن المكثف للطاقة القصوى؟',
+      en: 'Under IEC 60601-2-4, what is the typical maximum capacitor charge time to peak energy?',
+    },
+    options: [
+      { fr: 'Environ 5 à 10 secondes', ar: 'حوالي 5 إلى 10 ثوانٍ', en: 'Around 5 to 10 seconds' },
+      { fr: '60 secondes', ar: '60 ثانية', en: '60 seconds' },
+      { fr: '5 minutes', ar: '5 دقائق', en: '5 minutes' },
+      { fr: '2 heures', ar: 'ساعتان', en: '2 hours' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Un temps de charge trop long signale souvent une batterie vieillissante à remplacer immédiatement lors de la maintenance.',
+      ar: 'طول زمن الشحن يشير عادةً إلى ضعف البطارية وضرورة استبدالها.',
+      en: 'Excessively slow charging usually flags a degraded battery pack that requires immediate replacement.',
     },
   },
 
-  // ===================== 8. VENTILATOR (10 questions) =====================
+  // ===================== 8. VENTILATOR (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'vent-1',
     deviceId: 'ventilator',
@@ -422,17 +552,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Que signifie l’acronyme PEEP sur un ventilateur mécanique ?',
       ar: 'ماذا يعني الاختصار PEEP في جهاز التنفس الصناعي؟',
+      en: 'What does the acronym PEEP stand for on a mechanical ventilator?',
     },
     options: [
-      { fr: 'Pression expiratoire positive (Positive End-Expiratory Pressure)', ar: 'الضغط الإيجابي في نهاية الزفير' },
-      { fr: 'Pression électrique d’entrée principale', ar: 'الجهد الكهربائي الرئيسي' },
-      { fr: 'Pouls expiratoire estimé moyen', ar: 'متوسط النبض الزفيري' },
-      { fr: 'Puissance d’émission ultrasonore', ar: 'قدرة البث فوق الصوتي' },
+      { fr: 'Pression expiratoire positive (Positive End-Expiratory Pressure)', ar: 'الضغط الإيجابي في نهاية الزفير', en: 'Positive End-Expiratory Pressure' },
+      { fr: 'Pression électrique d’entrée principale', ar: 'الجهد الكهربائي الرئيسي', en: 'Primary Electrical Entry Pressure' },
+      { fr: 'Pouls expiratoire estimé moyen', ar: 'متوسط النبض الزفيري', en: 'Peak Expiratory Pulse' },
+      { fr: 'Puissance d’émission ultrasonore', ar: 'قدرة البث فوق الصوتي', en: 'Pulse Echo Energy Power' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La PEEP maintient les alvéoles ouvertes en fin d’expiration pour éviter le collapsus alvéolaire et améliorer l’oxygénation.',
       ar: 'تحافظ PEEP على انفتاح الحويصلات الرئوية في نهاية الزفير لتحسين تبادل الأكسجين.',
+      en: 'PEEP keeps alveoli open at end-expiration, preventing collapse (atelectasis) and improving oxygenation.',
     },
   },
   {
@@ -443,17 +575,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle plage couvre la fraction inspirée d’oxygène (FiO₂) réglable sur un respirateur de réanimation ?',
       ar: 'ما هو مجال نسبة الأكسجين المستنشق (FiO₂) القابل للضبط في أجهزة التنفس بالعناية المركزة؟',
+      en: 'What adjustable FiO₂ range does an ICU mechanical ventilator typically provide?',
     },
     options: [
-      { fr: '21 % (air ambiant) à 100 % (O₂ pur)', ar: 'من 21% (هواء) إلى 100% (أكسجين نقي)' },
-      { fr: '0 % à 21 %', ar: 'من 0% إلى 21%' },
-      { fr: '50 % à 75 % uniquement', ar: 'من 50% إلى 75% فقط' },
-      { fr: '10 % à 40 %', ar: 'من 10% إلى 40%' },
+      { fr: '21 % (air ambiant) à 100 % (O₂ pur)', ar: 'من 21% (هواء) إلى 100% (أكسجين نقي)', en: '21% (room air) to 100% (pure O₂)' },
+      { fr: '0 % à 21 %', ar: 'من 0% إلى 21%', en: '0% to 21%' },
+      { fr: '50 % à 75 % uniquement', ar: 'من 50% إلى 75% فقط', en: '50% to 75% only' },
+      { fr: '10 % à 40 %', ar: 'من 10% إلى 40%', en: '10% to 40%' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le mélangeur air/O₂ dose précisément la FiO₂ entre l’air ambiant (21 %) et l’oxygène pur (100 %).',
       ar: 'يضبط خلاط الغازات نسبة الأكسجين بين الهواء الطبيعي (21%) والأكسجين النقي (100%).',
+      en: 'The air/oxygen blender precisely titrates FiO₂ from room air (21%) up to pure oxygen (100%).',
     },
   },
   {
@@ -464,15 +598,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Un ballon auto-remplisseur (BAVU) doit toujours rester accessible à côté d’un patient sous ventilation mécanique.',
       ar: 'يجب إبقاء حقيبة الإنعاش اليدوية متاحة بجانب كل مريض موصول بجهاز التنفس الصناعي.',
+      en: 'A manual self-inflating bag-valve-mask (BVM) must always remain immediately available beside a ventilated patient.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : en cas de panne électrique ou mécanique majeure, le BAVU permet de ventiler manuellement le patient immédiatement.',
       ar: 'صحيح: توفر الحقيبة اليدوية بديلاً فورياً لإنقاذ المريض عند أي عطل طارئ.',
+      en: 'True: in a sudden ventilator or power failure, manual ventilation bridges the patient safely.',
     },
   },
   {
@@ -483,17 +619,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel consommable interne d’un ventilateur a typiquement une durée de vie limitée de 12 à 18 mois ?',
       ar: 'أي مكون داخلي في جهاز التنفس الصناعي له عمر افتراضي محدود بين 12 و18 شهراً؟',
+      en: 'Which internal ventilator sensor typically requires replacement every 12 to 18 months?',
     },
     options: [
-      { fr: 'La cellule d’oxygène (capteur FiO₂)', ar: 'خلية قياس الأكسجين (حساس FiO₂)' },
-      { fr: 'Le châssis métallique', ar: 'الهيكل المعدني' },
-      { fr: 'La roulette directionnelle', ar: 'العجلة السفلية' },
-      { fr: 'La poignée de transport', ar: 'مقبض النقل' },
+      { fr: 'La cellule d’oxygène (capteur FiO₂)', ar: 'خلية قياس الأكسجين (حساس FiO₂)', en: 'The galvanic oxygen cell (FiO₂ sensor)' },
+      { fr: 'Le châssis métallique', ar: 'الهيكل المعدني', en: 'The metal chassis' },
+      { fr: 'La roulette directionnelle', ar: 'العجلة السفلية', en: 'The caster wheel' },
+      { fr: 'La poignée de transport', ar: 'مقبض النقل', en: 'The transport handle' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les cellules galvaniques O₂ s’épuisent chimiquement au fil du temps et doivent être remplacées lors de la maintenance préventive.',
       ar: 'تستهلك خلايا الأكسجين الكيميائية تدريجياً ويجب استبدالها دورياً.',
+      en: 'Electrochemical O₂ cells deplete gradually through chemical reaction and need scheduled preventive replacement.',
     },
   },
   {
@@ -504,17 +642,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Que permet de mesurer une pause télé-inspiratoire sans débit gazeux ?',
       ar: 'ماذا تسمح وقفة نهاية الشهيق (بدون تدفق هواء) بقياسه؟',
+      en: 'What does a zero-flow end-inspiratory pause allow clinicians to measure?',
     },
     options: [
-      { fr: 'La pression de plateau (Pplat), reflet de la compliance pulmonaire', ar: 'ضغط الهضبة (Pplat) الذي يعكس مرونة الرئة' },
-      { fr: 'La fréquence cardiaque', ar: 'معدل ضربات القلب' },
-      { fr: 'L’impédance cutanée', ar: 'معاوقة الجلد' },
-      { fr: 'La conductivité du dialysat', ar: 'ناقلية المحلول' },
+      { fr: 'La pression de plateau (Pplat), reflet de la compliance pulmonaire', ar: 'ضغط الهضبة (Pplat) الذي يعكس مرونة الرئة', en: 'Plateau pressure (Pplat), reflecting lung compliance' },
+      { fr: 'La fréquence cardiaque', ar: 'معدل ضربات القلب', en: 'Heart rate' },
+      { fr: 'L’impédance cutanée', ar: 'معاوقة الجلد', en: 'Skin impedance' },
+      { fr: 'La conductivité du dialysat', ar: 'ناقلية المحلول', en: 'Dialysate conductivity' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'À débit nul, le terme résistif disparaît (R·Flow = 0) ; la pression mesurée reflète uniquement la pression élastique alvéolaire.',
       ar: 'عند انعدام التدفق يتلاشى أثر مقاومة المجاري التنفسية ويعبر الضغط عن حالة الحويصلات فقط.',
+      en: 'With zero flow, resistive pressure vanishes (R·Flow = 0), isolating elastic alveolar pressure.',
     },
   },
   {
@@ -525,15 +665,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Le test pré-utilisation (Pre-Use Check) permet notamment de mesurer la compliance et les fuites du circuit patient.',
       ar: 'يتحقق الفحص الذاتي قبل الاستخدام من مطاوعة دارة التنفس وخلوها من التسريبات.',
+      en: 'The ventilator pre-use check measures breathing circuit compliance and tests for leaks.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : le ventilateur compense ensuite le volume compressible du circuit pour délivrer le volume courant exact.',
       ar: 'صحيح: يعوض الجهاز الحجم المضغوط داخل الأنابيب لضمان دقة الحجم الجاري.',
+      en: 'True: the ventilator then compensates for compressible tubing volume to deliver accurate tidal volume.',
     },
   },
   {
@@ -544,17 +686,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel est le rôle principal des filtres HME/HEPA installés sur le circuit respiratoire ?',
       ar: 'ما الدور الرئيسي لفلاتر HME/HEPA في دارة التنفس؟',
+      en: 'What is the main role of HME/HEPA filters placed in the ventilator breathing circuit?',
     },
     options: [
-      { fr: 'Retenir virus/bactéries et humidifier le gaz (HME)', ar: 'حجز الفيروسات والبكتيريا وترطيب الغاز' },
-      { fr: 'Mesurer la glycémie', ar: 'قياس سكر الدم' },
-      { fr: 'Amplifier le signal ECG', ar: 'تكبير إشارة ECG' },
-      { fr: 'Produire des rayons X', ar: 'إنتاج الأشعة السينية' },
+      { fr: 'Retenir virus/bactéries et humidifier le gaz (HME)', ar: 'حجز الفيروسات والبكتيريا وترطيب الغاز', en: 'Trap pathogens and retain heat/moisture (HME)' },
+      { fr: 'Mesurer la glycémie', ar: 'قياس سكر الدم', en: 'Measure blood glucose' },
+      { fr: 'Amplifier le signal ECG', ar: 'تكبير إشارة ECG', en: 'Amplify ECG signals' },
+      { fr: 'Produire des rayons X', ar: 'إنتاج الأشعة السينية', en: 'Generate X-rays' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Ils protègent à la fois le patient, le bloc expiratoire interne du ventilateur et le personnel soignant.',
       ar: 'تحمي الفلاتر المريض والجهاز والطاقم الطبي من التلوث المتبادل.',
+      en: 'They protect the patient, the internal expiratory valve cassette, and healthcare staff from cross-contamination.',
     },
   },
   {
@@ -565,17 +709,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle alarme se déclenche immédiatement si la tubulure se débranche de la sonde d’intubation ?',
       ar: 'أي إنذار يُطلق فوراً عند انفصال الأنبوب عن المريض؟',
+      en: 'Which alarm triggers immediately if the breathing circuit disconnects from the patient?',
     },
     options: [
-      { fr: 'Alarme basse pression / déconnexion circuit', ar: 'إنذار انخفاض الضغط أو انفصال الدارة' },
-      { fr: 'Alarme de bulle d’air veineuse', ar: 'إنذار فقاعة هواء وريدية' },
-      { fr: 'Alarme plaque neutre REM', ar: 'إنذار لوحة العودة' },
-      { fr: 'Alarme température de cuve', ar: 'إنذار حرارة الخلية' },
+      { fr: 'Alarme basse pression / déconnexion circuit', ar: 'إنذار انخفاض الضغط أو انفصال الدارة', en: 'Low-pressure / circuit disconnect alarm' },
+      { fr: 'Alarme de bulle d’air veineuse', ar: 'إنذار فقاعة هواء وريدية', en: 'Venous air bubble alarm' },
+      { fr: 'Alarme plaque neutre REM', ar: 'إنذار لوحة العودة', en: 'REM return-pad alarm' },
+      { fr: 'Alarme température de cuve', ar: 'إنذار حرارة الخلية', en: 'Cuvette temperature alarm' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La pression dans le circuit chute brusquement à zéro, déclenchant une alarme rouge de haute priorité.',
       ar: 'يهبط الضغط فجأة إلى الصفر مما يفعّل إنذاراً أحمر عاجلاً.',
+      en: 'Circuit pressure drops abruptly toward zero, triggering a high-priority red disconnect alarm.',
     },
   },
   {
@@ -586,17 +732,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'En mode volume contrôlé (VC), si la résistance des voies aériennes augmente fortement, que fait la pression de crête ?',
       ar: 'في نمط التحكم بالحجم (VC)، إذا ارتفعت مقاومة المجاري التنفسية ماذا يحدث لضغط الذروة؟',
+      en: 'In volume-control mode (VC), if airway resistance rises sharply, what happens to peak pressure?',
     },
     options: [
-      { fr: 'Elle augmente', ar: 'يرتفع الضغط' },
-      { fr: 'Elle reste strictement nulle', ar: 'يبقى صفراً' },
-      { fr: 'Elle devient négative', ar: 'يصبح سالباً' },
-      { fr: 'Elle se transforme en PEEP', ar: 'يتحول إلى PEEP' },
+      { fr: 'Elle augmente', ar: 'يرتفع الضغط', en: 'It increases' },
+      { fr: 'Elle reste strictement nulle', ar: 'يبقى صفراً', en: 'It drops to zero' },
+      { fr: 'Elle devient négative', ar: 'يصبح سالباً', en: 'It becomes negative' },
+      { fr: 'Elle se transforme en PEEP', ar: 'يتحول إلى PEEP', en: 'It converts into PEEP' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Selon P_aw = V/C + R·Flow + PEEP, à débit fixé une hausse de résistance R entraîne une hausse proportionnelle de pression.',
       ar: 'بما أن الحجم والتدفق ثابتان، يؤدي ارتفاع المقاومة إلى ارتفاع الضغط اللازم لإدخال الهواء.',
+      en: 'From P_aw = V/C + R·Flow + PEEP, higher resistance R at fixed flow raises peak airway pressure.',
     },
   },
   {
@@ -607,19 +755,67 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Les ventilateurs hospitaliers fonctionnent généralement avec une pression murale d’air/O₂ comprise entre 3 et 5 bar.',
       ar: 'تعمل أجهزة التنفس الصناعي الاستشفائية عادة بضغط غازات بين 3 و5 بار.',
+      en: 'Hospital ventilators typically operate from piped air/O₂ wall supplies regulated at 3 to 5 bar.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : cette plage standard assure le fonctionnement nominal des valves proportionnelles.',
       ar: 'صحيح: هذا الضغط القياسي ضروري لعمل الصمامات النسبية بدقة.',
+      en: 'True: this standard pressure range keeps proportional gas valves operating accurately.',
+    },
+  },
+  {
+    id: 'vent-11',
+    deviceId: 'ventilator',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel dispositif de calibration de référence vérifie débit, volume, pression et O₂ d’un ventilateur en atelier biomédical ?',
+      ar: 'ما هو جهاز الفحص المرجعي المستخدم لمعايرة التدفق والحجم والضغط في أجهزة التنفس الصناعي؟',
+      en: 'Which reference test analyzer verifies flow, volume, pressure, and FiO₂ during ventilator calibration?',
+    },
+    options: [
+      { fr: 'Un analyseur de gaz / débitmètre couplé à un poumon test', ar: 'محلل غازات وتدفق متصل برئة اختبارية', en: 'A gas flow analyzer coupled to a test lung' },
+      { fr: 'Un fantôme acrylique CT', ar: 'فانتوم أكريليك للمقطعي', en: 'A CT acrylic phantom' },
+      { fr: 'Une charge 50 Ω', ar: 'مقاومة 50 أوم', en: 'A 50 Ω load box' },
+      { fr: 'Un spectrophotomètre UV', ar: 'مقياس طيف ضوئي', en: 'A UV spectrophotometer' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Le poumon test simule compliance et résistance connues tandis que l’analyseur mesure précisément les paramètres délivrés.',
+      ar: 'تحاكي الرئة الاختبارية مرونة ومقاومة الرئة بينما يقيس المحلل دقة القيم الخارجة.',
+      en: 'The test lung provides known compliance/resistance while the analyzer verifies delivered flow, volume, pressure, and O₂.',
+    },
+  },
+  {
+    id: 'vent-12',
+    deviceId: 'ventilator',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Comment s’appelle la pression minimale d’un poumon exprimée en volume/pression (C = ΔV / ΔP) ?',
+      ar: 'ما المصطلح الذي يعبر عن مرونة الرئة بنسبة تغير الحجم إلى تغير الضغط (C = ΔV / ΔP)؟',
+      en: 'What respiratory mechanics parameter is defined as volume change divided by pressure change (C = ΔV / ΔP)?',
+    },
+    options: [
+      { fr: 'La compliance pulmonaire', ar: 'المطاوعة الرئوية (Compliance)', en: 'Lung compliance' },
+      { fr: 'La résistance bronchique', ar: 'مقاومة الشعب الهوائية', en: 'Airway resistance' },
+      { fr: 'Le débit cardiaque', ar: 'النتاج القلبي', en: 'Cardiac output' },
+      { fr: 'La faction d’éjection', ar: 'الكسر القذفي', en: 'Ejection fraction' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Une baisse de compliance (poumon rigide) exige des pressions plus élevées pour insuffler le même volume courant.',
+      ar: 'انخفاض المطاوعة يعني رئة أقل مرونة تتطلب ضغطاً أعلى لإدخال نفس الحجم.',
+      en: 'Lower compliance (stiffer lungs) requires higher distending pressure to deliver the same tidal volume.',
     },
   },
 
-  // ===================== 9. INFUSION PUMP (10 questions) =====================
+  // ===================== 9. INFUSION PUMP (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'inf-1',
     deviceId: 'infusion',
@@ -628,17 +824,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel est le débit typiquement programmé sur une pompe à perfusion volumétrique ?',
       ar: 'ما هي الوحدة القياسية لمعدل التدفق في مضخة التسريب الوريدي؟',
+      en: 'Which flow-rate unit is standard on a volumetric infusion pump?',
     },
     options: [
-      { fr: 'mL/h', ar: 'مل/ساعة (mL/h)' },
-      { fr: 'mmHg/s', ar: 'ملم زئبق/ثانية' },
-      { fr: 'J/kg', ar: 'جول/كغ' },
-      { fr: 'MHz', ar: 'ميغاهرتز' },
+      { fr: 'mL/h', ar: 'مل/ساعة (mL/h)', en: 'mL/h' },
+      { fr: 'mmHg/s', ar: 'ملم زئبق/ثانية', en: 'mmHg/s' },
+      { fr: 'J/kg', ar: 'جول/كغ', en: 'J/kg' },
+      { fr: 'MHz', ar: 'ميغاهرتز', en: 'MHz' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les pompes volumétriques et pousse-seringues sont programmées en millilitres par heure (mL/h) avec précision autour de ±5 %.',
       ar: 'تُبرمج المضخات عادة بالملليلتر في الساعة بدقة تقارب ±5%.',
+      en: 'Volumetric and syringe pumps are programmed in milliliters per hour (mL/h) with typical accuracy around ±5%.',
     },
   },
   {
@@ -649,17 +847,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle technologie est couramment utilisée pour détecter les bulles d’air dans une tubulure de perfusion ?',
       ar: 'أي تقنية تُستخدم عادة لاكتشاف فقاعات الهواء داخل أنبوب التسريب؟',
+      en: 'Which sensor technology commonly detects air bubbles inside IV infusion tubing?',
     },
     options: [
-      { fr: 'Un capteur ultrasonique', ar: 'حساس بالموجات فوق الصوتية' },
-      { fr: 'Un tube à rayons X', ar: 'أنبوب أشعة سينية' },
-      { fr: 'Un brassard pneumatique', ar: 'كفة هوائية' },
-      { fr: 'Un thermomètre au mercure', ar: 'ميزان حرارة زئبقي' },
+      { fr: 'Un capteur ultrasonique', ar: 'حساس بالموجات فوق الصوتية', en: 'An ultrasonic sensor' },
+      { fr: 'Un tube à rayons X', ar: 'أنبوب أشعة سينية', en: 'An X-ray tube' },
+      { fr: 'Un brassard pneumatique', ar: 'كفة هوائية', en: 'A pneumatic cuff' },
+      { fr: 'Un thermomètre au mercure', ar: 'ميزان حرارة زئبقي', en: 'A mercury thermometer' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les ultrasons traversent facilement le liquide mais sont fortement atténués/réfléchis dès qu’une bulle d’air passe devant le capteur.',
       ar: 'تعبر الموجات السائل بسهولة وتنعكس عند مرور الهواء مما يطلق الإنذار فوراً.',
+      en: 'Ultrasound passes readily through liquid but reflects strongly off air bubbles, stopping infusion immediately.',
     },
   },
   {
@@ -670,15 +870,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Le mécanisme anti-écoulement libre (anti-free-flow) empêche une perfusion incontrôlée par gravité à l’ouverture de la porte.',
       ar: 'يمنع نظام مكافحة التدفق الحر تدفق الدواء غير المضبوط بالجاذبية عند فتح باب المضخة.',
+      en: 'An anti-free-flow clamp prevents uncontrolled gravity infusion when the pump door is opened.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : cette sécurité mécanique est cruciale pour éviter un bolus médicamenteux fatal.',
       ar: 'صحيح: يحمي هذا القفل المريض من جرعة زائدة مفاجئة عند إزالة الأنبوب.',
+      en: 'True: mechanical occlusion upon door release prevents dangerous accidental medication boluses.',
     },
   },
   {
@@ -689,17 +891,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Que signifie le mode KVO (Keep Vein Open) en fin de perfusion ?',
       ar: 'ماذا يعني وضع KVO في نهاية دورة التسريب الوريدي؟',
+      en: 'What does KVO (Keep Vein Open) mode do once the target volume has infused?',
     },
     options: [
-      { fr: 'Maintenir un très faible débit (~1 mL/h) pour garder la veine perméable', ar: 'الحفاظ على تدفق منخفض جداً لإبقاء الوريد مفتوحاً' },
-      { fr: 'Arrêter l’alarme sonore définitivement', ar: 'إيقاف الإنذارات نهائياً' },
-      { fr: 'Injecter le double du volume restant', ar: 'ضخ ضعف الحجم المتبقي' },
-      { fr: 'Augmenter la pression d’occlusion au maximum', ar: 'رفع ضغط الانسداد للأقصى' },
+      { fr: 'Maintenir un très faible débit (~1 mL/h) pour garder la veine perméable', ar: 'الحفاظ على تدفق منخفض جداً لإبقاء الوريد مفتوحاً', en: 'Maintain a minimal trickle (~1 mL/h) to keep the catheter patent' },
+      { fr: 'Arrêter l’alarme sonore définitivement', ar: 'إيقاف الإنذارات نهائياً', en: 'Permanently silence alarms' },
+      { fr: 'Injecter le double du volume restant', ar: 'ضخ ضعف الحجم المتبقي', en: 'Double the remaining infused volume' },
+      { fr: 'Augmenter la pression d’occlusion au maximum', ar: 'رفع ضغط الانسداد للأقصى', en: 'Maximize occlusion pressure' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le débit minimal KVO évite la coagulation du cathéter veineux jusqu’à l’intervention de l’infirmier.',
       ar: 'يمنع التدفق البطيء تخثر الدم داخل القسطرة حتى استبدال الكيس.',
+      en: 'Minimal KVO flow prevents blood clotting inside the IV line until a nurse replaces the bag.',
     },
   },
   {
@@ -710,17 +914,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel est le rôle d’une bibliothèque de médicaments DERS (Dose Error Reduction System) ?',
       ar: 'ما هي وظيفة مكتبة الأدوية الذكية DERS داخل المضخة؟',
+      en: 'What is the purpose of a smart pump’s Dose Error Reduction System (DERS)?',
     },
     options: [
-      { fr: 'Alerter ou bloquer les erreurs de programmation de dose dangereuses', ar: 'التنبيه أو منع برمجة جرعات دوائية خطيرة' },
-      { fr: 'Stériliser la tubulure par UV', ar: 'تعقيم الأنبوب بالأشعة فوق البنفسجية' },
-      { fr: 'Imprimer l’ECG', ar: 'طباعة تخطيط القلب' },
-      { fr: 'Remplacer la calibration annuelle', ar: 'إلغاء الحاجة للمعايرة السنوية' },
+      { fr: 'Alerter ou bloquer les erreurs de programmation de dose dangereuses', ar: 'التنبيه أو منع برمجة جرعات دوائية خطيرة', en: 'Warn against or block dangerous dosing errors' },
+      { fr: 'Stériliser la tubulure par UV', ar: 'تعقيم الأنبوب بالأشعة فوق البنفسجية', en: 'UV-sterilize the tubing' },
+      { fr: 'Imprimer l’ECG', ar: 'طباعة تخطيط القلب', en: 'Print ECG strips' },
+      { fr: 'Remplacer la calibration annuelle', ar: 'إلغاء الحاجة للمعايرة السنوية', en: 'Eliminate annual calibration' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les limites douces (soft limits) et dures (hard limits) préviennent les erreurs décimales (facteur 10×) potentiellement fatales.',
       ar: 'تحد من أخطاء إدخال الأرقام العشرية القاتلة في الأدوية الحرجة.',
+      en: 'Soft and hard drug limits help catch 10-fold decimal programming mistakes before harm occurs.',
     },
   },
   {
@@ -731,15 +937,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Utiliser une tubulure non recommandée par le fabricant peut fausser la précision du débit délivré.',
       ar: 'استخدام أنبوب غير معتمد من الشركة المصنعة قد يؤدي إلى عدم دقة معدل التدفق.',
+      en: 'Using non-validated IV tubing from another brand can degrade pump flow accuracy.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : le diamètre interne et l’élasticité du PVC varient selon les marques, modifiant le volume propulsé à chaque cycle péristaltique.',
       ar: 'صحيح: تختلف مرونة الأنبوب وقطره الداخلي مما يغير الحجم المضغوط في كل دورة.',
+      en: 'True: inner diameter and PVC compliance vary across brands, altering the volume displaced per peristaltic stroke.',
     },
   },
   {
@@ -750,17 +958,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle fonction réduit la pression accumulée en aval lorsqu’une occlusion est détectée ?',
       ar: 'أي ميزة تقلل الضغط المتراكم عند اكتشاف انسداد في الأنبوب؟',
+      en: 'Which safety feature relieves built-up downstream pressure after an occlusion alarm?',
     },
     options: [
-      { fr: 'La fonction anti-bolus', ar: 'ميزة منع الجرعة المفاجئة (Anti-bolus)' },
-      { fr: 'Le mode Doppler couleur', ar: 'وضع دوبلر الملون' },
-      { fr: 'La cardioversion synchrone', ar: 'التقويم المتزامن' },
-      { fr: 'Le mode scout topogramme', ar: 'صورة المسح الأولي' },
+      { fr: 'La fonction anti-bolus', ar: 'ميزة منع الجرعة المفاجئة (Anti-bolus)', en: 'The anti-bolus function' },
+      { fr: 'Le mode Doppler couleur', ar: 'وضع دوبلر الملون', en: 'Color Doppler mode' },
+      { fr: 'La cardioversion synchrone', ar: 'التقويم المتزامن', en: 'Synchronized cardioversion' },
+      { fr: 'Le mode scout topogramme', ar: 'صورة المسح الأولي', en: 'CT scout scan' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le moteur recule légèrement pour décomprimer la ligne avant la levée de l’obstacle, évitant un bolus brutal.',
       ar: 'يعكس المحرك حركته قليلاً لتخفيف الضغط ومنع اندفاع الدواء دفعة واحدة.',
+      en: 'The motor slightly reverses to decompress the tubing so clearing the kink does not inject an unintended bolus.',
     },
   },
   {
@@ -771,17 +981,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel appareil de test utilise le technicien biomédical pour vérifier la précision de débit et d’occlusion d’une pompe ?',
       ar: 'ما الجهاز المستخدم في الصيانة لفحص دقة التدفق وضغط الانسداد في المضخة؟',
+      en: 'Which biomedical test device verifies infusion pump flow accuracy and occlusion pressure?',
     },
     options: [
-      { fr: 'Un analyseur de dispositifs de perfusion (IDA)', ar: 'جهاز تحليل مضخات التسريب (IDA)' },
-      { fr: 'Un fantôme IRM', ar: 'فانتوم رنين مغناطيسي' },
-      { fr: 'Un tachymètre de centrifugeuse', ar: 'مقياس سرعة الدوران' },
-      { fr: 'Un stéthoscope acoustique', ar: 'سماعة طبية' },
+      { fr: 'Un analyseur de dispositifs de perfusion (IDA)', ar: 'جهاز تحليل مضخات التسريب (IDA)', en: 'An infusion device analyzer (IDA)' },
+      { fr: 'Un fantôme IRM', ar: 'فانتوم رنين مغناطيسي', en: 'An MRI phantom' },
+      { fr: 'Un tachymètre de centrifugeuse', ar: 'مقياس سرعة الدوران', en: 'A centrifuge tachometer' },
+      { fr: 'Un stéthoscope acoustique', ar: 'سماعة طبية', en: 'An acoustic stethoscope' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’IDA mesure précisément le débit instantané/moyen, le volume total et le seuil de pression d’occlusion.',
       ar: 'يقيس المحلل دقة التدفق والحجم الكلي وضغط تفعيل إنذار الانسداد.',
+      en: 'An IDA measures instantaneous and average flow rates, delivered volume, and occlusion trip pressure.',
     },
   },
   {
@@ -792,17 +1004,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel moteur équipe le plus souvent les pompes péristaltiques de haute précision ?',
       ar: 'أي نوع محرك يُستخدم عادةً في مضخات التسريب الدقيقة؟',
+      en: 'Which motor type commonly drives high-precision peristaltic infusion pumps?',
     },
     options: [
-      { fr: 'Un moteur pas-à-pas', ar: 'محرك خطوي (Stepper motor)' },
-      { fr: 'Un moteur thermique diesel', ar: 'محرك احتراق داخلي' },
-      { fr: 'Un aimant permanent statique', ar: 'مغناطيس ساكن' },
-      { fr: 'Une turbine pneumatique', ar: 'توربين هوائي' },
+      { fr: 'Un moteur pas-à-pas', ar: 'محرك خطوي (Stepper motor)', en: 'A stepper motor' },
+      { fr: 'Un moteur thermique diesel', ar: 'محرك احتراق داخلي', en: 'A diesel engine' },
+      { fr: 'Un aimant permanent statique', ar: 'مغناطيس ساكن', en: 'A static magnet' },
+      { fr: 'Une turbine pneumatique', ar: 'توربين هوائي', en: 'A pneumatic turbine' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le moteur pas-à-pas garantit une avance angulaire exacte même à 0,1 mL/h.',
       ar: 'يوفر المحرك الخطوي تحكماً دقيقاً في الحركة حتى عند التدفقات الصغيرة جداً.',
+      en: 'Stepper motors provide precise incremental rotation even at very low rates such as 0.1 mL/h.',
     },
   },
   {
@@ -813,19 +1027,67 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'En cas d’alarme air répétée, il faut nettoyer le capteur ultrasonique pour retirer les résidus séchés.',
       ar: 'عند تكرار إنذارات الهواء الكاذبة، يجب تنظيف الحساس فوق الصوتي من بقايا المحاليل الجافة.',
+      en: 'If false air-in-line alarms persist, the ultrasonic sensor slot should be cleaned of dried residue.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : le dépôt de soluté sur la surface optique/acoustique perturbe la transmission ultrasonore.',
       ar: 'صحيح: تمنع الترسبات عبور الموجات فوق الصوتية فتظهر إنذارات كاذبة.',
+      en: 'True: crystallized fluid deposits block acoustic coupling and trigger nuisance air alarms.',
+    },
+  },
+  {
+    id: 'inf-11',
+    deviceId: 'infusion',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Pour un volume fictif à perfuser (VTBI) de 300 mL programmé à un débit de 75 mL/h, quelle sera la durée exacte ?',
+      ar: 'لحجم تسريب افتراضي (VTBI) قدره 300 مل بمعدل 75 مل/ساعة، كم تستغرق المدة؟',
+      en: 'For a fictional volume to be infused (VTBI) of 300 mL at 75 mL/h, what is the infusion duration?',
+    },
+    options: [
+      { fr: '4 heures', ar: '4 ساعات', en: '4 hours' },
+      { fr: '2 heures', ar: 'ساعتان', en: '2 hours' },
+      { fr: '6 heures', ar: '6 ساعات', en: '6 hours' },
+      { fr: '22,5 minutes', ar: '22.5 دقيقة', en: '22.5 minutes' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Durée = Volume / Débit = 300 mL ÷ 75 mL/h = 4 heures.',
+      ar: 'الزمن = الحجم ÷ التدفق = 300 ÷ 75 = 4 ساعات.',
+      en: 'Time = Volume / Rate = 300 mL ÷ 75 mL/h = 4 hours.',
+    },
+  },
+  {
+    id: 'inf-12',
+    deviceId: 'infusion',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quelle courbe d’analyseur IDA visualise le mieux les fluctuations cycliques d’une pompe à faible débit ?',
+      ar: 'أي منحنى في محلل المضخات يُظهر بوضوح التذبذبات الدورية للتدفق البطيء؟',
+      en: 'Which IDA graphic best reveals startup delay and cyclic flow fluctuations at low infusion rates?',
+    },
+    options: [
+      { fr: 'La courbe en trompette (Trumpet curve)', ar: 'منحنى البوق (Trumpet curve)', en: 'The trumpet curve' },
+      { fr: 'La boucle Pression-Volume', ar: 'حلقة الضغط-الحجم', en: 'The pressure-volume loop' },
+      { fr: 'Le spectrogramme Doppler', ar: 'الطيف الصوتي لدوبلر', en: 'The Doppler spectrogram' },
+      { fr: 'Le topogramme scout', ar: 'صورة المسح الأولي', en: 'The scout topogram' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Définie par IEC 60601-2-24, la courbe en trompette montre l’erreur maximale et minimale sur des fenêtres d’observation croissantes.',
+      ar: 'يحدد معيار IEC 60601-2-24 منحنى البوق لقياس أقصى وأدنى انحراف في التدفق عبر الزمن.',
+      en: 'Defined in IEC 60601-2-24, the trumpet curve plots max/min flow errors across widening observation windows.',
     },
   },
 
-  // ===================== 10. NIBP (10 questions) =====================
+  // ===================== 10. NIBP (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'nibp-1',
     deviceId: 'nibp',
@@ -834,17 +1096,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle pression artérielle correspond directement à l’amplitude maximale des oscillations en méthode oscillométrique ?',
       ar: 'أي ضغط دم يوافق مباشرة أقصى اتساع للتذبذبات في الطريقة التذبذبية؟',
+      en: 'Which arterial pressure directly corresponds to maximum oscillation amplitude in oscillometry?',
     },
     options: [
-      { fr: 'La pression artérielle moyenne (PAM)', ar: 'الضغط الشرياني المتوسط (MAP)' },
-      { fr: 'La pression systolique', ar: 'الضغط الانقباضي' },
-      { fr: 'La pression diastolique', ar: 'الضغط الانبساطي' },
-      { fr: 'La pression veineuse centrale', ar: 'الضغط الوريدي المركزي' },
+      { fr: 'La pression artérielle moyenne (PAM)', ar: 'الضغط الشرياني المتوسط (MAP)', en: 'Mean arterial pressure (MAP)' },
+      { fr: 'La pression systolique', ar: 'الضغط الانقباضي', en: 'Systolic pressure' },
+      { fr: 'La pression diastolique', ar: 'الضغط الانبساطي', en: 'Diastolic pressure' },
+      { fr: 'La pression veineuse centrale', ar: 'الضغط الوريدي المركزي', en: 'Central venous pressure' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Lorsque la pression du brassard égale la PAM, la paroi artérielle est totalement détendue et oscille avec amplitude maximale.',
       ar: 'عند تساوي ضغط الكفة مع الضغط المتوسط يهتز جدار الشريان بأقصى سعة ممكنة.',
+      en: 'When cuff pressure matches MAP, arterial wall transmural pressure is zero and oscillations peak.',
     },
   },
   {
@@ -855,17 +1119,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel est l’effet d’un brassard trop petit sur la mesure de tension artérielle ?',
       ar: 'ما أثر استخدام كفة قياس أصغر من مقاس الذراع المطلوب؟',
+      en: 'What error does using an undersized blood pressure cuff introduce?',
     },
     options: [
-      { fr: 'Surestimation (valeur faussement élevée)', ar: 'قراءة مرتفعة خاطئة' },
-      { fr: 'Sous-estimation systématique', ar: 'قراءة منخفضة دائماً' },
-      { fr: 'Aucun effet', ar: 'لا يوجد أي تأثير' },
-      { fr: 'Augmentation de la SpO2', ar: 'ارتفاع SpO2' },
+      { fr: 'Surestimation (valeur faussement élevée)', ar: 'قراءة مرتفعة خاطئة', en: 'Overestimation (falsely high reading)' },
+      { fr: 'Sous-estimation systématique', ar: 'قراءة منخفضة دائماً', en: 'Systematic underestimation' },
+      { fr: 'Aucun effet', ar: 'لا يوجد أي تأثير', en: 'No effect' },
+      { fr: 'Augmentation de la SpO2', ar: 'ارتفاع SpO2', en: 'Increased SpO2' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Un brassard trop étroit nécessite plus de pression pneumatique pour comprimer l’artère brachiale, faussant le résultat vers le haut.',
       ar: 'تحتاج الكفة الضيقة لضغط هواء أعلى لإغلاق الشريان مما يعطي قراءة أعلى من الواقع.',
+      en: 'A narrow cuff requires extra pneumatic pressure to compress the brachial artery, biasing readings upward.',
     },
   },
   {
@@ -876,15 +1142,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Le brassard doit être placé à la hauteur du cœur du patient pour une mesure fiable.',
       ar: 'يجب وضع الكفة بمستوى قلب المريض للحصول على قياس دقيق لضغط الدم.',
+      en: 'The blood pressure cuff must be positioned at heart level for an accurate measurement.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : un décalage de hauteur introduit une erreur hydrostatique (~0,77 mmHg par cm).',
       ar: 'صحيح: يؤدي اختلاف الارتفاع إلى خطأ ناتج عن الضغط الهيدروستاتيكي.',
+      en: 'True: height offsets introduce hydrostatic error (~0.77 mmHg per cm).',
     },
   },
   {
@@ -895,17 +1163,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel capteur interne convertit la pression pneumatique du brassard en signal électrique ?',
       ar: 'أي حساس داخلي يحوّل ضغط الهواء داخل الكفة إلى إشارة كهربائية؟',
+      en: 'Which internal transducer converts pneumatic cuff pressure into an electrical signal?',
     },
     options: [
-      { fr: 'Un capteur piézorésistif', ar: 'حساس ضغط كهرومقاومي (Piezoresistive)' },
-      { fr: 'Une photodiode IR', ar: 'ثنائي ضوئي تحت أحمر' },
-      { fr: 'Une électrode Ag/AgCl', ar: 'قطب Ag/AgCl' },
-      { fr: 'Un tube scintillateur', ar: 'كاشف وميضي' },
+      { fr: 'Un capteur piézorésistif', ar: 'حساس ضغط كهرومقاومي (Piezoresistive)', en: 'A piezoresistive pressure sensor' },
+      { fr: 'Une photodiode IR', ar: 'ثنائي ضوئي تحت أحمر', en: 'An IR photodiode' },
+      { fr: 'Une électrode Ag/AgCl', ar: 'قطب Ag/AgCl', en: 'An Ag/AgCl electrode' },
+      { fr: 'Un tube scintillateur', ar: 'كاشف وميضي', en: 'A scintillator tube' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le capteur piézorésistif mesure simultanément la pression statique (DC) et les faibles oscillations pulsatiles (AC).',
       ar: 'يلتقط الحساس الضغط الثابت والتذبذبات الدقيقة للنبض معاً.',
+      en: 'The piezoresistive bridge tracks both steady cuff pressure (DC) and tiny arterial pulse oscillations (AC).',
     },
   },
   {
@@ -916,17 +1186,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle tolérance maximale est typiquement acceptée lors du test de justesse statique d’un tensiomètre ?',
       ar: 'ما هو التفاوت المسموح عادةً عند المعايرة الثابتة لجهاز قياس ضغط الدم؟',
+      en: 'What maximum tolerance is typically accepted during static pressure accuracy verification of an NIBP monitor?',
     },
     options: [
-      { fr: '±3 mmHg', ar: '±3 ملم زئبق' },
-      { fr: '±20 mmHg', ar: '±20 ملم زئبق' },
-      { fr: '±50 mmHg', ar: '±50 ملم زئبق' },
-      { fr: '±10 % du poids', ar: '±10% من الوزن' },
+      { fr: '±3 mmHg', ar: '±3 ملم زئبق', en: '±3 mmHg' },
+      { fr: '±20 mmHg', ar: '±20 ملم زئبق', en: '±20 mmHg' },
+      { fr: '±50 mmHg', ar: '±50 ملم زئبق', en: '±50 mmHg' },
+      { fr: '±10 % du poids', ar: '±10% من الوزن', en: '±10% of body weight' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La précision statique doit généralement rester dans ±3 mmHg par rapport au manomètre étalon.',
       ar: 'يجب ألا يتجاوز الخطأ ±3 ملم زئبق مقارنة بالجهاز المرجعي.',
+      en: 'Static pressure readings must stay within ±3 mmHg of a calibrated reference manometer.',
     },
   },
   {
@@ -937,15 +1209,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Il est interdit de poser un brassard NIBP sur un bras porteur d’une fistule artério-veineuse de dialyse.',
       ar: 'يُمنع وضع كفة ضغط الدم على ذراع تحتوي على ناسور غسيل كلوي.',
+      en: 'Placing an NIBP cuff on an arm with a dialysis arteriovenous fistula is strictly avoided.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : la compression risque de thromboser et détruire définitivement l’accès vasculaire de dialyse.',
       ar: 'صحيح: قد يتسبب الضغط في تجلط وتلف الوصلة الوعائية للغسيل.',
+      en: 'True: repeated compression can clot and permanently damage the patient’s vascular access.',
     },
   },
   {
@@ -956,17 +1230,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle estimation clinique simple relie PAS, PAD et PAM ?',
       ar: 'أي معادلة سريرية تقريبية تربط الضغط الانقباضي والانبساطي بالضغط المتوسط؟',
+      en: 'Which standard formula estimates Mean Arterial Pressure (MAP) from SBP and DBP?',
     },
     options: [
-      { fr: 'PAM ≈ PAD + (PAS − PAD) / 3', ar: 'MAP ≈ DBP + (SBP − DBP) / 3' },
-      { fr: 'PAM = PAS × PAD', ar: 'MAP = SBP × DBP' },
-      { fr: 'PAM = PAS − PAD', ar: 'MAP = SBP − DBP' },
-      { fr: 'PAM = PAS + PAD', ar: 'MAP = SBP + DBP' },
+      { fr: 'PAM ≈ PAD + (PAS − PAD) / 3', ar: 'MAP ≈ DBP + (SBP − DBP) / 3', en: 'MAP ≈ DBP + (SBP − DBP) / 3' },
+      { fr: 'PAM = PAS × PAD', ar: 'MAP = SBP × DBP', en: 'MAP = SBP × DBP' },
+      { fr: 'PAM = PAS − PAD', ar: 'MAP = SBP − DBP', en: 'MAP = SBP − DBP' },
+      { fr: 'PAM = PAS + PAD', ar: 'MAP = SBP + DBP', en: 'MAP = SBP + DBP' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Au repos, la diastole occupe environ les deux tiers du cycle cardiaque.',
       ar: 'يشغل الانبساط نحو ثلثي الدورة القلبية في حالة الراحة.',
+      en: 'At resting heart rates, diastole accounts for roughly two thirds of each cardiac cycle.',
     },
   },
   {
@@ -977,17 +1253,19 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quel test de maintenance vérifie l’absence de trou dans le brassard ou les raccords ?',
       ar: 'أي فحص صيانة يتحقق من خلو الكفة والأنابيب من الثقوب؟',
+      en: 'Which maintenance test checks the cuff, tubing, and connectors for air leaks?',
     },
     options: [
-      { fr: 'Le test d’étanchéité pneumatique (< 6 mmHg/min)', ar: 'اختبار عدم تسرب الهواء' },
-      { fr: 'Le test Bowie-Dick', ar: 'اختبار بوي-ديك' },
-      { fr: 'Le test d’énergie 50 Ω', ar: 'اختبار طاقة 50 أوم' },
-      { fr: 'La calibration air CT', ar: 'معايرة هواء المقطعي' },
+      { fr: 'Le test d’étanchéité pneumatique (< 6 mmHg/min)', ar: 'اختبار عدم تسرب الهواء', en: 'Pneumatic leak test (< 6 mmHg/min)' },
+      { fr: 'Le test Bowie-Dick', ar: 'اختبار بوي-ديك', en: 'Bowie-Dick test' },
+      { fr: 'Le test d’énergie 50 Ω', ar: 'اختبار طاقة 50 أوم', en: '50 Ω energy test' },
+      { fr: 'La calibration air CT', ar: 'معايرة هواء المقطعي', en: 'CT air calibration' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Une fuite supérieure au seuil autorisé prolonge le gonflage et déclenche une erreur de mesure.',
       ar: 'يسبب التسريب فشل النفخ أو طول زمن القياس.',
+      en: 'Air leaks beyond threshold lengthen inflation cycles and trigger failed-measurement alarms.',
     },
   },
   {
@@ -998,15 +1276,17 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'En présence de fibrillation auriculaire rapide ou de tremblements, la précision oscillométrique diminue nettement.',
       ar: 'تنخفض دقة القياس التذبذبي عند وجود رجفان أذيني أو ارتعاشات عضلية.',
+      en: 'Rapid atrial fibrillation or shivering noticeably degrades oscillometric NIBP accuracy.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : l’irrégularité battement par battement et le bruit mécanique déforment l’enveloppe oscillométrique.',
       ar: 'صحيح: يشوّش عدم انتظام النبض أو الحركة شكل غلاف التذبذبات.',
+      en: 'True: beat-to-beat irregularity and motion noise distort the oscillometric envelope.',
     },
   },
   {
@@ -1017,17 +1297,63 @@ export const QUIZ_QUESTIONS_B: QuizQuestion[] = [
     question: {
       fr: 'Quelle limite de sécurité surpression doit couper le gonflage en mode adulte ?',
       ar: 'عند أي حد أمان أقصى يجب إيقاف نفخ الكفة في وضع البالغين؟',
+      en: 'At what maximum overpressure safety limit must adult cuff inflation abort?',
     },
     options: [
-      { fr: '≤ 300 mmHg', ar: 'أقل من أو يساوي 300 ملم زئبق' },
-      { fr: '≤ 600 mmHg', ar: '600 ملم زئبق' },
-      { fr: '≤ 1000 mmHg', ar: '1000 ملم زئبق' },
-      { fr: 'Aucune limite', ar: 'لا يوجد حد' },
+      { fr: '≤ 300 mmHg', ar: 'أقل من أو يساوي 300 ملم زئبق', en: '≤ 300 mmHg' },
+      { fr: '≤ 600 mmHg', ar: '600 ملم زئبق', en: '≤ 600 mmHg' },
+      { fr: '≤ 1000 mmHg', ar: '1000 ملم زئبق', en: '≤ 1000 mmHg' },
+      { fr: 'Aucune limite', ar: 'لا يوجد حد', en: 'No limit' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La valve de sécurité matérielle et logicielle empêche tout dépassement au-delà de 300 mmHg en adulte (150 mmHg en néonatal).',
       ar: 'تمنع الحماية المزدوجة تجاوز الضغط 300 ملم زئبق لدى البالغين.',
+      en: 'Redundant hardware/software overpressure limits prevent exceeding 300 mmHg in adult mode (150 mmHg neonatal).',
+    },
+  },
+  {
+    id: 'nibp-11',
+    deviceId: 'nibp',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Dans la méthode oscillométrique, comment sont déterminées les valeurs systolique (PAS) et diastolique (PAD) ?',
+      ar: 'كيف يحدد الجهاز القيمتين الانقباضية (SBP) والانبساطية (DBP) في الطريقة التذبذبية؟',
+      en: 'How does an oscillometric device determine systolic (SBP) and diastolic (DBP) pressures?',
+    },
+    options: [
+      { fr: 'Par algorithmes propriétaires basés sur des ratios de l’enveloppe oscillométrique', ar: 'عبر خوارزميات تعتمد على نسب من قمة غلاف التذبذبات', en: 'Using manufacturer algorithms based on ratios of peak oscillation amplitude' },
+      { fr: 'Par microphone acoustique obligatoire (bruits de Korotkoff)', ar: 'عبر ميكروفون لأصوات كوروتكوف دائماً', en: 'Exclusively via Korotkoff sound microphone' },
+      { fr: 'Par absorption optique infrarouge', ar: 'بالامتصاص الضوئي تحت الأحمر', en: 'Via infrared optical absorption' },
+      { fr: 'Par différence de température cutanée', ar: 'بفرق حرارة الجلد', en: 'Via skin temperature difference' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Seule la PAM est mesurée directement ; PAS et PAD sont estimées à partir de fractions empiriques de la crête d’oscillation.',
+      ar: 'الضغط المتوسط هو الوحيد المقاس مباشرة بينما يُحسب الانقباضي والانبساطي بخوارزمية نسبية.',
+      en: 'Only MAP is measured directly at peak amplitude; SBP and DBP are calculated from empirical envelope ratios.',
+    },
+  },
+  {
+    id: 'nibp-12',
+    deviceId: 'nibp',
+    kind: 'tf',
+    difficulty: 'hard',
+    question: {
+      fr: 'Un tensiomètre oscillométrique doit être testé sur un simulateur NIBP capable de générer des oscillations sur un volume rigide ou mandrin.',
+      ar: 'يتطلب فحص جهاز الضغط التذبذبي محاكياً قادراً على توليد تذبذبات ضغط معايرة.',
+      en: 'Dynamic verification of an oscillometric monitor requires an NIBP simulator that generates calibrated cuff oscillations.',
+    },
+    options: [
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Vrai : le test statique valide le capteur, tandis que le simulateur dynamique vérifie l’enveloppe oscillométrique et l’algorithme de calcul.',
+      ar: 'صحيح: الفحص الثابت يختبر الحساس فقط، أما المحاكي الديناميكي فيختبر خوارزمية الحساب أيضاً.',
+      en: 'True: static checks verify the pressure transducer, while dynamic simulators validate oscillation detection and calculation.',
     },
   },
 ];

@@ -1,8 +1,9 @@
-export type Language = 'fr' | 'ar';
+export type Language = 'fr' | 'ar' | 'en';
 
 export interface LocalizedText {
   fr: string;
   ar: string;
+  en: string;
 }
 
 export type DeviceCategory =
@@ -13,6 +14,20 @@ export type DeviceCategory =
   | 'laboratory-surgery';
 
 export type DeviceType = 'diagnostic' | 'monitoring' | 'therapeutic' | 'support';
+
+export type SimulatorId =
+  | 'ecg'
+  | 'ultrasound'
+  | 'monitor'
+  | 'defibrillator'
+  | 'infusion';
+
+export type ChallengeId =
+  | 'ecg-components'
+  | 'device-matching'
+  | 'sensor-principles'
+  | 'safety-audit'
+  | 'biomed-calculations';
 
 export interface DeviceComponentItem {
   id: string;
@@ -85,7 +100,7 @@ export interface QuizQuestion {
   kind: QuestionKind;
   difficulty: DifficultyLevel;
   question: LocalizedText;
-  options: LocalizedText[]; // 4 items for mcq, 2 items [Vrai/صحيح, Faux/خطأ] for tf
+  options: LocalizedText[]; // 4 items for mcq, 2 items [Vrai/صحيح/True, Faux/خطأ/False] for tf
   correctIndex: number;
   explanation: LocalizedText;
 }
@@ -97,11 +112,13 @@ export interface PublicQuizQuestion {
   difficulty: DifficultyLevel;
   question: LocalizedText;
   options: LocalizedText[];
+  optionOrder: number[]; // maps displayed option index -> original question option index
 }
 
 export interface QuizSubmissionAnswer {
   questionId: string;
-  selectedIndex: number;
+  selectedIndex: number; // displayed index OR original index when optionOrder is supplied
+  optionOrder?: number[];
 }
 
 export interface QuizQuestionCorrection {
@@ -128,8 +145,18 @@ export interface QuizAttemptResult {
   percentage: number;
   passed: boolean;
   difficultyFilter: 'all' | DifficultyLevel;
+  previousBestScore?: number | null;
+  previousAttemptScore?: number | null;
+  improvementDelta?: number | null; // scoreOutOf20 - previousAttemptScore
   saved: boolean;
   corrections: QuizQuestionCorrection[];
+}
+
+export interface ChallengeResultEntry {
+  challengeId: ChallengeId;
+  pointsEarned: number;
+  maxPoints: number;
+  completedAt: string;
 }
 
 export interface StudentProfile {
@@ -145,15 +172,9 @@ export interface StudentProgressState {
   recentlyViewed: string[];
   completedLessons: string[];
   flashcardMastered: string[];
+  simulatorCompleted: SimulatorId[];
+  challengeResults: ChallengeResultEntry[];
   attempts: QuizAttemptResult[];
-}
-
-export interface GlossaryEntry {
-  id: string;
-  term: LocalizedText;
-  acronym?: string;
-  category: DeviceCategory | 'general';
-  definition: LocalizedText;
 }
 
 export interface FlashcardItem {
@@ -169,7 +190,8 @@ export type AppView =
   | 'lesson'
   | 'quiz'
   | 'quizzes'
+  | 'simulator'
+  | 'challenges'
   | 'dashboard'
-  | 'glossary'
   | 'flashcards'
   | 'certificate';

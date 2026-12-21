@@ -1,7 +1,7 @@
 import type { QuizQuestion } from '../../types/academy.ts';
 
 export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
-  // ===================== 1. ECG (10 questions) =====================
+  // ===================== 1. ECG (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'ecg-1',
     deviceId: 'ecg',
@@ -10,17 +10,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle est l’amplitude typique d’un signal ECG mesuré à la surface de la peau ?',
       ar: 'ما هي السعة النموذجية لإشارة تخطيط القلب (ECG) المقاسة على سطح الجلد؟',
+      en: 'What is the typical amplitude of a surface ECG signal measured on the skin?',
     },
     options: [
-      { fr: '0,5 à 5 mV', ar: '0.5 إلى 5 ميلي فولت' },
-      { fr: '0,5 à 5 V', ar: '0.5 إلى 5 فولت' },
-      { fr: '50 à 100 µV', ar: '50 إلى 100 ميكروفولت' },
-      { fr: '10 à 20 V', ar: '10 إلى 20 فولت' },
+      { fr: '0,5 à 5 mV', ar: '0.5 إلى 5 ميلي فولت', en: '0.5 to 5 mV' },
+      { fr: '0,5 à 5 V', ar: '0.5 إلى 5 فولت', en: '0.5 to 5 V' },
+      { fr: '50 à 100 µV', ar: '50 إلى 100 ميكروفولت', en: '50 to 100 µV' },
+      { fr: '10 à 20 V', ar: '10 إلى 20 فولت', en: '10 to 20 V' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'À la surface cutanée, le potentiel ECG est très faible (environ 0,5 à 5 mV), d’où la nécessité d’une amplification différentielle à gain élevé (~1000).',
       ar: 'على سطح الجلد يكون جهد إشارة القلب ضعيفاً جداً (0.5 إلى 5 ميلي فولت)، لذلك يحتاج إلى تكبير تفاضلي عالٍ.',
+      en: 'At the skin surface the ECG voltage is very small (roughly 0.5–5 mV), requiring high-gain differential amplification (~1000×).',
     },
   },
   {
@@ -31,17 +33,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle est la bande passante diagnostique standard d’un électrocardiographe ?',
       ar: 'ما هو نطاق التردد التشخيصي القياسي لجهاز تخطيط القلب؟',
+      en: 'What is the standard diagnostic bandwidth of a clinical electrocardiograph?',
     },
     options: [
-      { fr: '0,05 Hz à 150 Hz', ar: '0.05 هرتز إلى 150 هرتز' },
-      { fr: '10 Hz à 50 Hz', ar: '10 هرتز إلى 50 هرتز' },
-      { fr: '50 Hz à 500 Hz', ar: '50 هرتز إلى 500 هرتز' },
-      { fr: '0 Hz à 20 kHz', ar: '0 هرتز إلى 20 كيلوهرتز' },
+      { fr: '0,05 Hz à 150 Hz', ar: '0.05 هرتز إلى 150 هرتز', en: '0.05 Hz to 150 Hz' },
+      { fr: '10 Hz à 50 Hz', ar: '10 هرتز إلى 50 هرتز', en: '10 Hz to 50 Hz' },
+      { fr: '50 Hz à 500 Hz', ar: '50 هرتز إلى 500 هرتز', en: '50 Hz to 500 Hz' },
+      { fr: '0 Hz à 20 kHz', ar: '0 هرتز إلى 20 كيلوهرتز', en: '0 Hz to 20 kHz' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La fréquence basse de 0,05 Hz préserve le segment ST (détection d’ischémie) tandis que 150 Hz conserve la morphologie précise du complexe QRS.',
       ar: 'التردد المنخفض (0.05 هرتز) يحفظ دقة مقطع ST، والحد الأعلى (150 هرتز) يحفظ دقة مركب QRS.',
+      en: 'The 0.05 Hz low cutoff preserves the ST segment for ischemia analysis, while 150 Hz preserves sharp QRS morphology.',
     },
   },
   {
@@ -52,15 +56,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Un ECG standard à 12 dérivations nécessite exactement 10 électrodes physiques posées sur le patient.',
       ar: 'يتطلب تخطيط القلب القياسي ذو 12 مسرى وضع 10 أقطاب فعلية على جسم المريض.',
+      en: 'A standard 12-lead ECG requires exactly 10 physical electrodes placed on the patient.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'On place 4 électrodes sur les membres (R, L, F, N) et 6 électrodes précordiales (V1 à V6), soit 10 électrodes pour calculer mathématiquement 12 dérivations.',
       ar: 'توضع 4 أقطاب على الأطراف و6 أقطاب على الصدر، أي 10 أقطاب لإنتاج 12 مسرى كهربائياً.',
+      en: '4 limb electrodes (R, L, F, N) plus 6 precordial electrodes (V1–V6) yield 10 physical electrodes that derive 12 electrical views.',
     },
   },
   {
@@ -71,17 +77,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel est le rôle principal du circuit DRL (Right Leg Drive) dans un ECG ?',
       ar: 'ما هو الدور الرئيسي لدارة قيادة الساق اليمنى (DRL) في جهاز ECG؟',
+      en: 'What is the primary role of the Right Leg Drive (DRL) circuit in an ECG front-end?',
     },
     options: [
-      { fr: 'Réduire activement les interférences de mode commun (50/60 Hz)', ar: 'تقليل تشويش الوضع المشترك (50/60 هرتز) بشكل نشط' },
-      { fr: 'Augmenter la vitesse du papier thermique', ar: 'زيادة سرعة طباعة الورق الحراري' },
-      { fr: 'Délivrer un choc électrique en cas de fibrillation', ar: 'إطلاق صدمة كهربائية عند الرجفان' },
-      { fr: 'Mesurer la saturation en oxygène SpO2', ar: 'قياس تشبع الأكسجين SpO2' },
+      { fr: 'Réduire activement les interférences de mode commun (50/60 Hz)', ar: 'تقليل تشويش الوضع المشترك (50/60 هرتز) بشكل نشط', en: 'Actively suppress common-mode interference (50/60 Hz)' },
+      { fr: 'Augmenter la vitesse du papier thermique', ar: 'زيادة سرعة طباعة الورق الحراري', en: 'Increase thermal paper speed' },
+      { fr: 'Délivrer un choc électrique en cas de fibrillation', ar: 'إطلاق صدمة كهربائية عند الرجفان', en: 'Deliver a defibrillation shock during fibrillation' },
+      { fr: 'Mesurer la saturation en oxygène SpO2', ar: 'قياس تشبع الأكسجين SpO2', en: 'Measure oxygen saturation (SpO2)' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le circuit DRL inverse et réinjecte la tension de mode commun via l’électrode N (jambe droite), améliorant fortement le CMRR.',
       ar: 'تقوم دارة DRL بعكس إشارة التشويش المشترك وإعادة حقنها لإلغاء ضجيج الشبكة الكهربائية ورفع CMRR.',
+      en: 'DRL inverts and feeds back the common-mode voltage to the right leg (N) electrode, strongly improving the CMRR.',
     },
   },
   {
@@ -92,17 +100,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle classe d’isolation de partie appliquée est obligatoire pour un électrocardiographe selon la norme IEC 60601-1 ?',
       ar: 'أي فئة من أجزاء التطبيق على المريض إلزامية لجهاز ECG وفق معيار IEC 60601-1؟',
+      en: 'Which applied-part protection class is required for an ECG machine under IEC 60601-1?',
     },
     options: [
-      { fr: 'Type CF', ar: 'الفئة CF' },
-      { fr: 'Type B non isolé', ar: 'الفئة B غير المعزول' },
-      { fr: 'Classe IP20', ar: 'الفئة IP20' },
-      { fr: 'Aucune isolation requise', ar: 'لا حاجة لأي عزل' },
+      { fr: 'Type CF', ar: 'الفئة CF', en: 'Type CF' },
+      { fr: 'Type B non isolé', ar: 'الفئة B غير المعزول', en: 'Non-isolated Type B' },
+      { fr: 'Classe IP20', ar: 'الفئة IP20', en: 'IP20 enclosure' },
+      { fr: 'Aucune isolation requise', ar: 'لا حاجة لأي عزل', en: 'No isolation required' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le type CF (Cardiac Floating) offre le plus haut niveau de protection contre les microchocs (< 10 µA de courant de fuite patient).',
       ar: 'توفر الفئة CF أعلى مستوى عزل لحماية القلب من الصدمات الدقيقة بتيار تسرب أقل من 10 ميكروأمبير.',
+      en: 'Type CF (Cardiac Floating) offers the highest protection against microshock (< 10 µA patient leakage current).',
     },
   },
   {
@@ -113,17 +123,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle est la vitesse de défilement standard du papier ECG ?',
       ar: 'ما هي السرعة القياسية لحركة ورق تخطيط القلب؟',
+      en: 'What is the standard paper sweep speed for a resting ECG recording?',
     },
     options: [
-      { fr: '25 mm/s', ar: '25 ملم/ث' },
-      { fr: '10 mm/s', ar: '10 ملم/ث' },
-      { fr: '100 mm/s', ar: '100 ملم/ث' },
-      { fr: '5 mm/min', ar: '5 ملم/دقيقة' },
+      { fr: '25 mm/s', ar: '25 ملم/ث', en: '25 mm/s' },
+      { fr: '10 mm/s', ar: '10 ملم/ث', en: '10 mm/s' },
+      { fr: '100 mm/s', ar: '100 ملم/ث', en: '100 mm/s' },
+      { fr: '5 mm/min', ar: '5 ملم/دقيقة', en: '5 mm/min' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'À 25 mm/s, un petit carreau (1 mm) correspond exactement à 0,04 s (40 ms) et un grand carreau (5 mm) à 0,20 s.',
       ar: 'عند سرعة 25 ملم/ث، يمثل المربع الصغير (1 ملم) 0.04 ثانية والمربع الكبير 0.20 ثانية.',
+      en: 'At 25 mm/s, one small square (1 mm) equals 0.04 s (40 ms) and one large square (5 mm) equals 0.20 s.',
     },
   },
   {
@@ -134,15 +146,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Le filtre réjecteur (Notch) à 50 Hz doit être activé en permanence même s’il n’y a aucun parasite secteur.',
       ar: 'يجب تفعيل مرشح رفض 50 هرتز بشكل دائم حتى عند عدم وجود تشويش كهربائي.',
+      en: 'The 50 Hz notch filter should remain permanently enabled even when no mains interference is present.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 1,
     explanation: {
       fr: 'Faux : un filtre Notch peut légèrement atténuer ou déformer certaines composantes rapides du complexe QRS ; il s’utilise lorsque le bruit secteur persiste.',
       ar: 'خطأ: قد يؤثر مرشح Notch قليلاً على تفاصيل مركب QRS السريعة، لذا يُفضل معالجة مصدر التشويش أولاً.',
+      en: 'False: a notch filter can subtly distort high-frequency QRS components, so it should only be enabled when mains hum persists.',
     },
   },
   {
@@ -153,17 +167,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel élément doit être vérifié en premier face à une ligne plate sur la seule dérivation V3 ?',
       ar: 'ما أول عنصر يجب فحصه عند ظهور خط مستوٍ في المسرى V3 فقط؟',
+      en: 'What should be inspected first if only lead V3 shows a flat line?',
     },
     options: [
-      { fr: 'L’électrode et le fil patient V3', ar: 'قطب وسلك المريض الخاص بـ V3' },
-      { fr: 'La tête d’impression thermique', ar: 'رأس الطباعة الحرارية' },
-      { fr: 'Le fusible secteur de l’appareil', ar: 'منصهر الطاقة الرئيسي للجهاز' },
-      { fr: 'La batterie interne', ar: 'البطارية الداخلية' },
+      { fr: 'L’électrode et le fil patient V3', ar: 'قطب وسلك المريض الخاص بـ V3', en: 'The V3 electrode and patient lead wire' },
+      { fr: 'La tête d’impression thermique', ar: 'رأس الطباعة الحرارية', en: 'The thermal printhead' },
+      { fr: 'Le fusible secteur de l’appareil', ar: 'منصهر الطاقة الرئيسي للجهاز', en: 'The mains power fuse' },
+      { fr: 'La batterie interne', ar: 'البطارية الداخلية', en: 'The internal battery' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Une panne isolée sur une seule dérivation précordiale pointe quasi toujours vers un mauvais contact cutané ou un câble V3 coupé.',
       ar: 'تعطل مسرى صدري واحد فقط يشير غالباً إلى ضعف تلامس القطب أو قطع في سلك V3.',
+      en: 'A single missing precordial lead almost always indicates poor skin contact or a broken V3 lead wire.',
     },
   },
   {
@@ -174,17 +190,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'À l’étalonnage standard 10 mm/mV, quelle hauteur doit afficher une impulsion de test de 1 mV ?',
       ar: 'عند المعايرة القياسية 10 ملم/ميلي فولت، كم يجب أن يكون ارتفاع نبضة اختبار بجهد 1 ميلي فولت؟',
+      en: 'At the standard gain of 10 mm/mV, how tall is a 1 mV calibration pulse?',
     },
     options: [
-      { fr: '2 grands carreaux (10 mm)', ar: 'مربعان كبيران (10 ملم)' },
-      { fr: '1 petit carreau (1 mm)', ar: 'مربع صغير واحد (1 ملم)' },
-      { fr: '5 grands carreaux (25 mm)', ar: '5 مربعات كبيرة (25 ملم)' },
-      { fr: '0,5 grand carreau (2,5 mm)', ar: 'نصف مربع كبير (2.5 ملم)' },
+      { fr: '2 grands carreaux (10 mm)', ar: 'مربعان كبيران (10 ملم)', en: '2 large squares (10 mm)' },
+      { fr: '1 petit carreau (1 mm)', ar: 'مربع صغير واحد (1 ملم)', en: '1 small square (1 mm)' },
+      { fr: '5 grands carreaux (25 mm)', ar: '5 مربعات كبيرة (25 ملم)', en: '5 large squares (25 mm)' },
+      { fr: '0,5 grand carreau (2,5 mm)', ar: 'نصف مربع كبير (2.5 ملم)', en: '0.5 large square (2.5 mm)' },
     ],
     correctIndex: 0,
     explanation: {
       fr: '10 mm/mV signifie qu’un signal de 1 mV produit une déflexion verticale de 10 mm, soit exactement 2 grands carreaux.',
       ar: 'تعني المعايرة 10 ملم/ميلي فولت أن نبضة 1 ميلي فولت تعطي ارتفاعاً قدره 10 ملم (مربعين كبيرين).',
+      en: '10 mm/mV means a 1 mV pulse produces a 10 mm vertical deflection, which equals exactly 2 large squares.',
     },
   },
   {
@@ -195,19 +213,67 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'La norme IEC 62353 est utilisée pour les tests périodiques de sécurité électrique des appareils ECG en service.',
       ar: 'يُستخدم المعيار IEC 62353 لإجراء فحوصات السلامة الكهربائية الدورية لأجهزة ECG قيد الخدمة.',
+      en: 'IEC 62353 defines recurrent electrical safety testing for in-service ECG machines.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : IEC 62353 définit les essais récurrents de maintenance biomédicale (résistance de terre, isolation, courants de fuite).',
       ar: 'صحيح: يحدد معيار IEC 62353 اختبارات الصيانة الدورية للسلامة الكهربائية وتيارات التسرب.',
+      en: 'True: IEC 62353 governs routine biomedical safety checks (protective earth, insulation, and leakage currents).',
+    },
+  },
+  {
+    id: 'ecg-11',
+    deviceId: 'ecg',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Que représente électriquement le complexe QRS sur un tracé ECG ?',
+      ar: 'ماذا يمثل مركب QRS كهربائياً على مخطط القلب؟',
+      en: 'What cardiac electrical event does the QRS complex represent?',
+    },
+    options: [
+      { fr: 'La dépolarisation des ventricules', ar: 'إزالة استقطاب البطينين', en: 'Ventricular depolarization' },
+      { fr: 'La dépolarisation des oreillettes', ar: 'إزالة استقطاب الأذينين', en: 'Atrial depolarization' },
+      { fr: 'La repolarisation des ventricules', ar: 'إعادة استقطاب البطينين', en: 'Ventricular repolarization' },
+      { fr: 'La fermeture des valves aortiques uniquement', ar: 'إغلاق الصمام الأبهري فقط', en: 'Aortic valve closure alone' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'L’onde P traduit la dépolarisation auriculaire, le complexe QRS la dépolarisation ventriculaire rapide, et l’onde T la repolarisation ventriculaire.',
+      ar: 'تعكس موجة P إزالة استقطاب الأذينين، وQRS إزالة استقطاب البطينين، وموجة T إعادة استقطابهما.',
+      en: 'The P wave represents atrial depolarization, QRS represents rapid ventricular depolarization, and the T wave represents ventricular repolarization.',
+    },
+  },
+  {
+    id: 'ecg-12',
+    deviceId: 'ecg',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel rapport de réjection en mode commun (CMRR) minimal est typiquement recherché pour un amplificateur ECG de qualité diagnostique ?',
+      ar: 'ما هي أقل قيمة نموذجية لمعدل رفض الوضع المشترك (CMRR) لمضخم ECG التشخيصي؟',
+      en: 'What minimum common-mode rejection ratio (CMRR) is typically targeted for a diagnostic ECG amplifier?',
+    },
+    options: [
+      { fr: '≥ 90 à 100 dB', ar: '≥ 90 إلى 100 ديسيبل', en: '≥ 90 to 100 dB' },
+      { fr: '10 dB', ar: '10 ديسيبل', en: '10 dB' },
+      { fr: '25 dB', ar: '25 ديسيبل', en: '25 dB' },
+      { fr: '0 dB', ar: '0 ديسيبل', en: '0 dB' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Un CMRR élevé (≥ 90–100 dB) permet de rejeter les tensions parasites 50/60 Hz mille fois supérieures au signal cardiaque utile.',
+      ar: 'يمكّن CMRR العالي من رفض تشويش الشبكة الكهربائية الذي يفوق إشارة القلب بمئات المرات.',
+      en: 'A high CMRR (≥ 90–100 dB) suppresses 50/60 Hz mains voltages that are orders of magnitude larger than the cardiac signal.',
     },
   },
 
-  // ===================== 2. ULTRASOUND (10 questions) =====================
+  // ===================== 2. ULTRASOUND (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'us-1',
     deviceId: 'ultrasound',
@@ -216,17 +282,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel phénomène physique permet aux sondes échographiques d’émettre et de recevoir des ultrasons ?',
       ar: 'أي ظاهرة فيزيائية تسمح لمسابر الإيكوغراف بإرسال واستقبال الموجات فوق الصوتية؟',
+      en: 'Which physical phenomenon enables ultrasound probes to transmit and receive acoustic waves?',
     },
     options: [
-      { fr: 'L’effet piézoélectrique', ar: 'التأثير الكهروضغطي' },
-      { fr: 'La résonance magnétique nucléaire', ar: 'الرنين المغناطيسي النووي' },
-      { fr: 'Le rayonnement de freinage', ar: 'الإشعاع الكابح' },
-      { fr: 'L’effet photoélectrique X', ar: 'التأثير الكهروضوئي السيني' },
+      { fr: 'L’effet piézoélectrique', ar: 'التأثير الكهروضغطي', en: 'The piezoelectric effect' },
+      { fr: 'La résonance magnétique nucléaire', ar: 'الرنين المغناطيسي النووي', en: 'Nuclear magnetic resonance' },
+      { fr: 'Le rayonnement de freinage', ar: 'الإشعاع الكابح', en: 'Bremsstrahlung radiation' },
+      { fr: 'L’effet photoélectrique X', ar: 'التأثير الكهروضوئي السيني', en: 'X-ray photoelectric effect' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les cristaux PZT convertissent réversiblement une impulsion électrique en vibration mécanique ultrasonore et vice versa.',
       ar: 'تحول بلورات PZT النبضات الكهربائية إلى اهتزازات فوق صوتية والعكس بالعكس.',
+      en: 'PZT crystals reversibly convert electrical pulses into mechanical ultrasonic vibrations and returning echoes back into voltage.',
     },
   },
   {
@@ -237,17 +305,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle sonde choisir pour une exploration vasculaire superficielle de haute résolution ?',
       ar: 'أي مسبار يُفضل لفحص الأوعية السطحية بدقة عالية؟',
+      en: 'Which transducer is preferred for high-resolution superficial vascular imaging?',
     },
     options: [
-      { fr: 'Sonde linéaire haute fréquence (7–15 MHz)', ar: 'مسبار خطي عالي التردد (7–15 ميغاهرتز)' },
-      { fr: 'Sonde convexe basse fréquence (2–3 MHz)', ar: 'مسبار محدب منخفض التردد (2–3 ميغاهرتز)' },
-      { fr: 'Antenne RF de surface', ar: 'ملف تردد راديوي' },
-      { fr: 'Détecteur plan DR', ar: 'كاشف رقمي مسطح' },
+      { fr: 'Sonde linéaire haute fréquence (7–15 MHz)', ar: 'مسبار خطي عالي التردد (7–15 ميغاهرتز)', en: 'High-frequency linear array (7–15 MHz)' },
+      { fr: 'Sonde convexe basse fréquence (2–3 MHz)', ar: 'مسبار محدب منخفض التردد (2–3 ميغاهرتز)', en: 'Low-frequency convex probe (2–3 MHz)' },
+      { fr: 'Antenne RF de surface', ar: 'ملف تردد راديوي', en: 'Surface RF coil' },
+      { fr: 'Détecteur plan DR', ar: 'كاشف رقمي مسطح', en: 'Flat-panel DR detector' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Plus la fréquence est élevée, meilleure est la résolution axiale mais plus l’atténuation limite la profondeur.',
       ar: 'التردد العالي يوفر دقة تصوير ممتازة للأعضاء السطحية على حساب عمق الاختراق.',
+      en: 'Higher frequencies deliver superior axial resolution at the expense of greater attenuation and shallower penetration.',
     },
   },
   {
@@ -258,15 +328,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'L’échographie utilise des rayonnements ionisants dangereux pour la femme enceinte.',
       ar: 'يستخدم جهاز الإيكوغراف إشعاعات مؤينة خطرة على المرأة الحامل.',
+      en: 'Medical ultrasound relies on ionizing radiation that is unsafe during pregnancy.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 1,
     explanation: {
       fr: 'Faux : ce sont des ondes mécaniques acoustiques non ionisantes, ce qui rend l’échographie idéale en obstétrique.',
       ar: 'خطأ: يعتمد على موجات صوتية ميكانيكية غير مؤينة وآمنة لمتابعة الحمل.',
+      en: 'False: ultrasound uses non-ionizing mechanical acoustic waves, making it safe and ideal for obstetrics.',
     },
   },
   {
@@ -277,17 +349,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Pourquoi applique-t-on un gel acoustique entre la sonde et la peau ?',
       ar: 'لماذا يُوضع الجل الصوتي بين المسبار وجلد المريض؟',
+      en: 'Why is acoustic coupling gel applied between the transducer and the skin?',
     },
     options: [
-      { fr: 'Pour éliminer l’air et adapter l’impédance acoustique', ar: 'لإزالة الهواء ومواءمة المعاوقة الصوتية' },
-      { fr: 'Pour refroidir la batterie du moniteur', ar: 'لتبريد بطارية الشاشة' },
-      { fr: 'Pour bloquer les rayons X diffusés', ar: 'لمنع الأشعة السينية المشتتة' },
-      { fr: 'Pour augmenter la conductivité ECG', ar: 'لرفع ناقلية تخطيط القلب' },
+      { fr: 'Pour éliminer l’air et adapter l’impédance acoustique', ar: 'لإزالة الهواء ومواءمة المعاوقة الصوتية', en: 'To eliminate air gaps and match acoustic impedance' },
+      { fr: 'Pour refroidir la batterie du moniteur', ar: 'لتبريد بطارية الشاشة', en: 'To cool the monitor battery' },
+      { fr: 'Pour bloquer les rayons X diffusés', ar: 'لمنع الأشعة السينية المشتتة', en: 'To block scattered X-rays' },
+      { fr: 'Pour augmenter la conductivité ECG', ar: 'لرفع ناقلية تخطيط القلب', en: 'To increase ECG conductivity' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Sans gel, la fine couche d’air réfléchit plus de 99,9 % des ultrasons à cause du fort écart d’impédance acoustique.',
       ar: 'بدون الجل يعكس الهواء أكثر من 99.9% من الموجات فوق الصوتية بسبب فرق المعاوقة الكبير.',
+      en: 'Without gel, trapped air reflects over 99.9% of ultrasound energy due to the huge acoustic impedance mismatch.',
     },
   },
   {
@@ -298,17 +372,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel est le rôle du contrôle TGC (Time Gain Compensation) ?',
       ar: 'ما هي وظيفة تعويض الكسب بالعمق (TGC)؟',
+      en: 'What is the purpose of Time Gain Compensation (TGC)?',
     },
     options: [
-      { fr: 'Compenser l’atténuation croissante des échos profonds', ar: 'تعويض توهين الأصداء القادمة من الأعماق' },
-      { fr: 'Changer la couleur du texte DICOM', ar: 'تغيير لون بيانات DICOM' },
-      { fr: 'Augmenter la pression du brassard NIBP', ar: 'رفع ضغط الكفة الهوائية' },
-      { fr: 'Stériliser la sonde après l’examen', ar: 'تعقيم المسبار بعد الفحص' },
+      { fr: 'Compenser l’atténuation croissante des échos profonds', ar: 'تعويض توهين الأصداء القادمة من الأعماق', en: 'Compensate for greater attenuation of deeper echoes' },
+      { fr: 'Changer la couleur du texte DICOM', ar: 'تغيير لون بيانات DICOM', en: 'Change DICOM text colors' },
+      { fr: 'Augmenter la pression du brassard NIBP', ar: 'رفع ضغط الكفة الهوائية', en: 'Raise NIBP cuff pressure' },
+      { fr: 'Stériliser la sonde après l’examen', ar: 'تعقيم المسبار بعد الفحص', en: 'Sterilize the probe after scanning' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les échos revenant de grandes profondeurs arrivent plus faibles ; le TGC applique un gain croissant en fonction du temps de retour.',
       ar: 'تصل الأصداء العميقة أضعف، فيقوم TGC برفع كسبها تدريجياً حسب عمقها لتوحيد سطوع الصورة.',
+      en: 'Deeper echoes return weaker; TGC boosts gain progressively with arrival time to keep tissue brightness uniform.',
     },
   },
   {
@@ -319,17 +395,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Que mesure principalement le mode Doppler en échographie ?',
       ar: 'ماذا يقيس وضع دوبلر بشكل رئيسي في الإيكوغراف؟',
+      en: 'What does Doppler mode primarily measure in ultrasound imaging?',
     },
     options: [
-      { fr: 'La vitesse et le sens du flux sanguin', ar: 'سرعة واتجاه تدفق الدم' },
-      { fr: 'La densité osseuse en Unités Hounsfield', ar: 'كثافة العظم بوحدات هاونسفيلد' },
-      { fr: 'Le potentiel d’action myocardique', ar: 'الجهد الكهربائي لعضلة القلب' },
-      { fr: 'La pression transmembranaire TMP', ar: 'الضغط عبر الغشاء TMP' },
+      { fr: 'La vitesse et le sens du flux sanguin', ar: 'سرعة واتجاه تدفق الدم', en: 'Blood flow velocity and direction' },
+      { fr: 'La densité osseuse en Unités Hounsfield', ar: 'كثافة العظم بوحدات هاونسفيلد', en: 'Bone density in Hounsfield Units' },
+      { fr: 'Le potentiel d’action myocardique', ar: 'الجهد الكهربائي لعضلة القلب', en: 'Myocardial action potential' },
+      { fr: 'La pression transmembranaire TMP', ar: 'الضغط عبر الغشاء TMP', en: 'Transmembrane pressure (TMP)' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le décalage fréquentiel entre l’onde émise et l’écho renvoyé par les globules rouges en mouvement indique la vitesse et la direction du flux.',
       ar: 'يعكس انزياح التردد بين الموجة المرسلة والمنعكسة عن كريات الدم سرعة واتجاه الجريان.',
+      en: 'The frequency shift of echoes reflected from moving red blood cells reveals both flow speed and direction.',
     },
   },
   {
@@ -340,15 +418,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Des bandes noires verticales fixes sur l’image échographique indiquent souvent des cristaux PZT morts ou fissurés dans la sonde.',
       ar: 'ظهور خطوط سوداء عمودية ثابتة في صورة الإيكو يشير غالباً إلى تلف بعض بلورات المسبار.',
+      en: 'Fixed vertical black bands in an ultrasound image often indicate dead or cracked PZT elements in the probe.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : chaque élément endommagé ne peut plus émettre ni recevoir correctement, créant une colonne d’ombre verticale.',
       ar: 'صحيح: يؤدي تلف عناصر PZT أو مساراتها إلى فقدان الإشارة وظهور شريط داكن عمودي.',
+      en: 'True: damaged transducer elements fail to transmit or receive echoes, producing persistent vertical dropout columns.',
     },
   },
   {
@@ -359,17 +439,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Dans les tissus mous, quelle est la célérité moyenne des ultrasons utilisée pour calculer les profondeurs ?',
       ar: 'ما هي السرعة المتوسطة للموجات فوق الصوتية في الأنسجة الرخوة؟',
+      en: 'What average speed of sound in soft tissue do ultrasound systems assume to compute echo depth?',
     },
     options: [
-      { fr: '≈ 1 540 m/s', ar: '≈ 1540 متر/ثانية' },
-      { fr: '≈ 340 m/s', ar: '≈ 340 متر/ثانية' },
-      { fr: '≈ 3 × 10⁸ m/s', ar: '≈ 3 × 10⁸ متر/ثانية' },
-      { fr: '≈ 100 m/s', ar: '≈ 100 متر/ثانية' },
+      { fr: '≈ 1 540 m/s', ar: '≈ 1540 متر/ثانية', en: '≈ 1,540 m/s' },
+      { fr: '≈ 340 m/s', ar: '≈ 340 متر/ثانية', en: '≈ 340 m/s' },
+      { fr: '≈ 3 × 10⁸ m/s', ar: '≈ 3 × 10⁸ متر/ثانية', en: '≈ 3 × 10⁸ m/s' },
+      { fr: '≈ 100 m/s', ar: '≈ 100 متر/ثانية', en: '≈ 100 m/s' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les échographes calibrent le calcul de profondeur (d = c·t/2) sur la vitesse acoustique moyenne des tissus mous, soit 1 540 m/s.',
       ar: 'تعتمد أجهزة الإيكو سرعة 1540 م/ث لحساب عمق الأعضاء من زمن عودة الصدى.',
+      en: 'Ultrasound machines compute depth via d = c·t/2 using the standard soft-tissue sound speed of 1,540 m/s.',
     },
   },
   {
@@ -380,17 +462,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quels deux indices de sécurité acoustique doivent être surveillés à l’écran en échographie ?',
       ar: 'ما هما مؤشرا السلامة الصوتية الواجب مراقبتهما على شاشة الإيكو؟',
+      en: 'Which two acoustic safety indices must be monitored on an ultrasound display?',
     },
     options: [
-      { fr: 'TI (thermique) et MI (mécanique)', ar: 'TI (الحراري) وMI (الميكانيكي)' },
-      { fr: 'kV et mAs', ar: 'kV وmAs' },
-      { fr: 'UH et PDL', ar: 'HU وDLP' },
-      { fr: 'PEEP et FiO₂', ar: 'PEEP وFiO₂' },
+      { fr: 'TI (thermique) et MI (mécanique)', ar: 'TI (الحراري) وMI (الميكانيكي)', en: 'TI (Thermal) and MI (Mechanical)' },
+      { fr: 'kV et mAs', ar: 'kV وmAs', en: 'kV and mAs' },
+      { fr: 'UH et PDL', ar: 'HU وDLP', en: 'HU and DLP' },
+      { fr: 'PEEP et FiO₂', ar: 'PEEP وFiO₂', en: 'PEEP and FiO₂' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'TI indique le risque d’échauffement tissulaire et MI le risque de cavitation acoustique.',
       ar: 'يدل TI على احتمال ارتفاع الحرارة وMI على احتمال التكهف الميكانيكي للأنسجة.',
+      en: 'TI indicates potential tissue heating, while MI indicates the likelihood of mechanical cavitation.',
     },
   },
   {
@@ -401,19 +485,65 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'La vitesse de propagation étant fixe, le temps de retour d’un écho est proportionnel au double de la profondeur de l’organe.',
       ar: 'بما أن سرعة الصوت ثابتة، فإن زمن عودة الصدى يتناسب مع ضعف عمق العضو.',
+      en: 'With constant sound speed, echo round-trip time is proportional to twice the reflector depth.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : l’onde effectue un trajet aller-retour (2d = c·t), donc t = 2d/c.',
       ar: 'صحيح: تقطع الموجة مسافة ذهاب وإياب تساوي ضعف العمق.',
+      en: 'True: the pulse travels to the target and back (2d = c·t), so t = 2d/c.',
+    },
+  },
+  {
+    id: 'us-11',
+    deviceId: 'ultrasound',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quelle formule donne le coefficient de réflexion en intensité R à l’interface entre deux milieux d’impédances Z₁ et Z₂ ?',
+      ar: 'أي معادلة تحدد معامل انعكاس شدة الموجة R عند الحد الفاصل بين وسطين بمعاوقتين Z₁ وZ₂؟',
+      en: 'Which formula gives the intensity reflection coefficient R at an interface between impedances Z₁ and Z₂?',
+    },
+    options: [
+      { fr: 'R = ((Z₂ − Z₁) / (Z₂ + Z₁))²', ar: 'R = ((Z₂ − Z₁) / (Z₂ + Z₁))²', en: 'R = ((Z₂ − Z₁) / (Z₂ + Z₁))²' },
+      { fr: 'R = Z₁ × Z₂', ar: 'R = Z₁ × Z₂', en: 'R = Z₁ × Z₂' },
+      { fr: 'R = ½ · Z₁ · Z₂²', ar: 'R = ½ · Z₁ · Z₂²', en: 'R = ½ · Z₁ · Z₂²' },
+      { fr: 'R = Z₁ + Z₂', ar: 'R = Z₁ + Z₂', en: 'R = Z₁ + Z₂' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Plus l’écart d’impédance acoustique entre Z₁ et Z₂ est grand (ex : tissu mou / air ou os), plus la proportion d’énergie réfléchie est élevée.',
+      ar: 'كلما زاد الفرق بين معاوقتي الوسطين زادت نسبة الموجات المنعكسة عند السطح الفاصل.',
+      en: 'The greater the mismatch between Z₁ and Z₂ (such as tissue-air or tissue-bone), the stronger the reflected echo.',
+    },
+  },
+  {
+    id: 'us-12',
+    deviceId: 'ultrasound',
+    kind: 'tf',
+    difficulty: 'hard',
+    question: {
+      fr: 'L’immersion dans l’alcool fort ou l’autoclavage vapeur est la méthode standard pour désinfecter une sonde échographique externe.',
+      ar: 'يُعد التعقيم بالبخار (الأوتوكلاف) الطريقة القياسية لتطهير مسابر الإيكو الخارجية.',
+      en: 'Steam autoclaving is the standard disinfection method for external ultrasound probes.',
+    },
+    options: [
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
+    ],
+    correctIndex: 1,
+    explanation: {
+      fr: 'Faux : la chaleur et la pression de l’autoclave détruisent la lentille acoustique et les cristaux PZT ; on utilise des lingettes/produits compatibles validés.',
+      ar: 'خطأ: تتلف حرارة الأوتوكلاف العدسة الصوتية وبلورات PZT؛ يجب استخدام مطهرات معتمدة للمسبار.',
+      en: 'False: autoclave heat and pressure destroy the lens and PZT crystals; only approved low/high-level compatible disinfectants should be used.',
     },
   },
 
-  // ===================== 3. MRI (10 questions) =====================
+  // ===================== 3. MRI (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'mri-1',
     deviceId: 'mri',
@@ -422,17 +552,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel noyau atomique est principalement exploité par l’IRM clinique ?',
       ar: 'أي نواة ذرية يُعتمد عليها بشكل رئيسي في التصوير بالرنين المغناطيسي السريري؟',
+      en: 'Which atomic nucleus is primarily imaged in clinical MRI?',
     },
     options: [
-      { fr: 'Le proton d’hydrogène (¹H)', ar: 'بروتون الهيدروجين (¹H)' },
-      { fr: 'Le calcium osseux (Ca)', ar: 'الكالسيوم (Ca)' },
-      { fr: 'Le tungstène (W)', ar: 'التنجستن (W)' },
-      { fr: 'L’argon (Ar)', ar: 'الأرغون (Ar)' },
+      { fr: 'Le proton d’hydrogène (¹H)', ar: 'بروتون الهيدروجين (¹H)', en: 'The hydrogen proton (¹H)' },
+      { fr: 'Le calcium osseux (Ca)', ar: 'الكالسيوم (Ca)', en: 'Bone calcium (Ca)' },
+      { fr: 'Le tungstène (W)', ar: 'التنجستن (W)', en: 'Tungsten (W)' },
+      { fr: 'L’argon (Ar)', ar: 'الأرغون (Ar)', en: 'Argon (Ar)' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’hydrogène est très abondant dans le corps humain (eau, graisses) et possède un fort moment magnétique nucléaire.',
       ar: 'الهيدروجين وفير جداً في الماء والدهون داخل الجسم ويمتلك عزماً مغناطيسياً قوياً.',
+      en: 'Hydrogen is abundant in body water and fat and exhibits a strong nuclear magnetic moment.',
     },
   },
   {
@@ -443,17 +575,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle est approximativement la fréquence de Larmor des protons ¹H dans un aimant IRM de 1,5 Tesla ?',
       ar: 'كم يبلغ تقريباً تردد لارمور لبروتونات الهيدروجين عند شدة مجال 1.5 تسلا؟',
+      en: 'What is the approximate Larmor frequency of ¹H protons in a 1.5 Tesla MRI scanner?',
     },
     options: [
-      { fr: '63,87 MHz', ar: '63.87 ميغاهرتز' },
-      { fr: '50 Hz', ar: '50 هرتز' },
-      { fr: '5 MHz', ar: '5 ميغاهرتز' },
-      { fr: '127,7 MHz', ar: '127.7 ميغاهرتز' },
+      { fr: '63,87 MHz', ar: '63.87 ميغاهرتز', en: '63.87 MHz' },
+      { fr: '50 Hz', ar: '50 هرتز', en: '50 Hz' },
+      { fr: '5 MHz', ar: '5 ميغاهرتز', en: '5 MHz' },
+      { fr: '127,7 MHz', ar: '127.7 ميغاهرتز', en: '127.7 MHz' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Selon Larmor : 42,58 MHz/T × 1,5 T = 63,87 MHz. (127,7 MHz correspond à 3,0 T.)',
       ar: 'وفق معادلة لارمور: 42.58 × 1.5 = 63.87 ميغاهرتز.',
+      en: 'By the Larmor equation: 42.58 MHz/T × 1.5 T = 63.87 MHz (127.7 MHz corresponds to 3.0 T).',
     },
   },
   {
@@ -464,15 +598,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Le champ magnétique principal B₀ d’une IRM supraconductrice reste actif en permanence, même lorsque la console est éteinte.',
       ar: 'يبقى المجال المغناطيسي الرئيسي B₀ فعالاً طوال الوقت حتى عند إطفاء لوحة التحكم.',
+      en: 'The main B₀ magnetic field of a superconducting MRI stays continuously active even when the console is turned off.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : un aimant supraconducteur est toujours magnétisé tant que les bobines baignent dans l’hélium liquide, d’où le risque permanent d’effet projectile.',
       ar: 'صحيح: المغناطيس فائق التوصيل يبقى مشحوناً دائماً مادام مبرداً بالهيليوم السائل.',
+      en: 'True: a superconducting magnet remains energized as long as its coils stay cooled in liquid helium, posing a constant projectile hazard.',
     },
   },
   {
@@ -483,17 +619,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel liquide cryogénique maintient les bobines de l’aimant IRM en état de supraconductivité ?',
       ar: 'أي سائل تبريد فائق يحافظ على موصلية ملفات مغناطيس الرنين؟',
+      en: 'Which cryogenic liquid keeps MRI magnet coils in a superconducting state?',
     },
     options: [
-      { fr: 'L’hélium liquide (~4,2 K)', ar: 'الهيليوم السائل (~4.2 كلفن)' },
-      { fr: 'L’eau distillée', ar: 'الماء المقطر' },
-      { fr: 'L’huile minérale', ar: 'الزيت المعدني' },
-      { fr: 'L’oxygène liquide', ar: 'الأكسجين السائل' },
+      { fr: 'L’hélium liquide (~4,2 K)', ar: 'الهيليوم السائل (~4.2 كلفن)', en: 'Liquid helium (~4.2 K)' },
+      { fr: 'L’eau distillée', ar: 'الماء المقطر', en: 'Distilled water' },
+      { fr: 'L’huile minérale', ar: 'الزيت المعدني', en: 'Mineral oil' },
+      { fr: 'L’oxygène liquide', ar: 'الأكسجين السائل', en: 'Liquid oxygen' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’hélium liquide refroidit l’alliage NbTi à environ 4,2 K (-269 °C), annulant la résistance électrique.',
       ar: 'يبرد الهيليوم السائل الملفات إلى نحو -269 مئوية لإلغاء المقاومة الكهربائية.',
+      en: 'Liquid helium cools NbTi coils to ~4.2 K (-269 °C), eliminating electrical resistance.',
     },
   },
   {
@@ -504,17 +642,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel composant est responsable du bruit acoustique intense pendant une séquence IRM ?',
       ar: 'ما المكون المسؤول عن الضجيج المرتفع أثناء فحص الرنين المغناطيسي؟',
+      en: 'Which subsystem causes the loud knocking acoustic noise during an MRI scan?',
     },
     options: [
-      { fr: 'Les bobines de gradient soumises aux forces de Lorentz', ar: 'ملفات التدرج المغناطيسي بسبب قوى لورنتز' },
-      { fr: 'La table du patient', ar: 'طاولة المريض' },
-      { fr: 'L’imprimante laser', ar: 'الطابعة الليزرية' },
-      { fr: 'La pompe à vide du tube X', ar: 'مضخة التفريغ' },
+      { fr: 'Les bobines de gradient soumises aux forces de Lorentz', ar: 'ملفات التدرج المغناطيسي بسبب قوى لورنتز', en: 'Gradient coils experiencing Lorentz forces' },
+      { fr: 'La table du patient', ar: 'طاولة المريض', en: 'The patient table motor' },
+      { fr: 'L’imprimante laser', ar: 'الطابعة الليزرية', en: 'The laser printer' },
+      { fr: 'La pompe à vide du tube X', ar: 'مضخة التفريغ', en: 'The X-ray vacuum pump' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La commutation rapide de forts courants dans les bobines de gradient au sein du champ B₀ génère des vibrations mécaniques puissantes.',
       ar: 'تغير التيارات السريع داخل ملفات التدرج بوجود المجال الرئيسي يسبب اهتزازات صوتية عالية.',
+      en: 'Rapidly switched high currents in the gradient coils inside B₀ induce strong Lorentz forces and mechanical vibrations.',
     },
   },
   {
@@ -525,17 +665,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'À quoi sert la cage de Faraday entourant la salle d’examen IRM ?',
       ar: 'ما الغرض من قفص فاراداي المحيط بغرفة الرنين المغناطيسي؟',
+      en: 'What is the purpose of the Faraday cage enclosing an MRI exam room?',
     },
     options: [
-      { fr: 'Bloquer les interférences radiofréquence (RF) externes', ar: 'حجب التشويش الراديوي (RF) الخارجي' },
-      { fr: 'Absorber les rayons X diffusés', ar: 'امتصاص الأشعة السينية المشتتة' },
-      { fr: 'Refroidir l’hélium liquide', ar: 'تبريد الهيليوم السائل' },
-      { fr: 'Mesurer la tension artérielle', ar: 'قياس ضغط الدم' },
+      { fr: 'Bloquer les interférences radiofréquence (RF) externes', ar: 'حجب التشويش الراديوي (RF) الخارجي', en: 'Block external radiofrequency (RF) interference' },
+      { fr: 'Absorber les rayons X diffusés', ar: 'امتصاص الأشعة السينية المشتتة', en: 'Absorb scattered X-rays' },
+      { fr: 'Refroidir l’hélium liquide', ar: 'تبريد الهيليوم السائل', en: 'Cool the liquid helium' },
+      { fr: 'Mesurer la tension artérielle', ar: 'قياس ضغط الدم', en: 'Measure blood pressure' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les signaux RMN étant extrêmement faibles, le blindage cuivre/aluminium empêche les ondes radio ambiantes de parasiter l’image.',
       ar: 'يمنع الغلاف المعدني دخول الموجات الراديوية الخارجية التي تشوّه إشارة الرنين الضعيفة.',
+      en: 'Because MR signals are extremely faint, copper/aluminum RF shielding prevents external radio waves from corrupting images.',
     },
   },
   {
@@ -546,15 +688,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Lors d’un quench magnétique, le personnel doit vérifier l’évacuation par le tube externe et surveiller le taux d’oxygène ambiant.',
       ar: 'عند حدوث إخماد مغناطيسي (Quench)، يجب التحقق من تصريف الغاز ومراقبة نسبة الأكسجين بالغرفة.',
+      en: 'During a magnet quench, staff must ensure external venting and monitor room oxygen levels.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : l’évaporation massive de l’hélium peut chasser l’oxygène de la pièce et créer un risque grave d’asphyxie.',
       ar: 'صحيح: تبخر الهيليوم السريع قد يحل محل الأكسجين ويسبب خطر الاختناق.',
+      en: 'True: rapid helium boil-off can displace breathable oxygen and cause a severe asphyxiation hazard.',
     },
   },
   {
@@ -565,17 +709,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Lequel de ces objets est strictement interdit à proximité de l’aimant IRM ?',
       ar: 'أي من الأجسام التالية ممنوع منعاً باتاً قرب مغناطيس الرنين؟',
+      en: 'Which of these objects is strictly prohibited near the MRI magnet bore?',
     },
     options: [
-      { fr: 'Une bouteille d’oxygène en acier ferromagnétique', ar: 'أسطوانة أكسجين من الفولاذ المغناطيسي' },
-      { fr: 'Un drap en coton', ar: 'غطاء قطني' },
-      { fr: 'Des bouchons d’oreille en mousse', ar: 'سدادات أذن إسفنجية' },
-      { fr: 'Un coussin en plastique', ar: 'وسادة بلاستيكية' },
+      { fr: 'Une bouteille d’oxygène en acier ferromagnétique', ar: 'أسطوانة أكسجين من الفولاذ المغناطيسي', en: 'A ferromagnetic steel oxygen cylinder' },
+      { fr: 'Un drap en coton', ar: 'غطاء قطني', en: 'A cotton sheet' },
+      { fr: 'Des bouchons d’oreille en mousse', ar: 'سدادات أذن إسفنجية', en: 'Foam earplugs' },
+      { fr: 'Un coussin en plastique', ar: 'وسادة بلاستيكية', en: 'A plastic positioning cushion' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Une bouteille ferromagnétique devient un projectile extrêmement dangereux attiré à grande vitesse vers le centre de l’aimant.',
       ar: 'تنجذب الأجسام الفولاذية بسرعة هائلة نحو تجويف المغناطيس مشكلة خطراً قاتلاً.',
+      en: 'A steel cylinder becomes a lethal high-speed projectile drawn toward the magnet isocenter.',
     },
   },
   {
@@ -586,17 +732,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Que mesure l’indicateur SAR surveillé pendant l’examen IRM ?',
       ar: 'ماذا يقيس المؤشر SAR أثناء فحص الرنين المغناطيسي؟',
+      en: 'What does the SAR metric monitored during an MRI exam measure?',
     },
     options: [
-      { fr: 'L’énergie radiofréquence absorbée et convertie en chaleur tissulaire (W/kg)', ar: 'الطاقة الراديوية الممتصة وتحولها إلى حرارة بالأنسجة (واط/كغ)' },
-      { fr: 'La dose de rayons X', ar: 'جرعة الأشعة السينية' },
-      { fr: 'La vitesse de rotation du statif', ar: 'سرعة دوران الحامل' },
-      { fr: 'Le taux d’urée sanguin', ar: 'نسبة اليوريا بالدم' },
+      { fr: 'L’énergie radiofréquence absorbée et convertie en chaleur tissulaire (W/kg)', ar: 'الطاقة الراديوية الممتصة وتحولها إلى حرارة بالأنسجة (واط/كغ)', en: 'RF energy absorbed and turned into tissue heating (W/kg)' },
+      { fr: 'La dose de rayons X', ar: 'جرعة الأشعة السينية', en: 'Ionizing X-ray dose' },
+      { fr: 'La vitesse de rotation du statif', ar: 'سرعة دوران الحامل', en: 'Gantry rotation speed' },
+      { fr: 'Le taux d’urée sanguin', ar: 'نسبة اليوريا بالدم', en: 'Blood urea level' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le Specific Absorption Rate (SAR) protège le patient contre un échauffement excessif induit par les impulsions RF.',
       ar: 'يحمي معدل الامتصاص النوعي المريض من ارتفاع حرارة الأنسجة بسبب النبضات الراديوية.',
+      en: 'Specific Absorption Rate (SAR) limits excessive patient heating caused by radiofrequency excitation pulses.',
     },
   },
   {
@@ -607,19 +755,67 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'L’IRM est généralement supérieure au scanner TDM pour le contraste des tissus mous (cerveau, ligaments, moelle).',
       ar: 'يتفوق الرنين المغناطيسي عموماً على المقطعي المحوسب في إظهار تباين الأنسجة الرخوة.',
+      en: 'MRI generally provides superior soft-tissue contrast compared with CT for brain, ligaments, and spinal cord.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : les différences de relaxation T1 et T2 procurent un contraste nettement supérieur pour les tissus mous.',
       ar: 'صحيح: توفر أزمنة الارتخاء T1 وT2 تبايناً تشريحياً فائقاً للأنسجة الرخوة.',
+      en: 'True: T1 and T2 relaxation differences yield markedly superior soft-tissue differentiation.',
+    },
+  },
+  {
+    id: 'mri-11',
+    deviceId: 'mri',
+    kind: 'mcq',
+    difficulty: 'medium',
+    question: {
+      fr: 'Quel agent de contraste paramagnétique est le plus souvent injecté pour rehausser les images IRM pondérées T1 ?',
+      ar: 'ما هي مادة التباين المغناطيسية الأكثر استخداماً لتحسين صور الرنين الموزونة T1؟',
+      en: 'Which paramagnetic contrast agent is most commonly injected to enhance T1-weighted MRI images?',
+    },
+    options: [
+      { fr: 'Chélates de gadolinium', ar: 'مركبات الغادولينيوم', en: 'Gadolinium chelates' },
+      { fr: 'Iode hydrosoluble', ar: 'اليود المائي', en: 'Water-soluble iodine' },
+      { fr: 'Sulfate de baryum', ar: 'كبريتات الباريوم', en: 'Barium sulfate' },
+      { fr: 'Hélium gazeux', ar: 'غاز الهيليوم', en: 'Helium gas' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Le gadolinium raccourcit fortement le temps de relaxation T1 des tissus où il s’accumule, les faisant apparaître plus brillants.',
+      ar: 'يُقصر الغادولينيوم زمن الارتخاء T1 مما يجعل الأنسجة والأوعية المعززة أكثر سطوعاً.',
+      en: 'Gadolinium shortens T1 relaxation time where it accumulates, making enhanced vessels and lesions appear bright.',
+    },
+  },
+  {
+    id: 'mri-12',
+    deviceId: 'mri',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel type d’artefact typique en lignes régulières apparaît si la porte de la cage de Faraday reste légèrement entrouverte ?',
+      ar: 'أي تشوه مميز يظهر في صورة الرنين إذا بقي باب قفص فاراداي مفتوحاً جزئياً؟',
+      en: 'Which characteristic artifact appears if the MRI Faraday cage door is left slightly ajar?',
+    },
+    options: [
+      { fr: 'Artefact en fermeture éclair (Zipper artifact)', ar: 'تشوه السحاب (Zipper artifact)', en: 'Zipper artifact' },
+      { fr: 'Artefact en anneau (Ring artifact)', ar: 'تشوه حلقي', en: 'Ring artifact' },
+      { fr: 'Ombre acoustique postérieure', ar: 'ظل صوتي خلفي', en: 'Posterior acoustic shadowing' },
+      { fr: 'Dérive de ligne de base', ar: 'انجراف خط الأساس', en: 'Baseline wander' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Une fuite RF laisse pénétrer un parasite discret à une fréquence fixe, créant une bande pointillée (zipper) dans l’image reconstruite.',
+      ar: 'يسمح تسرب الموجات الراديوية بدخول إشارة تداخل تظهر كخط متقطع يشبه السحاب.',
+      en: 'RF leakage introduces a narrowband external signal that reconstructs as a dashed line across the image.',
     },
   },
 
-  // ===================== 4. CT SCANNER (10 questions) =====================
+  // ===================== 4. CT SCANNER (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'ct-1',
     deviceId: 'ct',
@@ -628,17 +824,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle est la valeur de l’eau pure sur l’échelle des Unités Hounsfield (UH) ?',
       ar: 'ما هي قيمة الماء النقي على مقياس وحدات هاونسفيلد (HU)؟',
+      en: 'What is the Hounsfield Unit (HU) value of pure water on a CT scanner?',
     },
     options: [
-      { fr: '0 UH', ar: '0 HU' },
-      { fr: '-1000 UH', ar: '-1000 HU' },
-      { fr: '+1000 UH', ar: '+1000 HU' },
-      { fr: '+500 UH', ar: '+500 HU' },
+      { fr: '0 UH', ar: '0 HU', en: '0 HU' },
+      { fr: '-1000 UH', ar: '-1000 HU', en: '-1000 HU' },
+      { fr: '+1000 UH', ar: '+1000 HU', en: '+1000 HU' },
+      { fr: '+500 UH', ar: '+500 HU', en: '+500 HU' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’échelle Hounsfield est référencée sur l’eau (0 UH) et l’air (-1000 UH), tandis que l’os cortical dense dépasse +1000 UH.',
       ar: 'الماء النقي هو المرجع الصفري (0 HU)، الهواء (-1000 HU)، والعظم الكثيف يفوق +1000 HU.',
+      en: 'Water is defined as 0 HU, air as -1000 HU, and dense cortical bone exceeds +1000 HU.',
     },
   },
   {
@@ -649,17 +847,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel dispositif permet au statif du scanner TDM de tourner en continu sans emmêler les câbles ?',
       ar: 'ما المكوّن الذي يسمح بدوران حامل التصوير المقطعي باستمرار دون تشابك الكابلات؟',
+      en: 'Which component enables continuous CT gantry rotation without tangling cables?',
     },
     options: [
-      { fr: 'La bague collectrice (Slip Ring)', ar: 'حلقة الانزلاق (Slip Ring)' },
-      { fr: 'Le cryostat à hélium', ar: 'خزان الهيليوم' },
-      { fr: 'La cage de Faraday', ar: 'قفص فاراداي' },
-      { fr: 'Le gel de couplage', ar: 'الجل الصوتي' },
+      { fr: 'La bague collectrice (Slip Ring)', ar: 'حلقة الانزلاق (Slip Ring)', en: 'The slip ring assembly' },
+      { fr: 'Le cryostat à hélium', ar: 'خزان الهيليوم', en: 'The helium cryostat' },
+      { fr: 'La cage de Faraday', ar: 'قفص فاراداي', en: 'The Faraday cage' },
+      { fr: 'Le gel de couplage', ar: 'الجل الصوتي', en: 'Coupling gel' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La bague collectrice transmet puissance et signaux numériques en rotation continue, rendant possible l’acquisition hélicoïdale rapide.',
       ar: 'تنقل حلقة الانزلاق الطاقة والبيانات أثناء الدوران المستمر مما يتيح المسح الحلزوني.',
+      en: 'The slip ring transfers power and high-speed data continuously across the rotating gantry for helical scanning.',
     },
   },
   {
@@ -670,15 +870,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Un scanner TDM utilise un champ magnétique supraconducteur pour former les images.',
       ar: 'يعتمد التصوير المقطعي المحوسب (CT) على مجال مغناطيسي فائق التوصيل لتكوين الصور.',
+      en: 'A CT scanner relies on a superconducting magnetic field to generate images.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 1,
     explanation: {
       fr: 'Faux : le scanner TDM utilise des rayons X et une couronne de détecteurs scintillateurs. C’est l’IRM qui utilise un aimant supraconducteur.',
       ar: 'خطأ: يعتمد المقطعي المحوسب على الأشعة السينية والكواشف، وليس المجال المغناطيسي.',
+      en: 'False: CT uses rotating X-rays and detector arrays; MRI uses a superconducting magnet.',
     },
   },
   {
@@ -689,17 +891,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel artefact typique apparaît lorsqu’une barrette de détecteur CT est décalibrée ?',
       ar: 'ما التشوه المميز الذي يظهر في صورة CT عند اختلال معايرة أحد الكواشف؟',
+      en: 'Which characteristic artifact occurs when a CT detector channel drifts out of calibration?',
     },
     options: [
-      { fr: 'Artefact en anneau (Ring artifact)', ar: 'تشوه حلقي (Ring artifact)' },
-      { fr: 'Artefact en fermeture éclair (Zipper)', ar: 'تشوه السحاب (Zipper)' },
-      { fr: 'Ombre acoustique postérieure', ar: 'ظل صوتي خلفي' },
-      { fr: 'Dérive de ligne de base', ar: 'انجراف خط الأساس' },
+      { fr: 'Artefact en anneau (Ring artifact)', ar: 'تشوه حلقي (Ring artifact)', en: 'Ring artifact' },
+      { fr: 'Artefact en fermeture éclair (Zipper)', ar: 'تشوه السحاب (Zipper)', en: 'Zipper artifact' },
+      { fr: 'Ombre acoustique postérieure', ar: 'ظل صوتي خلفي', en: 'Posterior acoustic shadow' },
+      { fr: 'Dérive de ligne de base', ar: 'انجراف خط الأساس', en: 'Baseline wander' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Une erreur de gain persistante sur un canal de détecteur se projette en cercle concentrique lors de la rétroprojection.',
       ar: 'يُنتج خطأ الكسب في كاشف واحد دائرة متحدة المركز أثناء إعادة بناء الصورة.',
+      en: 'A persistent gain error on one detector element back-projects into concentric circular rings around isocenter.',
     },
   },
   {
@@ -710,17 +914,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel est le rôle du préchauffage (warm-up) et de la calibration air quotidiens en scanner ?',
       ar: 'ما الغرض من التسخين ومعايرة الهواء اليومية قبل تشغيل جهاز CT؟',
+      en: 'What is the purpose of daily CT tube warm-up and air calibration?',
     },
     options: [
-      { fr: 'Stabiliser le tube X et corriger l’homogénéité des détecteurs', ar: 'تثبيت أداء الأنبوب وموازنة استجابة الكواشف' },
-      { fr: 'Charger le condensateur de défibrillation', ar: 'شحن مكثف مزيل الرجفان' },
-      { fr: 'Purger la tubulure de perfusion', ar: 'تفريغ أنبوب التسريب' },
-      { fr: 'Mesurer la SpO2 de la salle', ar: 'قياس أكسجة الهواء' },
+      { fr: 'Stabiliser le tube X et corriger l’homogénéité des détecteurs', ar: 'تثبيت أداء الأنبوب وموازنة استجابة الكواشف', en: 'Thermally stabilize the X-ray tube and equalize detector response' },
+      { fr: 'Charger le condensateur de défibrillation', ar: 'شحن مكثف مزيل الرجفان', en: 'Charge the defibrillator capacitor' },
+      { fr: 'Purger la tubulure de perfusion', ar: 'تفريغ أنبوب التسريب', en: 'Prime the infusion tubing' },
+      { fr: 'Mesurer la SpO2 de la salle', ar: 'قياس أكسجة الهواء', en: 'Measure ambient SpO2' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Ils prolongent la durée de vie de l’anode et assurent une échelle Hounsfield exacte et sans anneaux.',
       ar: 'يطيل ذلك عمر الأنبوب ويضمن دقة وحدات هاونسفيلد وخلو الصور من التشوهات.',
+      en: 'Warm-up prevents thermal shock to the anode, while air calibration preserves HU accuracy and prevents ring artifacts.',
     },
   },
   {
@@ -731,17 +937,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quels indicateurs dosimétriques sont affichés après chaque examen CT ?',
       ar: 'ما مؤشرا الجرعة الإشعاعية المعروضان بعد كل فحص مقطعي؟',
+      en: 'Which two dose indicators are reported after every CT scan?',
     },
     options: [
-      { fr: 'CTDIvol et PDL (DLP)', ar: 'CTDIvol وDLP' },
-      { fr: 'TI et MI', ar: 'TI وMI' },
-      { fr: 'PAS et PAD', ar: 'PAS وPAD' },
-      { fr: 'CMRR et SNR', ar: 'CMRR وSNR' },
+      { fr: 'CTDIvol et PDL (DLP)', ar: 'CTDIvol وDLP', en: 'CTDIvol and DLP' },
+      { fr: 'TI et MI', ar: 'TI وMI', en: 'TI and MI' },
+      { fr: 'PAS et PAD', ar: 'PAS وPAD', en: 'SBP and DBP' },
+      { fr: 'CMRR et SNR', ar: 'CMRR وSNR', en: 'CMRR and SNR' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'CTDIvol (mGy) reflète la dose par coupe et le PDL/DLP (mGy·cm) reflète la dose totale délivrée sur la longueur explorée.',
       ar: 'يمثل CTDIvol الجرعة المقطعية بينما يمثل DLP الجرعة الكلية على طول المنطقة المفحوصة.',
+      en: 'CTDIvol (mGy) describes dose per slice, and DLP (mGy·cm) integrates dose over the total scan length.',
     },
   },
   {
@@ -752,15 +960,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'L’air pur a une radiodensité proche de -1000 UH en scanner TDM.',
       ar: 'تبلغ كثافة الهواء النقي في التصوير المقطعي حوالي -1000 وحدة هاونسفيلد.',
+      en: 'Pure air has a CT radiodensity close to -1000 HU.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : l’atténuation de l’air étant quasi nulle (µ_air ≈ 0), la formule donne -1000 UH.',
       ar: 'صحيح: توهين الهواء يقارب الصفر، لذا تساوي قيمته -1000 HU.',
+      en: 'True: because air attenuation is nearly zero (µ_air ≈ 0), the HU equation yields -1000 HU.',
     },
   },
   {
@@ -771,17 +981,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'En scanner hélicoïdal, un pas d’hélice (pitch) supérieur à 1 implique généralement :',
       ar: 'في المسح الحلزوني، زيادة خطوة اللولب (Pitch > 1) تعني عادة:',
+      en: 'In helical CT, choosing a pitch greater than 1 generally results in:',
     },
     options: [
-      { fr: 'Une acquisition plus rapide et une dose réduite', ar: 'تصويراً أسرع وجرعة إشعاعية أقل' },
-      { fr: 'Un arrêt de rotation du tube', ar: 'توقف دوران الأنبوب' },
-      { fr: 'Une dose doublée obligatoirement', ar: 'مضاعفة الجرعة حتماً' },
-      { fr: 'Un passage en mode IRM', ar: 'التحول إلى وضع الرنين' },
+      { fr: 'Une acquisition plus rapide et une dose réduite', ar: 'تصويراً أسرع وجرعة إشعاعية أقل', en: 'Faster scan time and lower radiation dose' },
+      { fr: 'Un arrêt de rotation du tube', ar: 'توقف دوران الأنبوب', en: 'Stopped gantry rotation' },
+      { fr: 'Une dose doublée obligatoirement', ar: 'مضاعفة الجرعة حتماً', en: 'Mandatory doubling of dose' },
+      { fr: 'Un passage en mode IRM', ar: 'التحول إلى وضع الرنين', en: 'Switching into MRI mode' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Un pitch > 1 espace les spires de l’hélice : le temps d’examen et la dose diminuent, avec une résolution longitudinale légèrement réduite.',
       ar: 'تزيد سرعة حركة الطاولة مع تباعد الحلقات مما يقلل زمن الفحص والجرعة الإشعاعية.',
+      en: 'A pitch > 1 spaces out the helical turns, reducing scan time and dose with slightly wider slice sensitivity profiles.',
     },
   },
   {
@@ -792,17 +1004,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle précaution essentielle faut-il vérifier avant d’injecter un produit de contraste iodé ?',
       ar: 'ما الاحتياط الأساسي قبل حقن الصبغة اليودية في التصوير المقطعي؟',
+      en: 'What key check is required before injecting iodinated CT contrast media?',
     },
     options: [
-      { fr: 'La fonction rénale (créatinine) et les antécédents d’allergie', ar: 'وظائف الكلى (الكرياتينين) وسوابق الحساسية' },
-      { fr: 'Le taux de SpO2 minimal du tube', ar: 'قيمة SpO2 للأنبوب' },
-      { fr: 'Le niveau d’hélium liquide', ar: 'مستوى الهيليوم السائل' },
-      { fr: 'Le papier thermique ECG', ar: 'ورق طباعة ECG' },
+      { fr: 'La fonction rénale (créatinine) et les antécédents d’allergie', ar: 'وظائف الكلى (الكرياتينين) وسوابق الحساسية', en: 'Renal function (creatinine) and allergy history' },
+      { fr: 'Le taux de SpO2 minimal du tube', ar: 'قيمة SpO2 للأنبوب', en: 'Tube SpO2 level' },
+      { fr: 'Le niveau d’hélium liquide', ar: 'مستوى الهيليوم السائل', en: 'Liquid helium level' },
+      { fr: 'Le papier thermique ECG', ar: 'ورق طباعة ECG', en: 'ECG thermal paper' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les produits iodés sont éliminés par les reins et peuvent provoquer des réactions allergiques.',
       ar: 'تُطرح الصبغة اليودية عبر الكلى وقد تسبب تفاعلات تحسسية لذا يجب التحقق مسبقاً.',
+      en: 'Iodinated contrast is cleared renally and can trigger hypersensitivity reactions in susceptible patients.',
     },
   },
   {
@@ -813,19 +1027,65 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'La reconstruction itérative permet de réduire significativement la dose de rayons X tout en maîtrisant le bruit image.',
       ar: 'تسمح خوارزميات إعادة البناء التكراري بتقليل الجرعة الإشعاعية مع الحفاظ على وضوح الصورة.',
+      en: 'Iterative reconstruction enables significant X-ray dose reduction while controlling image noise.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : comparée à la rétroprojection filtrée classique, la reconstruction itérative modélise le bruit et permet des protocoles basse dose.',
       ar: 'صحيح: تقلل الضوضاء رياضياً مما يتيح خفض الجرعة دون التضحية بالجودة التشخيصية.',
+      en: 'True: compared with filtered back-projection, iterative algorithms model noise statistics to support low-dose protocols.',
+    },
+  },
+  {
+    id: 'ct-11',
+    deviceId: 'ct',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel artefact sombre ou strié est causé par l’absorption préférentielle des photons X mous par l’os dense ou le métal ?',
+      ar: 'ما التشوه الذي ينتج عن امتصاص الفوتونات الضعيفة داخل العظام الكثيفة أو المعادن؟',
+      en: 'Which streaking/darkening artifact is caused by preferential absorption of low-energy X-rays in dense bone or metal?',
+    },
+    options: [
+      { fr: 'Le durcissement du faisceau (Beam hardening)', ar: 'تقسية الحزمة (Beam hardening)', en: 'Beam hardening artifact' },
+      { fr: 'Le bruit de mode commun 50 Hz', ar: 'تشويش 50 هرتز', en: '50 Hz common-mode hum' },
+      { fr: 'Le décalage Doppler', ar: 'انزياح دوبلر', en: 'Aliasing Doppler shift' },
+      { fr: 'L’artefact de mouvement respiratoire seul', ar: 'تشوه التنفس فقط', en: 'Pure motion blur' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Lorsque les photons basse énergie sont filtrés par un objet dense, l’énergie moyenne du faisceau augmente, faussant les calculs d’atténuation.',
+      ar: 'يمتص الجسم الكثيف الفوتونات الضعيفة فيرتفع متوسط طاقة الحزمة وتظهر خطوط داكنة أو ساطعة.',
+      en: 'Low-energy photons are preferentially stripped out, raising mean beam energy and distorting linear attenuation reconstruction.',
+    },
+  },
+  {
+    id: 'ct-12',
+    deviceId: 'ct',
+    kind: 'tf',
+    difficulty: 'hard',
+    question: {
+      fr: 'Le fenêtrage (Window Width / Window Level) modifie définitivement les données brutes Hounsfield enregistrées par le scanner.',
+      ar: 'يُغير ضبط النافذة (WW/WL) قيم وحدات هاونسفيلد الأصلية المحفوظة في الصورة نهائياً.',
+      en: 'Adjusting window width and window level permanently alters the underlying raw Hounsfield Unit values.',
+    },
+    options: [
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
+    ],
+    correctIndex: 1,
+    explanation: {
+      fr: 'Faux : le fenêtrage change uniquement la correspondance de niveaux de gris affichée à l’écran ; les valeurs HU DICOM restent intactes.',
+      ar: 'خطأ: يغيّر فقط طريقة عرض درجات الرمادي على الشاشة دون تعديل القيم المخزنة.',
+      en: 'False: windowing only remaps display grayscale levels on the monitor; the underlying DICOM HU values remain unchanged.',
     },
   },
 
-  // ===================== 5. X-RAY (10 questions) =====================
+  // ===================== 5. X-RAY (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'xr-1',
     deviceId: 'xray',
@@ -834,17 +1094,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Dans un tube à rayons X, quelle proportion de l’énergie des électrons est convertie en chaleur ?',
       ar: 'في أنبوب الأشعة السينية، ما النسبة التقريبية لطاقة الإلكترونات التي تتحول إلى حرارة؟',
+      en: 'In an X-ray tube, roughly what percentage of electron kinetic energy is converted into heat?',
     },
     options: [
-      { fr: 'Environ 99 %', ar: 'حوالي 99%' },
-      { fr: 'Environ 10 %', ar: 'حوالي 10%' },
-      { fr: 'Environ 50 %', ar: 'حوالي 50%' },
-      { fr: '0 %', ar: '0%' },
+      { fr: 'Environ 99 %', ar: 'حوالي 99%', en: 'Approximately 99%' },
+      { fr: 'Environ 10 %', ar: 'حوالي 10%', en: 'Approximately 10%' },
+      { fr: 'Environ 50 %', ar: 'حوالي 50%', en: 'Approximately 50%' },
+      { fr: '0 %', ar: '0%', en: '0%' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Seul ~1 % de l’énergie devient des photons X ; les 99 % restants chauffent l’anode tournante, d’où le besoin de tungstène et de refroidissement.',
       ar: 'يتحول 1% فقط إلى أشعة سينية بينما يتحول 99% إلى حرارة عالية على المصعد الدوار.',
+      en: 'Only ~1% becomes useful X-ray photons; ~99% turns into heat on the rotating tungsten anode.',
     },
   },
   {
@@ -855,17 +1117,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel paramètre contrôle principalement la pénétration (énergie maximale) du faisceau de rayons X ?',
       ar: 'أي معامل يتحكم بشكل أساسي في قدرة اختراق (طاقة) حزمة الأشعة السينية؟',
+      en: 'Which exposure parameter primarily controls X-ray beam penetration (maximum photon energy)?',
     },
     options: [
-      { fr: 'La haute tension (kV)', ar: 'الجهد العالي (kV)' },
-      { fr: 'La vitesse du papier', ar: 'سرعة الورق' },
-      { fr: 'La fréquence de Larmor', ar: 'تردد لارمور' },
-      { fr: 'Le gain audio', ar: 'مستوى الصوت' },
+      { fr: 'La haute tension (kV)', ar: 'الجهد العالي (kV)', en: 'Tube voltage (kV)' },
+      { fr: 'La vitesse du papier', ar: 'سرعة الورق', en: 'Paper sweep speed' },
+      { fr: 'La fréquence de Larmor', ar: 'تردد لارمور', en: 'Larmor frequency' },
+      { fr: 'Le gain audio', ar: 'مستوى الصوت', en: 'Audio gain' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Augmenter le kV accroît l’énergie cinétique des électrons et donc le pouvoir de pénétration des photons X.',
       ar: 'رفع الجهد (kV) يزيد سرعة الإلكترونات مما يرفع طاقة الأشعة وقدرتها على اختراق الأنسجة الكثيفة.',
+      en: 'Raising kV accelerates electrons to higher kinetic energy, producing more penetrating X-ray photons.',
     },
   },
   {
@@ -876,15 +1140,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Le principe ALARA vise à maintenir la dose de radiation aussi basse que raisonnablement possible.',
       ar: 'يهدف مبدأ ALARA إلى إبقاء الجرعة الإشعاعية عند أدنى مستوى ممكن عملياً.',
+      en: 'The ALARA principle aims to keep radiation exposure As Low As Reasonably Achievable.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : As Low As Reasonably Achievable est le pilier universel de la radioprotection.',
       ar: 'صحيح: هذا المبدأ هو الأساس العالمي للوقاية من الإشعاع.',
+      en: 'True: ALARA is the core global principle of radiation protection.',
     },
   },
   {
@@ -895,17 +1161,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel est le rôle de la grille anti-diffusante placée devant le détecteur ?',
       ar: 'ما وظيفة الشبكة المضادة للتشتت الموضوعة أمام الكاشف؟',
+      en: 'What is the function of the anti-scatter grid placed before the X-ray detector?',
     },
     options: [
-      { fr: 'Absorber le rayonnement diffusé pour améliorer le contraste', ar: 'امتصاص الأشعة المشتتة لتحسين تباين الصورة' },
-      { fr: 'Accélérer les électrons vers la cathode', ar: 'تسريع الإلكترونات نحو المهبط' },
-      { fr: 'Chauffer le filament', ar: 'تسخين الفتيل' },
-      { fr: 'Mesurer la tension artérielle', ar: 'قياس ضغط الدم' },
+      { fr: 'Absorber le rayonnement diffusé pour améliorer le contraste', ar: 'امتصاص الأشعة المشتتة لتحسين تباين الصورة', en: 'Absorb scattered radiation to improve image contrast' },
+      { fr: 'Accélérer les électrons vers la cathode', ar: 'تسريع الإلكترونات نحو المهبط', en: 'Accelerate electrons toward the cathode' },
+      { fr: 'Chauffer le filament', ar: 'تسخين الفتيل', en: 'Heat the cathode filament' },
+      { fr: 'Mesurer la tension artérielle', ar: 'قياس ضغط الدم', en: 'Measure blood pressure' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les lamelles de plomb de la grille laissent passer les rayons primaires utiles et stoppent les photons diffusés parasites.',
       ar: 'تسمح شرائح الرصاص بمرور الأشعة المباشرة وتمتص الأشعة المشتتة التي تضعف التباين.',
+      en: 'Lead strips transmit primary rays while attenuating off-angle scattered photons that degrade contrast.',
     },
   },
   {
@@ -916,17 +1184,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quel métal est utilisé pour la cible de l’anode tournante en radiographie ?',
       ar: 'أي معدن يُستخدم لصناعة هدف المصعد الدوار في أنبوب الأشعة السينية؟',
+      en: 'Which metal is commonly used for the rotating anode target in radiography tubes?',
     },
     options: [
-      { fr: 'Le tungstène (point de fusion ~3 422 °C)', ar: 'التنجستن (درجة انصهار ~3422 مئوية)' },
-      { fr: 'L’aluminium pur', ar: 'الألمنيوم النقي' },
-      { fr: 'Le plastique ABS', ar: 'البلاستيك' },
-      { fr: 'Le mercure', ar: 'الزئبق' },
+      { fr: 'Le tungstène (point de fusion ~3 422 °C)', ar: 'التنجستن (درجة انصهار ~3422 مئوية)', en: 'Tungsten (melting point ~3,422 °C)' },
+      { fr: 'L’aluminium pur', ar: 'الألمنيوم النقي', en: 'Pure aluminum' },
+      { fr: 'Le plastique ABS', ar: 'البلاستيك', en: 'ABS plastic' },
+      { fr: 'Le mercure', ar: 'الزئبق', en: 'Mercury' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Son numéro atomique élevé (Z=74) favorise la production X et son très haut point de fusion résiste à l’échauffement intense.',
       ar: 'يتميز التنجستن بعدد ذري مرتفع ونقطة انصهار عالية جداً تتحمل الحرارة الشديدة.',
+      en: 'Its high atomic number (Z = 74) increases X-ray efficiency and its extreme melting point withstands thermal load.',
     },
   },
   {
@@ -937,17 +1207,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Quelle fonction assure la cellule AEC (Automatic Exposure Control) ?',
       ar: 'ما هي وظيفة نظام التحكم التلقائي بالتعريض (AEC)؟',
+      en: 'What function does Automatic Exposure Control (AEC) perform?',
     },
     options: [
-      { fr: 'Couper l’émission X dès que la dose optimale atteint le détecteur', ar: 'إيقاف الأشعة تلقائياً عند وصول الجرعة المثلى للكاشف' },
-      { fr: 'Augmenter la taille du champ lumineux', ar: 'توسيع الحقل الضوئي' },
-      { fr: 'Remplacer la grille anti-diffusante', ar: 'الاستغناء عن الشبكة' },
-      { fr: 'Calibrer le moniteur ECG', ar: 'معايرة شاشة ECG' },
+      { fr: 'Couper l’émission X dès que la dose optimale atteint le détecteur', ar: 'إيقاف الأشعة تلقائياً عند وصول الجرعة المثلى للكاشف', en: 'Terminate exposure once optimal dose reaches the detector' },
+      { fr: 'Augmenter la taille du champ lumineux', ar: 'توسيع الحقل الضوئي', en: 'Expand the collimator light field' },
+      { fr: 'Remplacer la grille anti-diffusante', ar: 'الاستغناء عن الشبكة', en: 'Replace the anti-scatter grid' },
+      { fr: 'Calibrer le moniteur ECG', ar: 'معايرة شاشة ECG', en: 'Calibrate the ECG monitor' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La chambre d’ionisation AEC garantit une exposition reproductible indépendamment de la corpulence du patient.',
       ar: 'تضمن خلية AEC تعريضاً مناسباً ومستقراً بغض النظر عن سماكة جسم المريض.',
+      en: 'AEC ionization chambers ensure consistent image exposure regardless of patient thickness.',
     },
   },
   {
@@ -958,15 +1230,17 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Doubler la distance entre la source X et l’opérateur divise le débit de dose par quatre (loi en 1/d²).',
       ar: 'مضاعفة المسافة بين مصدر الأشعة والمشغل تقلل شدة الجرعة إلى الربع (قانون التربيع العكسي).',
+      en: 'Doubling the distance from an X-ray source cuts radiation dose rate to one quarter (inverse square law).',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : la loi de l’inverse du carré de la distance rend l’éloignement extrêmement efficace en radioprotection.',
       ar: 'صحيح: المسافة هي إحدى أقوى وسائل الوقاية من الإشعاع.',
+      en: 'True: intensity falls off as 1/d², making distance one of the strongest radiation protection tools.',
     },
   },
   {
@@ -977,17 +1251,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Que permet de contrôler le test de concordance lumineux / faisceau X lors de la maintenance ?',
       ar: 'ماذا يتحقق اختبار التطابق بين الحقل الضوئي وحقل الأشعة السينية في الصيانة؟',
+      en: 'What does the light-field to X-ray-field congruence test verify during quality control?',
     },
     options: [
-      { fr: 'Que la zone irradiée correspond exactement à la zone éclairée par le collimateur', ar: 'أن المنطقة المعرّضة للأشعة تطابق تماماً المنطقة المضاءة بالمسدد' },
-      { fr: 'Le taux de fuite du brassard NIBP', ar: 'معدل تسرب الهواء في الكفة' },
-      { fr: 'La conductivité du dialysat', ar: 'ناقلية محلول الديلزة' },
-      { fr: 'La fréquence de Larmor', ar: 'تردد لارمور' },
+      { fr: 'Que la zone irradiée correspond exactement à la zone éclairée par le collimateur', ar: 'أن المنطقة المعرّضة للأشعة تطابق تماماً المنطقة المضاءة بالمسدد', en: 'That the irradiated area aligns with the collimator light field' },
+      { fr: 'Le taux de fuite du brassard NIBP', ar: 'معدل تسرب الهواء في الكفة', en: 'NIBP cuff leak rate' },
+      { fr: 'La conductivité du dialysat', ar: 'ناقلية محلول الديلزة', en: 'Dialysate conductivity' },
+      { fr: 'La fréquence de Larmor', ar: 'تردد لارمور', en: 'Larmor frequency' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’écart doit rester inférieur à 2 % de la distance foyer-détecteur afin d’éviter toute irradiation inutile.',
       ar: 'يجب ألا يتجاوز الفرق 2% من المسافة لمنع تعريض مناطق غير مطلوبة للإشعاع.',
+      en: 'Misalignment must stay within 2% of SID to avoid irradiating anatomy outside the target field.',
     },
   },
   {
@@ -998,17 +1274,19 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'Pourquoi place-t-on une filtration en aluminium à la sortie du tube à rayons X ?',
       ar: 'لماذا يُوضع فلتر من الألمنيوم عند مخرج أنبوب الأشعة السينية؟',
+      en: 'Why is aluminum filtration placed at the exit window of an X-ray tube?',
     },
     options: [
-      { fr: 'Pour éliminer les photons mous absorbés par la peau', ar: 'لامتصاص الفوتونات الضعيفة التي يمتصها الجلد دون فائدة' },
-      { fr: 'Pour refroidir l’anode par évaporation', ar: 'لتبريد المصعد بالتبخر' },
-      { fr: 'Pour colorer la radiographie', ar: 'لتلوين الصورة الشعاعية' },
-      { fr: 'Pour bloquer le Wi-Fi', ar: 'لحجب الإشارات اللاسلكية' },
+      { fr: 'Pour éliminer les photons mous absorbés par la peau', ar: 'لامتصاص الفوتونات الضعيفة التي يمتصها الجلد دون فائدة', en: 'To remove low-energy photons absorbed by the skin' },
+      { fr: 'Pour refroidir l’anode par évaporation', ar: 'لتبريد المصعد بالتبخر', en: 'To cool the anode by evaporation' },
+      { fr: 'Pour colorer la radiographie', ar: 'لتلوين الصورة الشعاعية', en: 'To tint the radiograph' },
+      { fr: 'Pour bloquer le Wi-Fi', ar: 'لحجب الإشارات اللاسلكية', en: 'To block Wi-Fi signals' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les photons de très basse énergie n’atteignent pas le détecteur et augmentent inutilement la dose cutanée.',
       ar: 'الفوتونات منخفضة الطاقة لا تصل للكاشف بل تزيد جرعة الجلد فقط.',
+      en: 'Soft, low-energy photons fail to reach the detector and only add unnecessary patient skin dose.',
     },
   },
   {
@@ -1019,15 +1297,63 @@ export const QUIZ_QUESTIONS_A: QuizQuestion[] = [
     question: {
       fr: 'L’os apparaît blanc (radio-opaque) sur une radiographie car il atténue fortement les rayons X.',
       ar: 'يظهر العظم أبيض اللون في صورة الأشعة السينية لأنه يمتص الأشعة بقوة.',
+      en: 'Bone appears white (radiopaque) on a radiograph because it strongly attenuates X-rays.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : moins de photons atteignent le détecteur derrière l’os riche en calcium, d’où sa teinte blanche.',
       ar: 'صحيح: الكالسيوم يمتص الأشعة فلا يصل إلا القليل منها للكاشف فيظهر أبيض.',
+      en: 'True: calcium-rich bone absorbs more photons, leaving fewer to reach the detector behind it.',
+    },
+  },
+  {
+    id: 'xr-11',
+    deviceId: 'xray',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel paramètre contrôle directement le nombre (quantité) de photons X émis pendant l’exposition ?',
+      ar: 'أي معامل يتحكم مباشرة في كمية (عدد) فوتونات الأشعة السينية المنتجة أثناء التعريض؟',
+      en: 'Which parameter directly controls the quantity (number) of X-ray photons produced per exposure?',
+    },
+    options: [
+      { fr: 'Le produit courant-temps (mAs)', ar: 'جداء التيار والزمن (mAs)', en: 'The tube current-time product (mAs)' },
+      { fr: 'L’angle anodique uniquement', ar: 'زاوية المصعد فقط', en: 'Anode angle alone' },
+      { fr: 'La fréquence de rafraîchissement écran', ar: 'تردد الشاشة', en: 'Monitor refresh rate' },
+      { fr: 'Le volume de gel acoustique', ar: 'حجم الجل الصوتي', en: 'Acoustic gel volume' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Doubler les mAs double linéairement le nombre d’électrons traversant le tube et donc le nombre de photons X produits (et la dose).',
+      ar: 'مضاعفة mAs تضاعف عدد الإلكترونات والفوتونات الصادرة بشكل خطي.',
+      en: 'Doubling mAs linearly doubles the electrons hitting the target and thus the X-ray photon count and patient dose.',
+    },
+  },
+  {
+    id: 'xr-12',
+    deviceId: 'xray',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel est le principal avantage du petit foyer (small focal spot) par rapport au grand foyer ?',
+      ar: 'ما هي الميزة الرئيسية للبؤرة الصغيرة (Small focal spot) مقارنة بالبؤرة الكبيرة؟',
+      en: 'What is the main advantage of selecting the small focal spot over the large focal spot?',
+    },
+    options: [
+      { fr: 'Meilleure netteté / résolution spatiale (moins de flou géométrique)', ar: 'حدة ودقة مكانية أعلى (تقليل الضبابية الهندسية)', en: 'Sharper spatial resolution with less geometric penumbra' },
+      { fr: 'Capacité thermique illimitée', ar: 'قدرة حرارية غير محدودة', en: 'Unlimited thermal heat capacity' },
+      { fr: 'Aucune production de chaleur', ar: 'انعدام الحرارة', en: 'Zero heat generation' },
+      { fr: 'Temps d’exposition obligatoirement nul', ar: 'زمن تعريض صفري', en: 'Zero exposure time' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Un petit foyer réduit la pénombre géométrique mais concentre la chaleur sur une plus faible surface de l’anode.',
+      ar: 'تقلل البؤرة الصغيرة الضبابية الهندسية لكنها تركز الحرارة على مساحة أصغر من المصعد.',
+      en: 'A smaller focal spot narrows geometric unsharpness, though it reduces the instantaneous heat rating of the anode.',
     },
   },
 ];

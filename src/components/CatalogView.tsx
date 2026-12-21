@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Bookmark, Check, Clock, Search, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Bookmark, Check, Clock, Search, ArrowRight, ArrowLeft, FlaskConical, Trophy } from 'lucide-react';
 import type {
   DeviceCategory,
   DeviceLesson,
@@ -15,7 +15,8 @@ interface CatalogViewProps {
   lang: Language;
   onOpenLesson: (deviceId: string) => void;
   onOpenQuiz: (deviceId: string) => void;
-  onGoToQuizzes: () => void;
+  onGoToSimulator: () => void;
+  onGoToChallenges: () => void;
 }
 
 const HERO_IMAGE = '/src/assets/images/hero_biomedical_lab_1797856613305.jpg';
@@ -33,7 +34,8 @@ export function CatalogView({
   lang,
   onOpenLesson,
   onOpenQuiz,
-  onGoToQuizzes,
+  onGoToSimulator,
+  onGoToChallenges,
 }: CatalogViewProps) {
   const { progress, toggleFavorite } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
@@ -53,9 +55,11 @@ export function CatalogView({
       return (
         d.title.fr.toLowerCase().includes(q) ||
         d.title.ar.toLowerCase().includes(q) ||
+        d.title.en.toLowerCase().includes(q) ||
         d.code.toLowerCase().includes(q) ||
         d.shortTagline.fr.toLowerCase().includes(q) ||
         d.shortTagline.ar.toLowerCase().includes(q) ||
+        d.shortTagline.en.toLowerCase().includes(q) ||
         d.standardRef.toLowerCase().includes(q)
       );
     });
@@ -109,10 +113,11 @@ export function CatalogView({
               </a>
               <button
                 type="button"
-                onClick={onGoToQuizzes}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0B2545] hover:border-[#0A5C8A] transition-colors whitespace-nowrap cursor-pointer"
+                onClick={onGoToSimulator}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0B2545] hover:border-[#0D9488] transition-colors whitespace-nowrap cursor-pointer"
               >
-                {pickText(UI_TEXT.hero.secondaryCta, lang)}
+                <FlaskConical className="h-4 w-4 text-[#0D9488]" />
+                <span>{pickText(UI_TEXT.hero.secondaryCta, lang)}</span>
               </button>
             </div>
           </div>
@@ -138,23 +143,72 @@ export function CatalogView({
             </p>
           </div>
           <div>
-            <p className="text-2xl font-bold text-[#0A5C8A] tabular-nums">140</p>
+            <p className="text-2xl font-bold text-[#0A5C8A] tabular-nums">168</p>
             <p className="mt-1 text-xs text-[#64748B]">
               {pickText(UI_TEXT.hero.stats.questions, lang)}
             </p>
           </div>
           <div>
-            <p className="text-2xl font-bold text-[#0D9488]">FR · AR</p>
+            <p className="text-2xl font-bold text-[#0D9488] tabular-nums">5</p>
+            <p className="mt-1 text-xs text-[#64748B]">
+              {pickText(UI_TEXT.hero.stats.simulators, lang)}
+            </p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-[#0B2545]">FR · AR · EN</p>
             <p className="mt-1 text-xs text-[#64748B]">
               {pickText(UI_TEXT.hero.stats.languages, lang)}
             </p>
           </div>
-          <div>
-            <p className="text-2xl font-bold text-[#0B2545] tabular-nums">/ 20</p>
-            <p className="mt-1 text-xs text-[#64748B]">
-              {pickText(UI_TEXT.hero.stats.scale, lang)}
-            </p>
-          </div>
+        </div>
+
+        {/* Interactive Lab & Challenges Entry Cards */}
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <button
+            type="button"
+            onClick={onGoToSimulator}
+            className="group text-start rounded-2xl border border-[#DDE7F0] bg-[#0B2545] p-6 text-white hover:bg-[#10325A] transition-colors cursor-pointer flex items-start justify-between gap-4"
+          >
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#5EEAD4]">
+                <FlaskConical className="h-4 w-4" />
+                <span>{pickText(UI_TEXT.nav.simulator, lang)}</span>
+              </div>
+              <h2 className="text-lg font-bold leading-snug">
+                {pickText(UI_TEXT.catalog.labBannerTitle, lang)}
+              </h2>
+              <p className="text-xs leading-relaxed text-slate-300">
+                {pickText(UI_TEXT.catalog.labBannerText, lang)}
+              </p>
+              <span className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-[#2DD4BF]">
+                {pickText(UI_TEXT.catalog.exploreNow, lang)}
+                <ArrowIcon className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={onGoToChallenges}
+            className="group text-start rounded-2xl border border-[#99F6E4] bg-[#F0FDFA] p-6 text-[#0B2545] hover:bg-[#E6FAF5] transition-colors cursor-pointer flex items-start justify-between gap-4"
+          >
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0D9488]">
+                <Trophy className="h-4 w-4" />
+                <span>{pickText(UI_TEXT.nav.challenges, lang)}</span>
+              </div>
+              <h2 className="text-lg font-bold leading-snug">
+                {pickText(UI_TEXT.catalog.challengesBannerTitle, lang)}
+              </h2>
+              <p className="text-xs leading-relaxed text-[#334155]">
+                {pickText(UI_TEXT.catalog.challengesBannerText, lang)}
+              </p>
+              <span className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-[#0A5C8A]">
+                {pickText(UI_TEXT.catalog.exploreNow, lang)}
+                <ArrowIcon className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </button>
         </div>
       </section>
 
@@ -409,7 +463,7 @@ export function CatalogView({
                         onClick={() => onOpenQuiz(device.id)}
                         className="rounded-md px-3 py-1.5 text-xs font-semibold text-[#0D9488] hover:bg-[#E6F7F6] transition-colors whitespace-nowrap cursor-pointer"
                       >
-                        Quiz · 10 Q
+                        Quiz · 12 Q
                       </button>
                     </div>
                   </div>

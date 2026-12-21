@@ -8,21 +8,41 @@ import { AuthModal } from './components/AuthModal.tsx';
 import { CatalogView } from './components/CatalogView.tsx';
 import { LessonView } from './components/LessonView.tsx';
 import { QuizView } from './components/QuizView.tsx';
+import { SimulatorView } from './components/SimulatorView.tsx';
+import { ChallengesView } from './components/ChallengesView.tsx';
 import { DashboardView } from './components/DashboardView.tsx';
-import { GlossaryView } from './components/GlossaryView.tsx';
 import { FlashcardsView } from './components/FlashcardsView.tsx';
 import { CertificateView } from './components/CertificateView.tsx';
 
+const LANG_STORAGE_KEY = 'meddevice_lang';
+
+function readInitialLang(): Language {
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'fr' || saved === 'ar' || saved === 'en') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted browsing contexts
+  }
+  return 'fr';
+}
+
 function AcademyShell() {
-  const [lang, setLang] = useState<Language>('fr');
+  const [lang, setLang] = useState<Language>(readInitialLang);
   const [activeView, setActiveView] = useState<AppView>('catalog');
   const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
-  // Sync HTML lang and RTL direction for seamless French / Arabic experience
+  // Sync HTML lang, RTL/LTR direction, and persist UI language preference only
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage access errors
+    }
   }, [lang]);
 
   const navigate = (view: AppView) => {
@@ -56,44 +76,11 @@ function AcademyShell() {
     <div className="min-h-screen flex flex-col bg-[#F6F9FC] text-[#0F1F33]">
       <Header
         lang={lang}
+        onLangChange={setLang}
         activeView={activeView}
         onNavigate={navigate}
         onOpenAuth={() => setAuthModalOpen(true)}
       />
-
-      {/* Quiet secondary workspace language strip directly below header */}
-      <div className="no-print border-b border-[#EBF1F6] bg-[#FBFDFF]">
-        <div className="mx-auto flex max-w-7xl items-center justify-end px-4 py-1.5 sm:px-6 lg:px-8">
-          <div
-            role="group"
-            aria-label="Language"
-            className="inline-flex items-center gap-1 rounded-md bg-[#EBF1F6] p-0.5 text-xs font-semibold"
-          >
-            <button
-              type="button"
-              onClick={() => setLang('fr')}
-              className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
-                lang === 'fr'
-                  ? 'bg-white text-[#0A5C8A] shadow-xs'
-                  : 'text-[#475569] hover:text-[#0B2545]'
-              }`}
-            >
-              Français
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('ar')}
-              className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
-                lang === 'ar'
-                  ? 'bg-white text-[#0A5C8A] shadow-xs'
-                  : 'text-[#475569] hover:text-[#0B2545]'
-              }`}
-            >
-              العربية
-            </button>
-          </div>
-        </div>
-      </div>
 
       <main className="flex-1">
         {activeView === 'catalog' && (
@@ -101,7 +88,8 @@ function AcademyShell() {
             lang={lang}
             onOpenLesson={openLesson}
             onOpenQuiz={openQuiz}
-            onGoToQuizzes={() => navigate('quizzes')}
+            onGoToSimulator={() => navigate('simulator')}
+            onGoToChallenges={() => navigate('challenges')}
           />
         )}
 
@@ -126,6 +114,20 @@ function AcademyShell() {
           />
         )}
 
+        {activeView === 'simulator' && (
+          <SimulatorView
+            lang={lang}
+            onRequireAuth={() => setAuthModalOpen(true)}
+          />
+        )}
+
+        {activeView === 'challenges' && (
+          <ChallengesView
+            lang={lang}
+            onRequireAuth={() => setAuthModalOpen(true)}
+          />
+        )}
+
         {activeView === 'dashboard' && (
           <DashboardView
             lang={lang}
@@ -133,10 +135,10 @@ function AcademyShell() {
             onOpenLesson={openLesson}
             onStartQuiz={openQuiz}
             onOpenCertificate={openCertificate}
+            onGoToSimulator={() => navigate('simulator')}
+            onGoToChallenges={() => navigate('challenges')}
           />
         )}
-
-        {activeView === 'glossary' && <GlossaryView lang={lang} />}
 
         {activeView === 'flashcards' && <FlashcardsView lang={lang} />}
 

@@ -1,7 +1,7 @@
 import type { QuizQuestion } from '../../types/academy.ts';
 
 export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
-  // ===================== 11. PULSE OXIMETER (10 questions) =====================
+  // ===================== 11. PULSE OXIMETER (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'spo2-1',
     deviceId: 'spo2',
@@ -10,17 +10,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelles sont les deux longueurs d’onde utilisées par un oxymètre de pouls standard ?',
       ar: 'ما هما الطولان الموجيان المستخدمان في مقياس التأكسج النبضي القياسي؟',
+      en: 'Which two wavelengths are used in a standard dual-wavelength pulse oximeter?',
     },
     options: [
-      { fr: '660 nm (rouge) et 940 nm (infrarouge)', ar: '660 نانومتر (أحمر) و940 نانومتر (تحت أحمر)' },
-      { fr: '400 nm et 500 nm', ar: '400 و500 نانومتر' },
-      { fr: '1 MHz et 5 MHz', ar: '1 و5 ميغاهرتز' },
-      { fr: '50 Hz et 60 Hz', ar: '50 و60 هرتز' },
+      { fr: '660 nm (rouge) et 940 nm (infrarouge)', ar: '660 نانومتر (أحمر) و940 نانومتر (تحت أحمر)', en: '660 nm (red) and 940 nm (infrared)' },
+      { fr: '400 nm et 500 nm', ar: '400 و500 نانومتر', en: '400 nm and 500 nm' },
+      { fr: '1 MHz et 5 MHz', ar: '1 و5 ميغاهرتز', en: '1 MHz and 5 MHz' },
+      { fr: '50 Hz et 60 Hz', ar: '50 و60 هرتز', en: '50 Hz and 60 Hz' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'À 660 nm, l’Hb désoxygénée absorbe davantage ; à 940 nm, c’est l’oxyhémoglobine HbO₂ qui absorbe davantage.',
       ar: 'يمتص الهيموغلوبين غير المؤكسج الضوء الأحمر بقوة، بينما يمتص المؤكسج الأشعة تحت الحمراء.',
+      en: 'At 660 nm deoxygenated Hb absorbs more strongly, whereas at 940 nm oxyhemoglobin (HbO₂) absorbs more.',
     },
   },
   {
@@ -31,17 +33,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Que représente la composante AC du signal photopléthysmographique ?',
       ar: 'ماذا تمثل المركبة المتغيرة (AC) في إشارة مقياس التأكسج النبضي؟',
+      en: 'What does the AC component of a photoplethysmogram (PPG) signal represent?',
     },
     options: [
-      { fr: 'La variation pulsatile du sang artériel', ar: 'التغير النابض للدم الشرياني' },
-      { fr: 'L’absorption fixe des os', ar: 'الامتصاص الثابت للعظام' },
-      { fr: 'Le courant du réseau secteur', ar: 'تيار الشبكة الكهربائية' },
-      { fr: 'Le vernis à ongles', ar: 'طلاء الأظافر' },
+      { fr: 'La variation pulsatile du sang artériel', ar: 'التغير النابض للدم الشرياني', en: 'Pulsatile arterial blood volume change' },
+      { fr: 'L’absorption fixe des os', ar: 'الامتصاص الثابت للعظام', en: 'Static bone absorption' },
+      { fr: 'Le courant du réseau secteur', ar: 'تيار الشبكة الكهربائية', en: 'Wall mains current' },
+      { fr: 'Le vernis à ongles', ar: 'طلاء الأظافر', en: 'Nail polish' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'En isolant AC par rapport à DC, l’oxymètre ne mesure que le sang artériel arrivant à chaque systole.',
       ar: 'بفصل الإشارة النابضة AC عن الثابتة DC، يقيس الجهاز الدم الشرياني فقط.',
+      en: 'By isolating AC over DC, the oximeter targets only incoming pulsatile arterial blood with each heartbeat.',
     },
   },
   {
@@ -52,15 +56,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'En cas d’intoxication au monoxyde de carbone (CO), un oxymètre standard à 2 longueurs d’onde peut afficher une SpO2 faussement normale.',
       ar: 'عند التسمم بأول أكسيد الكربون، قد يعرض مقياس SpO2 القياسي قراءة طبيعية خادعة.',
+      en: 'In carbon monoxide (CO) poisoning, a standard 2-wavelength pulse oximeter may display a falsely normal SpO2.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : la carboxyhémoglobine absorbe la lumière rouge de manière similaire à l’HbO₂ ; seule une co-oxymétrie multi-longueurs d’onde la distingue.',
       ar: 'صحيح: يشبه امتصاص الكربوكسي هيموغلوبين امتصاص الدم المؤكسج عند 660/940 نانومتر.',
+      en: 'True: carboxyhemoglobin mimics oxyhemoglobin absorption at 660 nm; multi-wavelength co-oximetry is needed to separate them.',
     },
   },
   {
@@ -71,17 +77,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle plage de SpO2 est considérée comme normale chez un adulte sain au repos ?',
       ar: 'ما هي القيمة الطبيعية لتشبع الأكسجين SpO2 لدى بالغ سليم في حالة راحة؟',
+      en: 'What SpO2 range is considered normal in a healthy resting adult?',
     },
     options: [
-      { fr: '95 % à 100 %', ar: '95% إلى 100%' },
-      { fr: '70 % à 80 %', ar: '70% إلى 80%' },
-      { fr: '50 % à 60 %', ar: '50% إلى 60%' },
-      { fr: '80 % à 85 %', ar: '80% إلى 85%' },
+      { fr: '95 % à 100 %', ar: '95% إلى 100%', en: '95% to 100%' },
+      { fr: '70 % à 80 %', ar: '70% إلى 80%', en: '70% to 80%' },
+      { fr: '50 % à 60 %', ar: '50% إلى 60%', en: '50% to 60%' },
+      { fr: '80 % à 85 %', ar: '80% إلى 85%', en: '80% to 85%' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'En dessous de 94–92 %, une hypoxémie doit être recherchée selon le contexte clinique.',
       ar: 'انخفاض النسبة عن 92–94% يستدعي تقييم نقص الأكسجة سريرياً.',
+      en: 'Values dropping below 94–92% warrant clinical evaluation for hypoxemia depending on context.',
     },
   },
   {
@@ -92,17 +100,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Lequel de ces facteurs dégrade le signal d’un capteur SpO2 digital ?',
       ar: 'أي من العوامل التالية يُضعف إشارة حساس SpO2 على الإصبع؟',
+      en: 'Which factor degrades the signal quality of a finger SpO2 sensor?',
     },
     options: [
-      { fr: 'Extrémités froides / vasoconstriction et vernis foncé', ar: 'برودة الأطراف أو ضعف التروية وطلاء الأظافر الداكن' },
-      { fr: 'Température corporelle à 37 °C', ar: 'حرارة جسم 37 مئوية' },
-      { fr: 'Respiration calme', ar: 'تنفس هادئ' },
-      { fr: 'Éclairage tamisé', ar: 'إضاءة خافتة' },
+      { fr: 'Extrémités froides / vasoconstriction et vernis foncé', ar: 'برودة الأطراف أو ضعف التروية وطلاء الأظافر الداكن', en: 'Cold extremities / vasoconstriction and dark nail polish' },
+      { fr: 'Température corporelle à 37 °C', ar: 'حرارة جسم 37 مئوية', en: 'Normal 37 °C body temperature' },
+      { fr: 'Respiration calme', ar: 'تنفس هادئ', en: 'Calm breathing' },
+      { fr: 'Éclairage tamisé', ar: 'إضاءة خافتة', en: 'Dim room lighting' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La vasoconstriction diminue la composante pulsatile AC tandis que le vernis sombre absorbe les longueurs d’onde optiques.',
       ar: 'يضعف تضيق الأوعية النبض الشرياني ويمتص الطلاء الداكن جزءاً من الضوء.',
+      en: 'Vasoconstriction reduces the AC pulse amplitude, while dark polish absorbs the LED light.',
     },
   },
   {
@@ -113,17 +123,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Pourquoi les deux LED sont-elles allumées alternativement avec une phase éteinte entre les deux ?',
       ar: 'لماذا تُضاء الثنائيات الضوئية بالتناوب مع لحظة إطفاء بينهما؟',
+      en: 'Why do the red and infrared LEDs alternate with an off phase between pulses?',
     },
     options: [
-      { fr: 'Pour mesurer et soustraire la lumière ambiante parasite', ar: 'لقياس وطرح إضاءة الغرفة المحيطة' },
-      { fr: 'Pour économiser le papier', ar: 'لتوفير الورق' },
-      { fr: 'Pour charger le condensateur', ar: 'لشحن المكثف' },
-      { fr: 'Pour augmenter la PEEP', ar: 'لزيادة PEEP' },
+      { fr: 'Pour mesurer et soustraire la lumière ambiante parasite', ar: 'لقياس وطرح إضاءة الغرفة المحيطة', en: 'To measure and subtract ambient room light' },
+      { fr: 'Pour économiser le papier', ar: 'لتوفير الورق', en: 'To save thermal paper' },
+      { fr: 'Pour charger le condensateur', ar: 'لشحن المكثف', en: 'To charge a capacitor' },
+      { fr: 'Pour augmenter la PEEP', ar: 'لزيادة PEEP', en: 'To raise PEEP' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La photodiode ne distinguant pas les couleurs, le multiplexage temporel sépare Rouge, IR et lumière ambiante.',
       ar: 'لا يميز المستقبِل الضوئي اللون بذاته، لذا يُفصل كل طول موجي والضوء المحيط زمنياً.',
+      en: 'Because the photodiode is broadband (color-blind), time-division multiplexing separates red, IR, and dark ambient signals.',
     },
   },
   {
@@ -134,15 +146,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Une courbe pléthysmographique régulière confirme la qualité de la mesure SpO2 affichée.',
       ar: 'يؤكد انتظام منحنى النبض الضوئي جودة وموثوقية قراءة SpO2.',
+      en: 'A clean, rhythmic plethysmographic waveform helps verify the reliability of the displayed SpO2 reading.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : un tracé plat ou chaotique doit faire douter de la valeur numérique.',
       ar: 'صحيح: المنحنى المشوّش يعني احتمال وجود خطأ بسبب الحركة أو ضعف التروية.',
+      en: 'True: a flat or erratic trace warns that the numeric value may be corrupted by motion or low perfusion.',
     },
   },
   {
@@ -153,17 +167,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle loi optique régit l’absorption lumineuse en oxymétrie de pouls ?',
       ar: 'أي قانون بصري يحكم امتصاص الضوء في قياس التأكسج النبضي؟',
+      en: 'Which optical law governs light attenuation in pulse oximetry?',
     },
     options: [
-      { fr: 'La loi de Beer-Lambert', ar: 'قانون بير-لامبرت' },
-      { fr: 'La loi de Larmor', ar: 'قانون لارمور' },
-      { fr: 'La loi de Joule uniquement', ar: 'قانون جول فقط' },
-      { fr: 'La loi de Hooke', ar: 'قانون هوك' },
+      { fr: 'La loi de Beer-Lambert', ar: 'قانون بير-لامبرت', en: 'The Beer-Lambert law' },
+      { fr: 'La loi de Larmor', ar: 'قانون لارمور', en: 'The Larmor equation' },
+      { fr: 'La loi de Joule uniquement', ar: 'قانون جول فقط', en: 'Joule’s law alone' },
+      { fr: 'La loi de Hooke', ar: 'قانون هوك', en: 'Hooke’s law' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La loi de Beer-Lambert relie l’absorbance au coefficient d’extinction, à la concentration et à la longueur du trajet optique.',
       ar: 'يربط القانون الامتصاص الضوئي بتركيز الهيموغلوبين وطول المسار.',
+      en: 'Beer-Lambert links absorbance to extinction coefficient, concentration, and optical path length.',
     },
   },
   {
@@ -174,15 +190,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Chez le nouveau-né, il faut changer périodiquement le site d’application du capteur SpO2.',
       ar: 'لدى حديثي الولادة يجب تغيير موضع حساس SpO2 بانتظام.',
+      en: 'In neonates, the SpO2 sensor site should be rotated periodically.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : la peau fragile du nouveau-né est exposée aux escarres de pression et légères brûlures thermiques.',
       ar: 'صحيح: لحماية الجلد الحساس للرضيع من الضغط أو الحرارة الموضعية.',
+      en: 'True: fragile neonatal skin is susceptible to pressure injury and mild thermal burns from LEDs.',
     },
   },
   {
@@ -193,21 +211,67 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle tolérance de précision typique est attendue entre 70 % et 100 % sur un testeur SpO2 ?',
       ar: 'ما هي دقة القراءة القياسية المطلوبة بين 70% و100%؟',
+      en: 'What typical accuracy tolerance applies between 70% and 100% SpO2?',
     },
     options: [
-      { fr: '±2 %', ar: '±2%' },
-      { fr: '±15 %', ar: '±15%' },
-      { fr: '±25 %', ar: '±25%' },
-      { fr: '±0,01 %', ar: '±0.01%' },
+      { fr: '±2 %', ar: '±2%', en: '±2%' },
+      { fr: '±15 %', ar: '±15%', en: '±15%' },
+      { fr: '±25 %', ar: '±25%', en: '±25%' },
+      { fr: '±0,01 %', ar: '±0.01%', en: '±0.01%' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'La norme ISO 80601-2-61 encadre la précision typique autour de ±2 à ±3 % dans la plage 70–100 %.',
       ar: 'يحقق الحساس السليم دقة تقارب ±2% في النطاق السريري الرئيسي.',
+      en: 'ISO 80601-2-61 specifies typical accuracy around ±2% to ±3% across 70–100% saturation.',
+    },
+  },
+  {
+    id: 'spo2-11',
+    deviceId: 'spo2',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quelle grandeur adimensionnelle appelée « rapport R » permet au microprocesseur de calculer la SpO2 via la courbe d’étalonnage ?',
+      ar: 'ما هي النسبة اللابعدية (R) التي يستخدمها المعالج لحساب SpO2 عبر منحنى المعايرة؟',
+      en: 'Which dimensionless ratio R is mapped onto an empirical calibration curve to calculate SpO2?',
+    },
+    options: [
+      { fr: 'R = (AC₆₆₀ / DC₆₆₀) ÷ (AC₉₄₀ / DC₉₄₀)', ar: 'R = (AC₆₆₀ / DC₆₆₀) ÷ (AC₉₄₀ / DC₉₄₀)', en: 'R = (AC₆₆₀ / DC₆₆₀) ÷ (AC₉₄₀ / DC₉₄₀)' },
+      { fr: 'R = AC₆₆₀ × DC₉₄₀', ar: 'R = AC₆₆₀ × DC₉₄₀', en: 'R = AC₆₆₀ × DC₉₄₀' },
+      { fr: 'R = 660 / 940', ar: 'R = 660 / 940', en: 'R = 660 / 940' },
+      { fr: 'R = DC₆₆₀ − DC₉₄₀', ar: 'R = DC₆₆₀ − DC₉₄₀', en: 'R = DC₆₆₀ − DC₉₄₀' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Ce ratio normalisé élimine l’épaisseur du doigt et l’intensité des LED, rendant la mesure reproductible d’un patient à l’autre.',
+      ar: 'تلغي هذه النسبة تأثير سماكة الإصبع وشدة الإضاءة لضمان دقة الحساب.',
+      en: 'Normalizing AC by DC cancels out tissue thickness and LED intensity variations across patients.',
+    },
+  },
+  {
+    id: 'spo2-12',
+    deviceId: 'spo2',
+    kind: 'tf',
+    difficulty: 'hard',
+    question: {
+      fr: 'L’indice de perfusion (PI) exprime le rapport entre le flux sanguin pulsatile et le flux non pulsatile au site du capteur.',
+      ar: 'يعبّر مؤشر التروية (PI) عن نسبة التدفق الدموي النابض إلى الثابت عند موضع الحساس.',
+      en: 'The Perfusion Index (PI) expresses the ratio of pulsatile blood flow to static non-pulsatile absorption at the sensor site.',
+    },
+    options: [
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Vrai : un PI très faible (< 0,3 %) avertit le clinicien d’une mauvaise perfusion locale pouvant compromettre la fiabilité SpO2.',
+      ar: 'صحيح: يدل انخفاض المؤشر الشديد على ضعف التروية في الإصبع المختار.',
+      en: 'True: a very low PI (< 0.3%) alerts clinicians to weak peripheral perfusion that may reduce SpO2 reliability.',
     },
   },
 
-  // ===================== 12. HEMODIALYSIS (10 questions) =====================
+  // ===================== 12. HEMODIALYSIS (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'hd-1',
     deviceId: 'hemodialysis',
@@ -216,17 +280,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Comment circulent le sang et le dialysat dans un dialyseur à fibres creuses pour maximiser l’épuration ?',
       ar: 'كيف يجري الدم ومحلول الديلزة داخل المرشح لتحقيق أعلى كفاءة تنقية؟',
+      en: 'How do blood and dialysate flow inside a hollow-fiber dialyzer to maximize solute clearance?',
     },
     options: [
-      { fr: 'À contre-courant (sens opposés)', ar: 'في اتجاهين متعاكسين' },
-      { fr: 'Dans le même sens uniquement', ar: 'في نفس الاتجاه فقط' },
-      { fr: 'Mélangés directement sans membrane', ar: 'مخلوطين مباشرة بدون غشاء' },
-      { fr: 'Immobiles', ar: 'بشكل ساكن' },
+      { fr: 'À contre-courant (sens opposés)', ar: 'في اتجاهين متعاكسين', en: 'Counter-current (opposite directions)' },
+      { fr: 'Dans le même sens uniquement', ar: 'في نفس الاتجاه فقط', en: 'Co-current only' },
+      { fr: 'Mélangés directement sans membrane', ar: 'مخلوطين مباشرة بدون غشاء', en: 'Mixed directly with no membrane' },
+      { fr: 'Immobiles', ar: 'بشكل ساكن', en: 'Stationary' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le flux à contre-courant maintient un gradient de concentration maximal tout au long de la membrane semi-perméable.',
       ar: 'يحافظ التدفق المتعاكس على فرق تركيز مرتفع على طول الغشاء لتحسين سحب السموم.',
+      en: 'Counter-current flow maintains the highest concentration gradient along the entire semi-permeable membrane.',
     },
   },
   {
@@ -237,17 +303,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quel dispositif empêche une embolie gazeuse fatale en cas de bulle dans la ligne veineuse ?',
       ar: 'ما المكون الذي يمنع الانصمام الغازي القاتل عند دخول هواء في الخط الوريدي؟',
+      en: 'Which safety system prevents fatal air embolism if air enters the venous blood line?',
     },
     options: [
-      { fr: 'Le détecteur d’air ultrasonique couplé au clamp veineux', ar: 'كاشف الهواء فوق الصوتي المرتبط بالملقط الوريدي' },
-      { fr: 'Le filtre HME', ar: 'فلتر HME' },
-      { fr: 'La sonde convexe', ar: 'المسبار المحدب' },
-      { fr: 'La plaque neutre REM', ar: 'لوحة العودة' },
+      { fr: 'Le détecteur d’air ultrasonique couplé au clamp veineux', ar: 'كاشف الهواء فوق الصوتي المرتبط بالملقط الوريدي', en: 'Ultrasonic air detector coupled with the venous clamp' },
+      { fr: 'Le filtre HME', ar: 'فلتر HME', en: 'The HME filter' },
+      { fr: 'La sonde convexe', ar: 'المسبار المحدب', en: 'The convex ultrasound probe' },
+      { fr: 'La plaque neutre REM', ar: 'لوحة العودة', en: 'The REM return pad' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'À la moindre bulle critique, la pompe sang s’arrête et le clamp veineux ferme la ligne instantanément.',
       ar: 'يغلق الملقط الوريدي فوراً وتُوقف مضخة الدم عند رصد أي فقاعة هواء.',
+      en: 'On detecting critical bubbles, the blood pump halts and the venous line clamp snaps shut instantly.',
     },
   },
   {
@@ -258,15 +326,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'L’eau utilisée pour préparer le dialysat peut provenir directement du robinet sans traitement.',
       ar: 'يمكن استخدام مياه الصنبور مباشرةً لتحضير محلول الغسيل الكلوي دون معالجة.',
+      en: 'Untreated tap water may be used directly to prepare hemodialysis fluid.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 1,
     explanation: {
       fr: 'Faux : un patient est exposé à > 120 L d’eau par séance ; une station d’osmose inverse garantit la pureté chimique et microbiologique.',
       ar: 'خطأ: يحتاج المريض لمياه فائقة النقاء معالجة بالتناضح العكسي في كل جلسة.',
+      en: 'False: patients are exposed to >120 L per session; reverse osmosis water treatment is mandatory.',
     },
   },
   {
@@ -277,17 +347,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quel mécanisme permet de retirer l’excès d’eau plasmatique du patient en hémodialyse ?',
       ar: 'ما العملية التي تزيل الماء الزائد من دم المريض أثناء الغسيل الكلوي؟',
+      en: 'Which physical process removes excess water from the patient’s blood during hemodialysis?',
     },
     options: [
-      { fr: 'L’ultrafiltration pilotée par la TMP', ar: 'الترشيح الفائق المضبوط بضغط TMP' },
-      { fr: 'La radiographie numérique', ar: 'الأشعة الرقمية' },
-      { fr: 'L’oscillométrie', ar: 'القياس التذبذبي' },
-      { fr: 'La stérilisation UV', ar: 'التعقيم بالأشعة فوق البنفسجية' },
+      { fr: 'L’ultrafiltration pilotée par la TMP', ar: 'الترشيح الفائق المضبوط بضغط TMP', en: 'Ultrafiltration driven by transmembrane pressure (TMP)' },
+      { fr: 'La radiographie numérique', ar: 'الأشعة الرقمية', en: 'Digital radiography' },
+      { fr: 'L’oscillométrie', ar: 'القياس التذبذبي', en: 'Oscillometry' },
+      { fr: 'La stérilisation UV', ar: 'التعقيم بالأشعة فوق البنفسجية', en: 'UV sterilization' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le gradient de pression transmembranaire (TMP) pousse l’eau à travers les pores de la membrane.',
       ar: 'يدفع فرق الضغط عبر الغشاء السوائل الزائدة إلى خارج الدورة الدموية.',
+      en: 'Transmembrane pressure (TMP) drives plasma water across the semi-permeable hollow-fiber pores.',
     },
   },
   {
@@ -298,17 +370,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Que surveille optiquement le détecteur BLD (Blood Leak Detector) ?',
       ar: 'ماذا يرصد حساس تسرب الدم (BLD) بصرياً؟',
+      en: 'What does the optical Blood Leak Detector (BLD) monitor?',
     },
     options: [
-      { fr: 'La présence d’hémoglobine dans le dialysat usé (rupture de fibre)', ar: 'وجود دم في محلول الديلزة الخارج بسبب تمزق ألياف المرشح' },
-      { fr: 'La tension du brassard', ar: 'ضغط الكفة' },
-      { fr: 'L’onde R de l’ECG', ar: 'موجة R' },
-      { fr: 'Le taux d’hélium liquide', ar: 'مستوى الهيليوم' },
+      { fr: 'La présence d’hémoglobine dans le dialysat usé (rupture de fibre)', ar: 'وجود دم في محلول الديلزة الخارج بسبب تمزق ألياف المرشح', en: 'Hemoglobin traces in spent dialysate indicating fiber rupture' },
+      { fr: 'La tension du brassard', ar: 'ضغط الكفة', en: 'NIBP cuff pressure' },
+      { fr: 'L’onde R de l’ECG', ar: 'موجة R', en: 'ECG R-wave peaks' },
+      { fr: 'Le taux d’hélium liquide', ar: 'مستوى الهيليوم', en: 'Liquid helium level' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'En cas de micro-rupture de la membrane, le sang passe dans le dialysat et déclenche immédiatement l’alarme BLD.',
       ar: 'يكشف أي تسرب مجهري للدم عبر الغشاء ويوقف الجلسة لحماية المريض.',
+      en: 'A microscopic membrane tear lets blood enter spent dialysate, immediately tripping the optical BLD alarm.',
     },
   },
   {
@@ -319,17 +393,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'À quelle température approximative le dialysat est-il chauffé avant d’atteindre le dialyseur ?',
       ar: 'إلى أي درجة حرارة تقريباً يُسخن محلول الديلزة؟',
+      en: 'To what approximate temperature is dialysate heated before entering the dialyzer?',
     },
     options: [
-      { fr: '36 à 37 °C', ar: '36 إلى 37 درجة مئوية' },
-      { fr: '4 °C', ar: '4 درجات مئوية' },
-      { fr: '80 °C', ar: '80 درجة مئوية' },
-      { fr: '134 °C', ar: '134 درجة مئوية' },
+      { fr: '36 à 37 °C', ar: '36 إلى 37 درجة مئوية', en: '36 to 37 °C' },
+      { fr: '4 °C', ar: '4 درجات مئوية', en: '4 °C' },
+      { fr: '80 °C', ar: '80 درجة مئوية', en: '80 °C' },
+      { fr: '134 °C', ar: '134 درجة مئوية', en: '134 °C' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Proche de la température corporelle : trop froid provoque frissons/vasoconstriction, trop chaud entraîne une hémolyse grave.',
       ar: 'الحرارة القريبة من حرارة الجسم تمنع الارتعاش أو تحلل خلايا الدم.',
+      en: 'Too cold triggers shivering and vasoconstriction; excessive heat (>41 °C) causes dangerous hemolysis.',
     },
   },
   {
@@ -340,15 +416,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Le contrôle continu de la conductivité (mS/cm) vérifie la bonne dilution des concentrés acide et bicarbonate.',
       ar: 'تؤكد مراقبة الناقلية الكهربائية صحة تخفيف وتركيز محاليل الديلزة.',
+      en: 'Continuous conductivity monitoring (mS/cm) verifies correct acid and bicarbonate concentrate mixing.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : un défaut de conductivité signale un risque d’hyper/hyponatrémie grave.',
       ar: 'صحيح: يمنع ذلك اختلال توازن الصوديوم والأملاح في دم المريض.',
+      en: 'True: out-of-range conductivity puts the dialysate into bypass to prevent severe electrolyte imbalance.',
     },
   },
   {
@@ -359,17 +437,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Pourquoi injecte-t-on généralement de l’héparine dans la ligne artérielle en début ou cours de séance ?',
       ar: 'لماذا يُحقن الهيبارين غالباً أثناء جلسة الغسيل الكلوي؟',
+      en: 'Why is heparin typically infused into the extracorporeal circuit during dialysis?',
     },
     options: [
-      { fr: 'Pour éviter la coagulation du sang dans le circuit extracorporel', ar: 'لمنع تخثر الدم داخل الأنابيب والمرشح خارج الجسم' },
-      { fr: 'Pour désinfecter la salle', ar: 'لتعقيم الغرفة' },
-      { fr: 'Pour augmenter la conductivité', ar: 'لرفع الناقلية' },
-      { fr: 'Pour refroidir le moteur', ar: 'لتبريد المحرك' },
+      { fr: 'Pour éviter la coagulation du sang dans le circuit extracorporel', ar: 'لمنع تخثر الدم داخل الأنابيب والمرشح خارج الجسم', en: 'To prevent blood clotting inside the tubing and dialyzer' },
+      { fr: 'Pour désinfecter la salle', ar: 'لتعقيم الغرفة', en: 'To disinfect the treatment room' },
+      { fr: 'Pour augmenter la conductivité', ar: 'لرفع الناقلية', en: 'To increase conductivity' },
+      { fr: 'Pour refroidir le moteur', ar: 'لتبريد المحرك', en: 'To cool the blood pump motor' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le contact du sang avec les plastiques et fibres synthétiques active la coagulation sans anticoagulation adaptée.',
       ar: 'يمنع مضاد التخثر انسداد ألياف المرشح أثناء الجلسة.',
+      en: 'Contact with synthetic tubing and fibers triggers clotting unless anticoagulated appropriately.',
     },
   },
   {
@@ -380,17 +460,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Que doit-on obligatoirement lancer sur le générateur entre deux patients ?',
       ar: 'ما العملية الإلزامية على جهاز الغسيل الكلوي بين كل مريض وآخر؟',
+      en: 'What cycle must be completed on a hemodialysis machine between consecutive patients?',
     },
     options: [
-      { fr: 'Un cycle de désinfection thermique ou chimique du circuit hydraulique', ar: 'دورة تعقيم حراري أو كيميائي للمسار الهيدروليكي الداخلي' },
-      { fr: 'Un préchauffage tube X', ar: 'تسخين أنبوب الأشعة' },
-      { fr: 'Un test Bowie-Dick', ar: 'اختبار بوي-ديك' },
-      { fr: 'Une calibration DRL', ar: 'معايرة DRL' },
+      { fr: 'Un cycle de désinfection thermique ou chimique du circuit hydraulique', ar: 'دورة تعقيم حراري أو كيميائي للمسار الهيدروليكي الداخلي', en: 'Thermal or chemical disinfection of the internal hydraulic circuit' },
+      { fr: 'Un préchauffage tube X', ar: 'تسخين أنبوب الأشعة', en: 'X-ray tube warm-up' },
+      { fr: 'Un test Bowie-Dick', ar: 'اختبار بوي-ديك', en: 'Bowie-Dick test' },
+      { fr: 'Une calibration DRL', ar: 'معايرة DRL', en: 'DRL calibration' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Ce cycle élimine biofilm, résidus calcaires et risques de contamination croisée.',
       ar: 'يزيل التعقيم الترسبات والملوثات الحيوية لمنع العدوى.',
+      en: 'Disinfection and decalcification prevent biofilm buildup and cross-contamination.',
     },
   },
   {
@@ -401,19 +483,67 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'La diffusion transfère les toxines urémiques du milieu le plus concentré (sang) vers le moins concentré (dialysat).',
       ar: 'تنقل ظاهرة الانتشار السموم من الوسط الأعلى تركيزاً (الدم) إلى الأقل تركيزاً (محلول الديلزة).',
+      en: 'Diffusion moves uremic toxins from higher concentration (blood) toward lower concentration (dialysate).',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : c’est le mécanisme passif principal d’élimination de l’urée et de la créatinine.',
       ar: 'صحيح: الانتشار هو الآلية الرئيسية لتصفية اليوريا والكرياتينين.',
+      en: 'True: passive diffusion is the primary mechanism clearing urea and creatinine.',
+    },
+  },
+  {
+    id: 'hd-11',
+    deviceId: 'hemodialysis',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Que fait automatiquement le générateur en cas d’alarme de température ou de conductivité hors tolérance ?',
+      ar: 'ماذا يفعل جهاز الغسيل الكلوي تلقائياً إذا خرجت حرارة المحلول أو ناقليته عن الحدود الآمنة؟',
+      en: 'What automatic safety action occurs if dialysate temperature or conductivity leaves safe limits?',
+    },
+    options: [
+      { fr: 'Il passe en mode bypass pour dériver le dialysat loin du dialyseur', ar: 'يتحول إلى وضع التجاوز (Bypass) لإبعاد المحلول عن المرشح', en: 'It enters bypass mode, diverting dialysate away from the dialyzer' },
+      { fr: 'Il augmente la pompe sang au maximum', ar: 'يرفع سرعة مضخة الدم للحد الأقصى', en: 'It maximizes blood pump speed' },
+      { fr: 'Il ouvre le clamp veineux sur l’air', ar: 'يفتح الملقط الوريدي للهواء', en: 'It opens the venous clamp to air' },
+      { fr: 'Il coupe l’alarme sonore', ar: 'يلغي الإنذار الصوتي', en: 'It disables audible alarms' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'La dérivation bypass empêche tout dialysat dangereux d’entrer en contact avec la membrane sanguine.',
+      ar: 'يحمي وضع Bypass دم المريض بمنع مرور محلول غير مطابق عبر المرشح.',
+      en: 'Bypass mode protects the patient by routing out-of-spec dialysate directly to drain.',
+    },
+  },
+  {
+    id: 'hd-12',
+    deviceId: 'hemodialysis',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel dispositif de la station d’eau retient les endotoxines et les métaux lourds avant l’alimentation des générateurs ?',
+      ar: 'أي وحدة في محطة معالجة المياه تزيل الأملاح والمعادن الثقيلة والسموم قبل وصول الماء لأجهزة الغسيل؟',
+      en: 'Which water-treatment stage removes dissolved ions, heavy metals, and endotoxins for dialysis?',
+    },
+    options: [
+      { fr: 'La membrane d’osmose inverse (RO)', ar: 'وحدة التناضح العكسي (RO)', en: 'Reverse osmosis (RO) membrane' },
+      { fr: 'Le filtre HEPA respiratoire', ar: 'فلتر HEPA التنفسي', en: 'HEPA breathing filter' },
+      { fr: 'La grille anti-diffusante plombée', ar: 'الشبكة المضادة للتشتت', en: 'Lead anti-scatter grid' },
+      { fr: 'Le condensateur haute tension', ar: 'المكثف عالي الجهد', en: 'High-voltage capacitor' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'L’osmose inverse rejette typiquement > 95–99 % des ions dissous, bactéries et pyrogènes.',
+      ar: 'تحجز أغشية التناضح العكسي أكثر من 95–99% من الأملاح والشوائب والميكروبات.',
+      en: 'RO membranes typically reject >95–99% of dissolved ions, bacteria, and pyrogens.',
     },
   },
 
-  // ===================== 13. LABORATORY EQUIPMENT (10 questions) =====================
+  // ===================== 13. LABORATORY EQUIPMENT (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'lab-1',
     deviceId: 'laboratory',
@@ -422,17 +552,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle précaution est absolument obligatoire avant de lancer une centrifugeuse ?',
       ar: 'ما هو الاحتياط الإلزامي قبل تشغيل جهاز الطرد المركزي؟',
+      en: 'Which safety step is strictly mandatory before starting a laboratory centrifuge?',
     },
     options: [
-      { fr: 'Équilibrer symétriquement les masses des tubes dans le rotor', ar: 'موازنة كتل الأنابيب بشكل متناظر داخل الدوار' },
-      { fr: 'Laisser le couvercle ouvert', ar: 'ترك الغطاء مفتوحاً' },
-      { fr: 'Appliquer du gel échographique', ar: 'وضع جل إيكو' },
-      { fr: 'Connecter des électrodes ECG', ar: 'توصيل أقطاب ECG' },
+      { fr: 'Équilibrer symétriquement les masses des tubes dans le rotor', ar: 'موازنة كتل الأنابيب بشكل متناظر داخل الدوار', en: 'Symmetrically balance tube masses across the rotor' },
+      { fr: 'Laisser le couvercle ouvert', ar: 'ترك الغطاء مفتوحاً', en: 'Leave the lid open' },
+      { fr: 'Appliquer du gel échographique', ar: 'وضع جل إيكو', en: 'Apply ultrasound gel' },
+      { fr: 'Connecter des électrodes ECG', ar: 'توصيل أقطاب ECG', en: 'Attach ECG electrodes' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Un déséquilibre (balourd) à plusieurs milliers de tr/min génère de fortes vibrations pouvant détruire le rotor.',
       ar: 'يسبب عدم التوازن اهتزازات عنيفة قد تتلف المحرك والدوار وتشكل خطراً.',
+      en: 'Imbalance at thousands of RPM induces violent vibration capable of damaging the rotor and causing injury.',
     },
   },
   {
@@ -443,17 +575,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle loi physique permet à un spectrophotomètre de calculer la concentration d’un analyte ?',
       ar: 'أي قانون فيزيائي يمكّن مقياس الطيف الضوئي من حساب تركيز المادة؟',
+      en: 'Which optical law allows a spectrophotometer to compute analyte concentration?',
     },
     options: [
-      { fr: 'La loi de Beer-Lambert (A = ε·c·l)', ar: 'قانون بير-لامبرت (A = ε·c·l)' },
-      { fr: 'La loi de Larmor', ar: 'قانون لارمور' },
-      { fr: 'La loi d’Ohm uniquement', ar: 'قانون أوم فقط' },
-      { fr: 'La loi de Laplace', ar: 'قانون لابلاس' },
+      { fr: 'La loi de Beer-Lambert (A = ε·c·l)', ar: 'قانون بير-لامبرت (A = ε·c·l)', en: 'The Beer-Lambert law (A = ε·c·l)' },
+      { fr: 'La loi de Larmor', ar: 'قانون لارمور', en: 'The Larmor equation' },
+      { fr: 'La loi d’Ohm uniquement', ar: 'قانون أوم فقط', en: 'Ohm’s law alone' },
+      { fr: 'La loi de Laplace', ar: 'قانون لابلاس', en: 'Laplace’s law' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’absorbance mesurée est directement proportionnelle à la concentration c de la solution colorée.',
       ar: 'يتناسب الامتصاص الضوئي طردياً مع تركيز المادة المحللة.',
+      en: 'Measured absorbance scales linearly with analyte concentration c across a fixed optical path length l.',
     },
   },
   {
@@ -464,15 +598,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'En hématologie, le principe Coulter compte les cellules sanguines par variation d’impédance électrique.',
       ar: 'يعتمد مبدأ كولتر في تحليل الدم على عدّ الخلايا عبر تغير المعاوقة الكهربائية.',
+      en: 'In hematology analyzers, the Coulter principle counts blood cells via electrical impedance pulses.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : chaque cellule passant dans le micro-orifice provoque une impulsion dont l’amplitude reflète sa taille.',
       ar: 'صحيح: تولد كل خلية تمر عبر الفتحة الدقيقة نبضة تعبر عن حجمها.',
+      en: 'True: each cell traversing the micro-aperture creates an impedance pulse proportional to cell volume.',
     },
   },
   {
@@ -483,17 +619,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quel composant d’un spectrophotomètre isole une longueur d’onde précise ?',
       ar: 'أي مكوّن في مقياس الطيف الضوئي يختار طولاً موجياً محدداً؟',
+      en: 'Which optical component in a spectrophotometer isolates a specific wavelength?',
     },
     options: [
-      { fr: 'Le monochromateur (prisme / réseau de diffraction)', ar: 'موحّد الطول الموجي (الموشور أو الشبكة)' },
-      { fr: 'Le rotor', ar: 'الدوار' },
-      { fr: 'La bobine de gradient', ar: 'ملف التدرج' },
-      { fr: 'Le clamp veineux', ar: 'الملقط الوريدي' },
+      { fr: 'Le monochromateur (prisme / réseau de diffraction)', ar: 'موحّد الطول الموجي (الموشور أو الشبكة)', en: 'The monochromator (prism or diffraction grating)' },
+      { fr: 'Le rotor', ar: 'الدوار', en: 'The centrifuge rotor' },
+      { fr: 'La bobine de gradient', ar: 'ملف التدرج', en: 'The gradient coil' },
+      { fr: 'Le clamp veineux', ar: 'الملقط الوريدي', en: 'The venous clamp' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Il sélectionne la radiation lumineuse la mieux absorbée par le réactif mesuré.',
       ar: 'ينتقي الضوء ذي الطول الموجي الأنسب لامتصاص الكاشف.',
+      en: 'It selects the narrow wavelength band best absorbed by the target reagent complex.',
     },
   },
   {
@@ -504,17 +642,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'À quoi sert le passage quotidien d’un sérum de contrôle (CQI) dans un automate de biochimie ?',
       ar: 'ما الهدف من تحليل عينات ضبط الجودة اليومية (CQI) في المختبر؟',
+      en: 'Why are internal quality control (IQC) sera run daily on clinical chemistry analyzers?',
     },
     options: [
-      { fr: 'Vérifier l’exactitude et la répétabilité des résultats', ar: 'التحقق من دقة وتكرارية النتائج قبل تحليل عينات المرضى' },
-      { fr: 'Laver la centrifugeuse', ar: 'غسل الطارد المركزي' },
-      { fr: 'Mesurer la SpO2', ar: 'قياس SpO2' },
-      { fr: 'Recharger l’onduleur', ar: 'شحن مزود الطاقة' },
+      { fr: 'Vérifier l’exactitude et la répétabilité des résultats', ar: 'التحقق من دقة وتكرارية النتائج قبل تحليل عينات المرضى', en: 'Verify accuracy and repeatability before running patient samples' },
+      { fr: 'Laver la centrifugeuse', ar: 'غسل الطارد المركزي', en: 'Clean the centrifuge bowl' },
+      { fr: 'Mesurer la SpO2', ar: 'قياس SpO2', en: 'Measure SpO2' },
+      { fr: 'Recharger l’onduleur', ar: 'شحن مزود الطاقة', en: 'Recharge the UPS' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le CQI détecte immédiatement toute dérive de réactif, de lampe ou de pipetage.',
       ar: 'يكشف أي انحراف في الكواشف أو المعايرة فوراً.',
+      en: 'IQC immediately flags reagent degradation, lamp aging, or pipetting drift.',
     },
   },
   {
@@ -525,15 +665,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Pour une même vitesse en RPM, une centrifugeuse de plus grand rayon génère une force centrifuge relative (RCF) plus élevée.',
       ar: 'عند نفس سرعة الدوران (RPM)، يولد الدوار ذو نصف القطر الأكبر قوة طرد مركزي أكبر.',
+      en: 'At the same RPM, a larger-radius rotor generates a higher relative centrifugal force (RCF).',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : RCF = 1,118 × 10⁻⁵ × r × RPM², elle est directement proportionnelle au rayon r.',
       ar: 'صحيح: تتناسب القوة طردياً مع نصف قطر الدوار.',
+      en: 'True: RCF = 1.118 × 10⁻⁵ × r × RPM², scaling linearly with rotor radius r.',
     },
   },
   {
@@ -544,17 +686,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle intervention corrective résout généralement un bouchage du micro-orifice d’un automate d’hématologie ?',
       ar: 'ما الإجراء التصحيحي الشائع لانسداد فتحة العد في جهاز تحليل الدم؟',
+      en: 'Which corrective step typically clears a clogged counting aperture in a hematology analyzer?',
     },
     options: [
-      { fr: 'Lancer un cycle de déprotéinisation / nettoyage enzymatique', ar: 'تشغيل دورة تنظيف إنزيمي لإزالة البروتينات' },
-      { fr: 'Augmenter la tension secteur', ar: 'رفع جهد الشبكة' },
-      { fr: 'Changer l’objectif du microscope', ar: 'تبديل عدسة المجهر' },
-      { fr: 'Recharger la batterie', ar: 'إعادة شحن البطارية' },
+      { fr: 'Lancer un cycle de déprotéinisation / nettoyage enzymatique', ar: 'تشغيل دورة تنظيف إنزيمي لإزالة البروتينات', en: 'Run an enzymatic deproteinizing / zap cleaning cycle' },
+      { fr: 'Augmenter la tension secteur', ar: 'رفع جهد الشبكة', en: 'Increase mains voltage' },
+      { fr: 'Changer l’objectif du microscope', ar: 'تبديل عدسة المجهر', en: 'Swap microscope objectives' },
+      { fr: 'Recharger la batterie', ar: 'إعادة شحن البطارية', en: 'Recharge the battery' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Les dépôts protéiques et micro-caillots obstruent l’orifice de comptage ; un nettoyage ciblé restaure le débit.',
       ar: 'تُذيب المحاليل الإنزيمية البروتينات المتراكمة وتعيد فتح الممر الدقيق.',
+      en: 'Protein buildup and micro-clots block the aperture; enzymatic cleaning dissolves them safely.',
     },
   },
   {
@@ -565,17 +709,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quel élément optique du microscope concentre la lumière sur la lame ?',
       ar: 'أي جزء بصري في المجهر يركز الضوء على الشريحة؟',
+      en: 'Which optical component on a compound microscope focuses illumination onto the slide?',
     },
     options: [
-      { fr: 'Le condenseur', ar: 'المكثف الضوئي' },
-      { fr: 'La poignée de transport', ar: 'مقبض الحمل' },
-      { fr: 'Le fusible', ar: 'المنصهر' },
-      { fr: 'Le capteur d’occlusion', ar: 'حساس الانسداد' },
+      { fr: 'Le condenseur', ar: 'المكثف الضوئي', en: 'The condenser' },
+      { fr: 'La poignée de transport', ar: 'مقبض الحمل', en: 'The carrying handle' },
+      { fr: 'Le fusible', ar: 'المنصهر', en: 'The power fuse' },
+      { fr: 'Le capteur d’occlusion', ar: 'حساس الانسداد', en: 'The occlusion sensor' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le condenseur associé au diaphragme optimise la résolution et le contraste de l’échantillon.',
       ar: 'يوفر المكثف إضاءة متجانسة ترفع وضوح وتباين العينة.',
+      en: 'Together with the iris diaphragm, the condenser optimizes illumination contrast and resolution.',
     },
   },
   {
@@ -586,17 +732,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle norme internationale régit la qualité et la compétence des laboratoires de biologie médicale ?',
       ar: 'أي معيار دولي ينظم جودة وكفاءة المختبرات الطبية؟',
+      en: 'Which international standard governs quality and competence in medical laboratories?',
     },
     options: [
-      { fr: 'ISO 15189', ar: 'ISO 15189' },
-      { fr: 'IEC 60601-2-4', ar: 'IEC 60601-2-4' },
-      { fr: 'ISO 81060-2', ar: 'ISO 81060-2' },
-      { fr: 'DICOM 3.0', ar: 'DICOM 3.0' },
+      { fr: 'ISO 15189', ar: 'ISO 15189', en: 'ISO 15189' },
+      { fr: 'IEC 60601-2-4', ar: 'IEC 60601-2-4', en: 'IEC 60601-2-4' },
+      { fr: 'ISO 81060-2', ar: 'ISO 81060-2', en: 'ISO 81060-2' },
+      { fr: 'DICOM 3.0', ar: 'DICOM 3.0', en: 'DICOM 3.0' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'ISO 15189 couvre les phases pré-analytique, analytique, post-analytique et la métrologie des équipements.',
       ar: 'يغطي معيار ISO 15189 جميع مراحل التحليل وجودة الأجهزة المخبرية.',
+      en: 'ISO 15189 covers pre-analytical, analytical, post-analytical quality, and equipment metrology.',
     },
   },
   {
@@ -607,19 +755,67 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Un blanc réactif sert à calibrer le zéro d’absorbance avant la lecture spectrophotométrique.',
       ar: 'يُستخدم المحلول الشاهد (Blank) لتصفير الامتصاص الضوئي قبل قياس العينات.',
+      en: 'A reagent blank is used to zero absorbance before spectrophotometric sample readings.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : il soustrait l’absorption intrinsèque de la cuve et des réactifs.',
       ar: 'صحيح: يلغي أثر امتصاص الخلية والكواشف نفسها.',
+      en: 'True: it subtracts background absorbance from the cuvette and un-reacted reagent.',
+    },
+  },
+  {
+    id: 'lab-11',
+    deviceId: 'laboratory',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel dispositif de sécurité microbiologique protège à la fois l’opérateur, l’échantillon et l’environnement via un flux laminaire HEPA ?',
+      ar: 'أي جهاز أمان حيوي يحمي العامل والعينة والبيئة معاً باستخدام تدفق هواء مصفى بفلتر HEPA؟',
+      en: 'Which containment hood protects operator, sample, and environment using HEPA-filtered airflow?',
+    },
+    options: [
+      { fr: 'Un poste de sécurité microbiologique (PSM / BSC classe II)', ar: 'خزانة الأمان الحيوي (الفئة الثانية)', en: 'A Class II Biosafety Cabinet (BSC)' },
+      { fr: 'Une balance analytique', ar: 'ميزان تحليلي', en: 'An analytical balance' },
+      { fr: 'Un agitateur vortex', ar: 'خلاط فورتكس', en: 'A vortex mixer' },
+      { fr: 'Un lecteur de microplaques', ar: 'قارئ الصفائح الدقيقة', en: 'A microplate reader' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Un PSM classe II combine barrière d’air frontale protectrice et flux vertical stérile filtré HEPA.',
+      ar: 'توفر خزانة الأمان الحيوي حماية ثلاثية بفضل الستار الهوائي ومرشحات HEPA.',
+      en: 'Class II BSCs provide personal, product, and environmental protection via inward inflow and downward HEPA air.',
+    },
+  },
+  {
+    id: 'lab-12',
+    deviceId: 'laboratory',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Sur une carte de contrôle de Levey-Jennings, une seule valeur au-delà de ±3 écarts-types (1₃ₛ) impose généralement :',
+      ar: 'على مخطط ضبط الجودة (Levey-Jennings)، تجاوز قراءة واحدة حد ±3 انحرافات معيارية يستدعي عادةً:',
+      en: 'On a Levey-Jennings quality control chart, a single point exceeding ±3 SD (1₃ₛ Westgard rule) requires:',
+    },
+    options: [
+      { fr: 'Le rejet de la série analytique et la recherche immédiate de la cause', ar: 'رفض سلسلة التحاليل والبحث الفوري عن سبب الخلل', en: 'Rejection of the run and immediate troubleshooting' },
+      { fr: 'La validation automatique des résultats patients', ar: 'اعتماد نتائج المرضى تلقائياً', en: 'Automatic approval of patient results' },
+      { fr: 'Le changement de l’écran PC uniquement', ar: 'تبديل شاشة الحاسوب فقط', en: 'Replacing the PC monitor only' },
+      { fr: 'La désactivation permanente du CQI', ar: 'إيقاف ضبط الجودة نهائياً', en: 'Disabling IQC permanently' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'La règle Westgard 1₃ₛ traduit une erreur aléatoire ou systématique majeure incompatible avec la délivrance clinique.',
+      ar: 'تشير القاعدة إلى خطأ جوهري يمنع تسليم نتائج المرضى قبل تصحيح العطل.',
+      en: 'The 1₃ₛ Westgard rule signals a major random or systematic error that invalidates patient reporting.',
     },
   },
 
-  // ===================== 14. SURGICAL INSTRUMENTS (10 questions) =====================
+  // ===================== 14. SURGICAL INSTRUMENTS (12: 4 easy, 4 medium, 4 hard) =====================
   {
     id: 'surg-1',
     deviceId: 'surgical',
@@ -628,17 +824,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Pourquoi un bistouri électrique fonctionne-t-il à haute fréquence (> 300 kHz) ?',
       ar: 'لماذا يعمل المشرط الكهربائي بتردد عالٍ جداً (> 300 كيلوهرتز)؟',
+      en: 'Why does an electrosurgical unit (ESU) operate at high frequency (> 300 kHz)?',
     },
     options: [
-      { fr: 'Pour éviter la stimulation neuromusculaire et l’électrocution', ar: 'لتفادي تحفيز الأعصاب والعضلات أو الصعق الكهربائي' },
-      { fr: 'Pour faire vibrer l’autoclave', ar: 'لإحداث اهتزاز في الأوتوكلاف' },
-      { fr: 'Pour refroidir la lame', ar: 'لتبريد الشفرة' },
-      { fr: 'Pour capter l’ECG', ar: 'لالتقاط إشارة القلب' },
+      { fr: 'Pour éviter la stimulation neuromusculaire et l’électrocution', ar: 'لتفادي تحفيز الأعصاب والعضلات أو الصعق الكهربائي', en: 'To avoid neuromuscular stimulation and electrocution' },
+      { fr: 'Pour faire vibrer l’autoclave', ar: 'لإحداث اهتزاز في الأوتوكلاف', en: 'To vibrate the autoclave' },
+      { fr: 'Pour refroidir la lame', ar: 'لتبريد الشفرة', en: 'To cool the surgical blade' },
+      { fr: 'Pour capter l’ECG', ar: 'لالتقاط إشارة القلب', en: 'To acquire ECG signals' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Au-delà de 300 kHz, le courant change trop vite de sens pour dépolariser les nerfs ou muscles ; seul l’effet thermique (Joule) subsiste.',
       ar: 'عند الترددات العالية لا يُثار العصب أو القلب ويبقى التأثير الحراري للقطع والتخثر فقط.',
+      en: 'Above 300 kHz, current alternates too fast to depolarize nerves or myocardium, leaving only thermal Joule heating.',
     },
   },
   {
@@ -649,17 +847,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle est la différence clé entre les modes électrochirurgicaux monopolaire et bipolaire ?',
       ar: 'ما الفرق الأساسي بين الجراحة الكهربائية أحادية القطب وثنائية القطب؟',
+      en: 'What is the key difference between monopolar and bipolar electrosurgery?',
     },
     options: [
-      { fr: 'En bipolaire, le courant circule uniquement entre les pointes de la pince (pas de plaque neutre)', ar: 'في ثنائية القطب يمر التيار بين طرفي الملقط فقط دون لوحة عودة' },
-      { fr: 'En monopolaire, il n’y a jamais de plaque neutre', ar: 'في أحادية القطب لا توجد لوحة عودة' },
-      { fr: 'Le bipolaire utilise des rayons X', ar: 'ثنائية القطب تستخدم الأشعة السينية' },
-      { fr: 'Aucune différence', ar: 'لا يوجد فرق' },
+      { fr: 'En bipolaire, le courant circule uniquement entre les pointes de la pince (pas de plaque neutre)', ar: 'في ثنائية القطب يمر التيار بين طرفي الملقط فقط دون لوحة عودة', en: 'In bipolar mode, current flows only between the forceps tips (no return pad)' },
+      { fr: 'En monopolaire, il n’y a jamais de plaque neutre', ar: 'في أحادية القطب لا توجد لوحة عودة', en: 'Monopolar never uses a return pad' },
+      { fr: 'Le bipolaire utilise des rayons X', ar: 'ثنائية القطب تستخدم الأشعة السينية', en: 'Bipolar uses X-rays' },
+      { fr: 'Aucune différence', ar: 'لا يوجد فرق', en: 'No difference' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Le mode bipolaire offre une sécurité accrue près des nerfs ou chez les patients porteurs d’implants cardiaques.',
       ar: 'الوضع ثنائي القطب أكثر أماناً قرب الأعصاب الحساسة أو مع منظمات القلب.',
+      en: 'Bipolar mode restricts current to a tiny tissue path, ideal near nerves or implanted cardiac devices.',
     },
   },
   {
@@ -670,15 +870,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Un autoclave vapeur standard stérilise les instruments chirurgicaux à 134 °C sous pression pendant environ 18 minutes.',
       ar: 'يقوم جهاز الأوتوكلاف القياسي بتعقيم الأدوات الجراحية بالبخار عند 134 مئوية تحت الضغط لمدة نحو 18 دقيقة.',
+      en: 'A standard hospital steam autoclave sterilizes surgical instruments at 134 °C under pressure for roughly 18 minutes.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : le cycle 134 °C / 18 min est la référence hospitalière pour éliminer bactéries, virus et spores.',
       ar: 'صحيح: تُعد هذه الدورة المرجع الاستشفائي للقضاء على الجراثيم والأبواغ.',
+      en: 'True: 134 °C / 18 min pressurized steam is the standard cycle to eradicate bacteria, viruses, and spores.',
     },
   },
   {
@@ -689,17 +891,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quel est le rôle du système REM (Return Electrode Monitoring) sur un bistouri monopolaire ?',
       ar: 'ما وظيفة نظام مراقبة لوحة العودة (REM) في المشرط الكهربائي؟',
+      en: 'What does Return Electrode Monitoring (REM) do on a monopolar ESU?',
     },
     options: [
-      { fr: 'Surveiller la qualité de contact de la plaque neutre pour prévenir les brûlures', ar: 'مراقبة جودة تلامس لوحة العودة لمنع الحروق الجلدية' },
-      { fr: 'Mesurer la SpO2', ar: 'قياس SpO2' },
-      { fr: 'Contrôler le flux d’eau osmosée', ar: 'مراقبة الماء المقطر' },
-      { fr: 'Régler le kV du tube X', ar: 'ضبط جهد الأشعة' },
+      { fr: 'Surveiller la qualité de contact de la plaque neutre pour prévenir les brûlures', ar: 'مراقبة جودة تلامس لوحة العودة لمنع الحروق الجلدية', en: 'Monitor dispersive pad contact quality to prevent burns' },
+      { fr: 'Mesurer la SpO2', ar: 'قياس SpO2', en: 'Measure SpO2' },
+      { fr: 'Contrôler le flux d’eau osmosée', ar: 'مراقبة الماء المقطر', en: 'Control RO water flow' },
+      { fr: 'Régler le kV du tube X', ar: 'ضبط جهد الأشعة', en: 'Set X-ray tube kV' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Si la plaque se décolle partiellement, la densité de courant augmente fortement ; le REM coupe aussitôt la sortie HF.',
       ar: 'عند ضعف التلامس يوقف النظام التيار فوراً لتفادي تركز الحرارة وحرق المريض.',
+      en: 'If the pad peels partially, current density spikes; REM halts RF output immediately to prevent site burns.',
     },
   },
   {
@@ -710,17 +914,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'À quoi sert le test quotidien de Bowie-Dick sur un autoclave vapeur ?',
       ar: 'ما الغرض من اختبار بوي-ديك اليومي على جهاز الأوتوكلاف؟',
+      en: 'What is the purpose of the daily Bowie-Dick test in a steam sterilizer?',
     },
     options: [
-      { fr: 'Vérifier la bonne extraction de l’air et la pénétration de la vapeur', ar: 'التحقق من سحب الهواء ونفاذية البخار داخل الحمولة' },
-      { fr: 'Mesurer la puissance HF du bistouri', ar: 'قياس قدرة المشرط الكهربائي' },
-      { fr: 'Calibrer le tensiomètre', ar: 'معايرة جهاز الضغط' },
-      { fr: 'Vérifier le niveau d’hélium', ar: 'فحص الهيليوم' },
+      { fr: 'Vérifier la bonne extraction de l’air et la pénétration de la vapeur', ar: 'التحقق من سحب الهواء ونفاذية البخار داخل الحمولة', en: 'Verify effective air removal and steam penetration' },
+      { fr: 'Mesurer la puissance HF du bistouri', ar: 'قياس قدرة المشرط الكهربائي', en: 'Measure ESU RF power' },
+      { fr: 'Calibrer le tensiomètre', ar: 'معايرة جهاز الضغط', en: 'Calibrate NIBP' },
+      { fr: 'Vérifier le niveau d’hélium', ar: 'فحص الهيليوم', en: 'Check helium level' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Une poche d’air résiduelle empêche la vapeur d’atteindre la température de stérilisation au cœur du paquet.',
       ar: 'وجود هواء متبقٍ يمنع وصول البخار المشبع إلى جميع أجزاء الأدوات.',
+      en: 'Trapped residual air insulates instruments and prevents saturated steam from achieving sterility.',
     },
   },
   {
@@ -731,15 +937,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Il est indispensable d’attendre le séchage complet des antiseptiques alcooliques avant d’activer le bistouri électrique.',
       ar: 'يجب انتظار جفاف المعقمات الكحولية تماماً قبل تشغيل المشرط الكهربائي.',
+      en: 'Alcohol-based skin preps must dry completely before activating an electrosurgical unit.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : les vapeurs alcooliques peuvent s’enflammer instantanément au contact d’une étincelle HF.',
       ar: 'صحيح: قد تشتعل أبخرة الكحول فوراً بسبب شرارة المشرط الكهربائي.',
+      en: 'True: trapped alcohol vapors can ignite instantly from an electrosurgical spark, causing operating-room fire.',
     },
   },
   {
@@ -750,17 +958,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quelle forme d’onde HF favorise une coupe nette des tissus par vaporisation cellulaire ?',
       ar: 'أي شكل للموجة عالية التردد يُستخدم لتحقيق قطع دقيق للأنسجة؟',
+      en: 'Which RF waveform favors clean tissue cutting via rapid intracellular vaporization?',
     },
     options: [
-      { fr: 'Une onde sinusoïdale continue (non modulée)', ar: 'موجة جيبية مستمرة غير متقطعة' },
-      { fr: 'Un courant continu basse tension', ar: 'تيار مستمر منخفض الجهد' },
-      { fr: 'Des ultrasons à 2 MHz', ar: 'موجات فوق صوتية' },
-      { fr: 'Une impulsion de défibrillation', ar: 'نبضة إزالة رجفان' },
+      { fr: 'Une onde sinusoïdale continue (non modulée)', ar: 'موجة جيبية مستمرة غير متقطعة', en: 'A continuous, unmodulated sine wave' },
+      { fr: 'Un courant continu basse tension', ar: 'تيار مستمر منخفض الجهد', en: 'Low-voltage direct current' },
+      { fr: 'Des ultrasons à 2 MHz', ar: 'موجات فوق صوتية', en: '2 MHz ultrasound waves' },
+      { fr: 'Une impulsion de défibrillation', ar: 'نبضة إزالة رجفان', en: 'A defibrillation pulse' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’onde continue fournit une élévation thermique rapide vaporisant les cellules ; une onde pulsée intermittente favorise la coagulation.',
       ar: 'الموجة المستمرة تولد حرارة مركزة للقطع، بينما تُستخدم الموجة المتقطعة للتخثر.',
+      en: 'Continuous sine waves rapidly vaporize cells for clean cutting, while pulsed high-crest waves favor coagulation.',
     },
   },
   {
@@ -771,17 +981,19 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Quel acier est couramment privilégié pour les instruments chirurgicaux résistants à la corrosion ?',
       ar: 'أي معدن يُفضل للأدوات الجراحية لمقاومته للصدأ والتعقيم المتكرر؟',
+      en: 'Which metal alloy is standard for corrosion-resistant reusable surgical instruments?',
     },
     options: [
-      { fr: 'Acier inoxydable médical (ex : 316L) ou titane', ar: 'الفولاذ الطبي المقاوم للصدأ أو التيتانيوم' },
-      { fr: 'Acier brut non traité', ar: 'حديد غير معالج' },
-      { fr: 'Plomb souple', ar: 'الرصاص الطري' },
-      { fr: 'Cuivre nu', ar: 'النحاس المكشوف' },
+      { fr: 'Acier inoxydable médical (ex : 316L) ou titane', ar: 'الفولاذ الطبي المقاوم للصدأ أو التيتانيوم', en: 'Medical-grade stainless steel (e.g., 316L) or titanium' },
+      { fr: 'Acier brut non traité', ar: 'حديد غير معالج', en: 'Untreated carbon iron' },
+      { fr: 'Plomb souple', ar: 'الرصاص الطري', en: 'Soft lead' },
+      { fr: 'Cuivre nu', ar: 'النحاس المكشوف', en: 'Bare copper' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'L’acier inoxydable médical et le titane supportent les lavages alcalins et la vapeur saturée à 134 °C.',
       ar: 'تتحمل هذه السبائك الغسل الكيميائي المتكرر وحرارة التعقيم المرتفعة.',
+      en: 'Medical stainless steel and titanium endure alkaline washers and repeated 134 °C steam sterilization.',
     },
   },
   {
@@ -792,15 +1004,17 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Une gaine isolante fissurée sur un instrument de cœlioscopie peut causer une brûlure interne involontaire.',
       ar: 'تشقق العزل الكهربائي في أداة جراحة المنظار قد يسبب حرقاً داخلياً غير مقصود.',
+      en: 'Cracked insulation on a laparoscopic instrument can cause unintended internal tissue burns.',
     },
     options: [
-      { fr: 'Vrai', ar: 'صحيح' },
-      { fr: 'Faux', ar: 'خطأ' },
+      { fr: 'Vrai', ar: 'صحيح', en: 'True' },
+      { fr: 'Faux', ar: 'خطأ', en: 'False' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Vrai : d’où l’importance du contrôle d’isolation haute tension en maintenance préventive.',
       ar: 'صحيح: لذلك يُفحص العزل دورياً في قسم الصيانة الطبية.',
+      en: 'True: preventive high-voltage porosity testing is essential to catch hidden insulation failures.',
     },
   },
   {
@@ -811,17 +1025,65 @@ export const QUIZ_QUESTIONS_C: QuizQuestion[] = [
     question: {
       fr: 'Pourquoi faut-il effectuer une pré-désinfection immédiate des instruments juste après l’intervention ?',
       ar: 'لماذا يجب نقع وتنظيف الأدوات الجراحية أولياً مباشرة بعد العملية؟',
+      en: 'Why should surgical instruments undergo immediate pre-disinfection right after surgery?',
     },
     options: [
-      { fr: 'Empêcher le séchage du sang et limiter la corrosion et le biofilm', ar: 'لمنع جفاف الدم وتكون الصدأ والأغشية الحيوية' },
-      { fr: 'Augmenter leur poids', ar: 'لزيادة وزنها' },
-      { fr: 'Modifier leur longueur', ar: 'لتغيير طولها' },
-      { fr: 'Remplacer l’autoclave', ar: 'للاستغناء عن الأوتوكلاف' },
+      { fr: 'Empêcher le séchage du sang et limiter la corrosion et le biofilm', ar: 'لمنع جفاف الدم وتكون الصدأ والأغشية الحيوية', en: 'Prevent dried blood, corrosion, and biofilm formation' },
+      { fr: 'Augmenter leur poids', ar: 'لزيادة وزنها', en: 'Increase instrument weight' },
+      { fr: 'Modifier leur longueur', ar: 'لتغيير طولها', en: 'Change blade length' },
+      { fr: 'Remplacer l’autoclave', ar: 'للاستغناء عن الأوتوكلاف', en: 'Skip steam sterilization' },
     ],
     correctIndex: 0,
     explanation: {
       fr: 'Des protéines séchées bloquent l’action ultérieure de la vapeur et détériorent les articulations fines.',
       ar: 'تعوق البقايا الجافة نفاذية البخار وتُتلف مفاصل الأدوات الدقيقة.',
+      en: 'Dried organic debris shields microbes from steam and damages delicate hinges and box locks.',
+    },
+  },
+  {
+    id: 'surg-11',
+    deviceId: 'surgical',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel indicateur de contrôle d’un autoclave confirme directement la destruction réelle de spores bactériennes résistantes ?',
+      ar: 'أي مؤشر في الأوتوكلاف يثبت بشكل مباشر القضاء الفعلي على الأبواغ البكتيرية المقاومة؟',
+      en: 'Which autoclave validation indicator directly proves destruction of heat-resistant bacterial spores?',
+    },
+    options: [
+      { fr: 'L’indicateur biologique (spores de Geobacillus stearothermophilus)', ar: 'المؤشر البيولوجي (أبواغ بكتيرية مقاومة)', en: 'Biological indicator (Geobacillus stearothermophilus spores)' },
+      { fr: 'Un ruban adhésif simple', ar: 'الشريط اللاصق البسيط فقط', en: 'Basic autoclave tape alone' },
+      { fr: 'Le manomètre de la salle', ar: 'مقياس ضغط الغرفة', en: 'Room wall gauge' },
+      { fr: 'La sonde SpO2', ar: 'حساس SpO2', en: 'SpO2 sensor' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'Les rubans chimiques prouvent le passage en température, mais seul l’indicateur biologique confirme la stérilisation microbiologique réelle.',
+      ar: 'تثبت الأشرطة الكيميائية التعرض للحرارة، لكن المؤشر البيولوجي وحده يثبت فعالية التعقيم.',
+      en: 'Chemical tape confirms exposure, whereas biological spore tests directly prove microbial kill.',
+    },
+  },
+  {
+    id: 'surg-12',
+    deviceId: 'surgical',
+    kind: 'mcq',
+    difficulty: 'hard',
+    question: {
+      fr: 'Quel appareil vérifie la puissance RF délivrée et les courants de fuite HF lors de la maintenance d’un bistouri électrique ?',
+      ar: 'ما الجهاز المستخدم لقياس القدرة وتيارات التسرب عالية التردد عند صيانة المشرط الكهربائي؟',
+      en: 'Which biomedical test instrument measures RF output power and high-frequency leakage on an ESU?',
+    },
+    options: [
+      { fr: 'Un analyseur d’électrochirurgie (ESU Analyzer)', ar: 'محلل أجهزة الجراحة الكهربائية (ESU Analyzer)', en: 'An electrosurgical unit (ESU) analyzer' },
+      { fr: 'Un fantôme échographique', ar: 'فانتوم إيكوغراف', en: 'An ultrasound phantom' },
+      { fr: 'Un débitmètre ventilatoire', ar: 'مقياس تدفق هواء', en: 'A ventilator flow analyzer' },
+      { fr: 'Un oxymètre digital', ar: 'مقياس تأكسج إصبعي', en: 'A fingertip pulse oximeter' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      fr: 'L’analyseur ESU mesure puissance de sortie (W) sur charges variables, facteur de crête, sécurité REM et courants de fuite HF.',
+      ar: 'يقيس المحلل القدرة الخارجة وموثوقية نظام REM وتيارات التسرب عالية التردد.',
+      en: 'An ESU analyzer validates output watts across variable loads, crest factor, REM alarm thresholds, and HF leakage.',
     },
   },
 ];

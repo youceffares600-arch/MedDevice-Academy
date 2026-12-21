@@ -1,9 +1,11 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import type {
+  ChallengeId,
   DifficultyLevel,
   PublicQuizQuestion,
   QuizAttemptResult,
   QuizSubmissionAnswer,
+  SimulatorId,
   StudentProfile,
   StudentProgressState,
 } from '../types/academy.ts';
@@ -25,6 +27,8 @@ interface AuthContextValue {
   recordRecent: (deviceId: string) => Promise<void>;
   toggleComplete: (deviceId: string, completed?: boolean) => Promise<void>;
   toggleFlashcardMastered: (cardId: string) => Promise<void>;
+  toggleSimulatorCompleted: (simulatorId: SimulatorId, completed?: boolean) => Promise<void>;
+  recordChallengeResult: (challengeId: ChallengeId, pointsEarned: number, maxPoints: number) => Promise<void>;
   fetchQuizQuestions: (
     deviceId: string,
     opts: { difficulty: 'all' | DifficultyLevel; shuffle: boolean; count: number },
@@ -44,6 +48,8 @@ const EMPTY_PROGRESS: StudentProgressState = {
   recentlyViewed: [],
   completedLessons: [],
   flashcardMastered: [],
+  simulatorCompleted: [],
+  challengeResults: [],
   attempts: [],
 };
 
@@ -85,7 +91,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       setToken(data.token);
       setStudent(data.student);
-      setProgress(data.progress ?? EMPTY_PROGRESS);
+      setProgress({
+        ...EMPTY_PROGRESS,
+        ...(data.progress ?? {}),
+      });
       return { ok: true };
     } catch {
       return { ok: false, error: 'Network error. Please try again.' };
@@ -116,7 +125,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         setToken(data.token);
         setStudent(data.student);
-        setProgress(data.progress ?? EMPTY_PROGRESS);
+        setProgress({
+          ...EMPTY_PROGRESS,
+          ...(data.progress ?? {}),
+        });
         return { ok: true };
       } catch {
         return { ok: false, error: 'Network error. Please try again.' };
@@ -229,6 +241,63 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [authHeaders, token],
   );
 
+  const toggleSimulatorCompleted = useCallback(
+    async (simulatorId: SimulatorId, completed?: boolean) => {
+      const nextVal = completed ?? !progress.simulatorCompleted.includes(simulatorId);
+      setProgress((prev) => ({
+        ...prev,
+        simulatorCompleted: nextVal
+          ? Array.from(new Set([...prev.simulatorCompleted, simulatorId]))
+          : prev.simulatorCompleted.filter((id) => id !== simulatorId),
+      }));
+      if (!token) return;
+      const res = await fetch('/api/student/simulator', {
+        method: 'POST',
+        headers: authHeaders(token),
+        body: JSON.stringify({ simulatorId, completed: nextVal }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { simulatorCompleted: SimulatorId[] };
+        setProgress((prev) => ({ ...prev, simulatorCompleted: data.simulatorCompleted }));
+      }
+    },
+    [authHeaders, progress.simulatorCompleted, token],
+  );
+
+  const recordChallengeResult = useCallback(
+    async (challengeId: ChallengeId, pointsEarned: number, maxPoints: number) => {
+      const entry = {
+        challengeId,
+        pointsEarned: Math.round(pointsEarned),
+        maxPoints,
+        completedAt: new Date().toISOString(),
+      };
+      setProgress((prev) => {
+        const existingIdx = prev.challengeResults.findIndex((c) => c.challengeId === challengeId);
+        const nextList = [...prev.challengeResults];
+        if (existingIdx >= 0) {
+          if (entry.pointsEarned >= nextList[existingIdx].pointsEarned) {
+            nextList[existingIdx] = entry;
+          }
+        } else {
+          nextList.push(entry);
+        }
+        return { ...prev, challengeResults: nextList };
+      });
+      if (!token) return;
+      const res = await fetch('/api/student/challenge', {
+        method: 'POST',
+        headers: authHeaders(token),
+        body: JSON.stringify({ challengeId, pointsEarned: entry.pointsEarned }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { challengeResults: StudentProgressState['challengeResults'] };
+        setProgress((prev) => ({ ...prev, challengeResults: data.challengeResults }));
+      }
+    },
+    [authHeaders, token],
+  );
+
   const fetchQuizQuestions = useCallback(
     async (
       deviceId: string,
@@ -296,6 +365,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       recordRecent,
       toggleComplete,
       toggleFlashcardMastered,
+      toggleSimulatorCompleted,
+      recordChallengeResult,
       fetchQuizQuestions,
       submitQuiz,
     }),
@@ -310,6 +381,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       recordRecent,
       toggleComplete,
       toggleFlashcardMastered,
+      toggleSimulatorCompleted,
+      recordChallengeResult,
       fetchQuizQuestions,
       submitQuiz,
     ],

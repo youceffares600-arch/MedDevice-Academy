@@ -19,11 +19,14 @@ export function CertificateView({ device, lang, onBack }: CertificateViewProps) 
 
   const recipient =
     student?.fullName || pickText(UI_TEXT.certificate.studentPlaceholder, lang);
-  const issueDate = new Date().toLocaleDateString(lang === 'ar' ? 'ar' : 'fr-FR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  const issueDate = new Date().toLocaleDateString(
+    lang === 'ar' ? 'ar' : lang === 'en' ? 'en-US' : 'fr-FR',
+    {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    },
+  );
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-6">

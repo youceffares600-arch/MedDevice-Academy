@@ -6,11 +6,14 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { createServer as createViteServer } from 'vite';
 import { getQuestionsByDevice } from './src/data/quizzes/index.ts';
 import type {
+  ChallengeId,
+  ChallengeResultEntry,
   DifficultyLevel,
   PublicQuizQuestion,
   QuizAttemptResult,
   QuizQuestion,
   QuizQuestionCorrection,
+  SimulatorId,
   StudentProfile,
   StudentProgressState,
 } from './src/types/academy.ts';
@@ -59,6 +62,22 @@ const VALID_DEVICE_IDS = new Set([
   'surgical',
 ]);
 
+const VALID_SIMULATOR_IDS = new Set<SimulatorId>([
+  'ecg',
+  'ultrasound',
+  'monitor',
+  'defibrillator',
+  'infusion',
+]);
+
+const CHALLENGE_MAX_POINTS: Record<ChallengeId, number> = {
+  'ecg-components': 100,
+  'device-matching': 120,
+  'sensor-principles': 120,
+  'safety-audit': 150,
+  'biomed-calculations': 160,
+};
+
 // In-memory bearer sessions (never written to client localStorage)
 const sessions = new Map<string, SessionEntry>();
 
@@ -68,7 +87,21 @@ function emptyProgress(): StudentProgressState {
     recentlyViewed: [],
     completedLessons: [],
     flashcardMastered: [],
+    simulatorCompleted: [],
+    challengeResults: [],
     attempts: [],
+  };
+}
+
+function normalizeProgress(raw: Partial<StudentProgressState> | undefined): StudentProgressState {
+  return {
+    favorites: Array.isArray(raw?.favorites) ? raw.favorites : [],
+    recentlyViewed: Array.isArray(raw?.recentlyViewed) ? raw.recentlyViewed : [],
+    completedLessons: Array.isArray(raw?.completedLessons) ? raw.completedLessons : [],
+    flashcardMastered: Array.isArray(raw?.flashcardMastered) ? raw.flashcardMastered : [],
+    simulatorCompleted: Array.isArray(raw?.simulatorCompleted) ? raw.simulatorCompleted : [],
+    challengeResults: Array.isArray(raw?.challengeResults) ? raw.challengeResults : [],
+    attempts: Array.isArray(raw?.attempts) ? raw.attempts : [],
   };
 }
 
@@ -82,7 +115,12 @@ function loadStore(): StoreFile {
     if (!Array.isArray(parsed.students)) {
       return { students: [] };
     }
-    return { students: parsed.students };
+    // Backwards-compatible migration: preserve all existing users, histories, and grades
+    const students = parsed.students.map((s) => ({
+      ...s,
+      progress: normalizeProgress(s.progress),
+    }));
+    return { students };
   } catch (err) {
     console.error('Failed to read academy store:', err);
     return { students: [] };
@@ -194,14 +232,18 @@ function sanitizeText(value: unknown, maxLen: number): string {
   return value.trim().replace(/[\u0000-\u001F\u007F]/g, '').slice(0, maxLen);
 }
 
-function toPublicQuestion(q: QuizQuestion): PublicQuizQuestion {
+function toPublicQuestion(q: QuizQuestion, shuffleOptions: boolean): PublicQuizQuestion {
+  const indices = q.options.map((_, i) => i);
+  // Shuffle MCQ answer choices when enabled; keep True/False in natural order
+  const optionOrder = shuffleOptions && q.kind === 'mcq' ? shuffleArray(indices) : indices;
   return {
     id: q.id,
     deviceId: q.deviceId,
     kind: q.kind,
     difficulty: q.difficulty,
     question: q.question,
-    options: q.options,
+    options: optionOrder.map((origIdx) => q.options[origIdx]),
+    optionOrder,
   };
 }
 
@@ -210,7 +252,6 @@ async function startServer(): Promise<void> {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '256kb' }));
 
-  // Basic security headers compatible with iframe preview
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -281,6 +322,7 @@ async function startServer(): Promise<void> {
       return;
     }
 
+    student.progress = normalizeProgress(student.progress);
     const token = createSession(student.id);
     res.json({
       token,
@@ -299,14 +341,16 @@ async function startServer(): Promise<void> {
 
   app.get('/api/auth/me', requireStudent, (req: AuthRequest, res) => {
     const student = req.student!;
+    student.progress = normalizeProgress(student.progress);
     res.json({
       student: toPublicProfile(student),
       progress: student.progress,
     });
   });
 
-  // ---- Student Private Progress Routes (strictly isolated per student) ----
+  // ---- Student Private Progress Routes ----
   app.get('/api/student/progress', requireStudent, (req: AuthRequest, res) => {
+    req.student!.progress = normalizeProgress(req.student!.progress);
     res.json({ progress: req.student!.progress });
   });
 
@@ -380,7 +424,67 @@ async function startServer(): Promise<void> {
     res.json({ flashcardMastered: student.progress.flashcardMastered });
   });
 
-  // ---- Public Quiz Delivery (answers & explanations stripped!) ----
+  // Virtual Medical Device Laboratory completion tracking
+  app.post('/api/student/simulator', requireStudent, (req: AuthRequest, res) => {
+    const simulatorId = sanitizeText(req.body?.simulatorId, 40) as SimulatorId;
+    const completed = Boolean(req.body?.completed ?? true);
+    if (!VALID_SIMULATOR_IDS.has(simulatorId)) {
+      res.status(400).json({ error: 'Invalid simulator ID.' });
+      return;
+    }
+    const student = req.student!;
+    student.progress = normalizeProgress(student.progress);
+    if (completed) {
+      if (!student.progress.simulatorCompleted.includes(simulatorId)) {
+        student.progress.simulatorCompleted.push(simulatorId);
+      }
+    } else {
+      student.progress.simulatorCompleted = student.progress.simulatorCompleted.filter(
+        (id) => id !== simulatorId,
+      );
+    }
+    saveStore(store);
+    res.json({ simulatorCompleted: student.progress.simulatorCompleted });
+  });
+
+  // Biomedical Engineering Challenges points tracking (keeps best score per challenge)
+  app.post('/api/student/challenge', requireStudent, (req: AuthRequest, res) => {
+    const challengeId = sanitizeText(req.body?.challengeId, 40) as ChallengeId;
+    const maxPoints = CHALLENGE_MAX_POINTS[challengeId];
+    if (!maxPoints) {
+      res.status(400).json({ error: 'Invalid challenge ID.' });
+      return;
+    }
+    const rawPts = Number(req.body?.pointsEarned);
+    if (!Number.isFinite(rawPts) || rawPts < 0 || rawPts > maxPoints) {
+      res.status(400).json({ error: 'Invalid points value.' });
+      return;
+    }
+    const pointsEarned = Math.round(rawPts);
+
+    const student = req.student!;
+    student.progress = normalizeProgress(student.progress);
+    const existingIdx = student.progress.challengeResults.findIndex(
+      (c) => c.challengeId === challengeId,
+    );
+    const entry: ChallengeResultEntry = {
+      challengeId,
+      pointsEarned,
+      maxPoints,
+      completedAt: new Date().toISOString(),
+    };
+    if (existingIdx >= 0) {
+      if (pointsEarned >= student.progress.challengeResults[existingIdx].pointsEarned) {
+        student.progress.challengeResults[existingIdx] = entry;
+      }
+    } else {
+      student.progress.challengeResults.push(entry);
+    }
+    saveStore(store);
+    res.json({ challengeResults: student.progress.challengeResults });
+  });
+
+  // ---- Public Quiz Delivery (answers & explanations stripped, questions & options randomized!) ----
   app.get('/api/quizzes/:deviceId', (req, res) => {
     const deviceId = sanitizeText(req.params.deviceId, 40);
     if (!VALID_DEVICE_IDS.has(deviceId)) {
@@ -390,10 +494,13 @@ async function startServer(): Promise<void> {
 
     const difficultyParam = sanitizeText(String(req.query.difficulty ?? 'all'), 16);
     const shuffleParam = req.query.shuffle !== 'false';
-    const rawCount = Number(req.query.count ?? 10);
-    const count = Number.isFinite(rawCount) ? Math.min(Math.max(Math.floor(rawCount), 1), 10) : 10;
+    const rawCount = Number(req.query.count ?? 12);
+    const available = getQuestionsByDevice(deviceId);
+    const count = Number.isFinite(rawCount)
+      ? Math.min(Math.max(Math.floor(rawCount), 1), available.length)
+      : available.length;
 
-    let questions = getQuestionsByDevice(deviceId);
+    let questions = available;
     if (
       difficultyParam === 'easy' ||
       difficultyParam === 'medium' ||
@@ -409,15 +516,15 @@ async function startServer(): Promise<void> {
       questions = shuffleArray(questions);
     }
 
-    const selected = questions.slice(0, count).map(toPublicQuestion);
+    const selected = questions.slice(0, count).map((q) => toPublicQuestion(q, shuffleParam));
     res.json({
       deviceId,
-      totalAvailable: getQuestionsByDevice(deviceId).length,
+      totalAvailable: available.length,
       questions: selected,
     });
   });
 
-  // ---- Server-Side Automatic Quiz Correction & Grading ----
+  // ---- Server-Side Automatic Quiz Correction, Grading & Improvement Tracking ----
   app.post('/api/quizzes/:deviceId/submit', (req, res) => {
     const deviceId = sanitizeText(req.params.deviceId, 40);
     if (!VALID_DEVICE_IDS.has(deviceId)) {
@@ -426,7 +533,7 @@ async function startServer(): Promise<void> {
     }
 
     const rawAnswers = req.body?.answers;
-    if (!Array.isArray(rawAnswers) || rawAnswers.length === 0 || rawAnswers.length > 20) {
+    if (!Array.isArray(rawAnswers) || rawAnswers.length === 0 || rawAnswers.length > 24) {
       res.status(400).json({ error: 'Invalid quiz answers payload.' });
       return;
     }
@@ -450,17 +557,34 @@ async function startServer(): Promise<void> {
 
     for (const item of rawAnswers) {
       const questionId = sanitizeText(item?.questionId, 40);
-      const selectedIndex = Number(item?.selectedIndex);
+      const selectedDisplayed = Number(item?.selectedIndex);
       if (!questionId || seen.has(questionId)) continue;
       const question = questionMap.get(questionId);
       if (!question) continue;
       seen.add(questionId);
 
-      const safeSelected =
-        Number.isInteger(selectedIndex) && selectedIndex >= 0 && selectedIndex < question.options.length
-          ? selectedIndex
-          : -1;
-      const isCorrect = safeSelected === question.correctIndex;
+      // Map displayed shuffled index back to original question option index safely
+      let originalSelected = -1;
+      if (
+        Array.isArray(item?.optionOrder) &&
+        item.optionOrder.length === question.options.length &&
+        Number.isInteger(selectedDisplayed) &&
+        selectedDisplayed >= 0 &&
+        selectedDisplayed < item.optionOrder.length
+      ) {
+        const mapped = Number(item.optionOrder[selectedDisplayed]);
+        if (Number.isInteger(mapped) && mapped >= 0 && mapped < question.options.length) {
+          originalSelected = mapped;
+        }
+      } else if (
+        Number.isInteger(selectedDisplayed) &&
+        selectedDisplayed >= 0 &&
+        selectedDisplayed < question.options.length
+      ) {
+        originalSelected = selectedDisplayed;
+      }
+
+      const isCorrect = originalSelected === question.correctIndex;
       if (isCorrect) correctCount += 1;
 
       corrections.push({
@@ -469,7 +593,7 @@ async function startServer(): Promise<void> {
         kind: question.kind,
         difficulty: question.difficulty,
         options: question.options,
-        selectedIndex: safeSelected,
+        selectedIndex: originalSelected,
         correctIndex: question.correctIndex,
         isCorrect,
         explanation: question.explanation,
@@ -488,6 +612,20 @@ async function startServer(): Promise<void> {
     const passed = scoreOutOf20 >= 10;
 
     const student = getAuthenticatedStudent(req);
+    let previousAttemptScore: number | null = null;
+    let previousBestScore: number | null = null;
+    let improvementDelta: number | null = null;
+
+    if (student) {
+      student.progress = normalizeProgress(student.progress);
+      const priorForDevice = student.progress.attempts.filter((a) => a.deviceId === deviceId);
+      if (priorForDevice.length > 0) {
+        previousAttemptScore = priorForDevice[0].scoreOutOf20;
+        previousBestScore = Math.max(...priorForDevice.map((a) => a.scoreOutOf20));
+        improvementDelta = Math.round((scoreOutOf20 - previousAttemptScore) * 100) / 100;
+      }
+    }
+
     const attempt: QuizAttemptResult = {
       id: `att_${crypto.randomUUID()}`,
       deviceId,
@@ -500,6 +638,9 @@ async function startServer(): Promise<void> {
       percentage,
       passed,
       difficultyFilter,
+      previousAttemptScore,
+      previousBestScore,
+      improvementDelta,
       saved: Boolean(student),
       corrections,
     };
@@ -539,7 +680,7 @@ async function startServer(): Promise<void> {
     });
   });
 
-  // ---- Frontend Serving (Vite in dev, static dist in prod) ----
+  // ---- Frontend Serving ----
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
     const vite = await createViteServer({

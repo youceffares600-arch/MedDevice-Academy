@@ -5,6 +5,8 @@ import {
   CheckCircle2,
   Clock,
   RotateCcw,
+  TrendingDown,
+  TrendingUp,
   XCircle,
 } from 'lucide-react';
 import type {
@@ -44,7 +46,7 @@ export function QuizView({
   const [difficulty, setDifficulty] = useState<'all' | DifficultyLevel>('all');
   const [shuffle, setShuffle] = useState(true);
   const [timerMinutes, setTimerMinutes] = useState<number>(10); // 0 = off
-  const [questionCount, setQuestionCount] = useState<number>(10);
+  const [questionCount, setQuestionCount] = useState<number>(12);
 
   const [phase, setPhase] = useState<'hub' | 'config' | 'running' | 'result'>(
     selectedDeviceId ? 'config' : 'hub',
@@ -80,6 +82,7 @@ export function QuizView({
       const payload = questions.map((q) => ({
         questionId: q.id,
         selectedIndex: answers[q.id] ?? -1,
+        optionOrder: q.optionOrder,
       }));
       const attempt = await submitQuiz(activeDevice.id, {
         answers: payload,
@@ -168,14 +171,14 @@ export function QuizView({
               >
                 <div>
                   <p className="text-xs text-[#64748B] tabular-nums">
-                    {device.code} · {pickText(UI_TEXT.categories[device.category], lang)} · 10 Q
+                    {device.code} · {pickText(UI_TEXT.categories[device.category], lang)} · 12 Q
                   </p>
                   <h2 className="mt-1.5 text-base font-bold text-[#0B2545]">
                     {pickText(device.title, lang)}
                   </h2>
                   {best !== null && (
                     <p className="mt-2 text-xs font-semibold text-[#0F766E] tabular-nums">
-                      {pickText(UI_TEXT.dashboard.stats.best, lang)}: {best}/20 ({deviceAttempts.length})
+                      {pickText(UI_TEXT.dashboard.stats.best, lang)}: {best}/20 · {deviceAttempts.length} {pickText(UI_TEXT.quiz.attemptsLabel, lang)}
                     </p>
                   )}
                 </div>
@@ -269,8 +272,8 @@ export function QuizView({
                 onChange={(e) => setQuestionCount(Number(e.target.value))}
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm text-[#0B2545]"
               >
-                <option value={10}>10</option>
-                <option value={5}>5</option>
+                <option value={12}>12</option>
+                <option value={6}>6</option>
               </select>
             </div>
 
@@ -545,6 +548,34 @@ export function QuizView({
               </p>
             </div>
           </div>
+
+          {typeof result.improvementDelta === 'number' && (
+            <div
+              className={`rounded-xl border px-4 py-3 text-xs font-semibold flex items-center gap-2 tabular-nums ${
+                result.improvementDelta > 0
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : result.improvementDelta < 0
+                    ? 'border-rose-200 bg-rose-50 text-rose-800'
+                    : 'border-slate-200 bg-slate-50 text-slate-700'
+              }`}
+            >
+              {result.improvementDelta > 0 ? (
+                <TrendingUp className="h-4 w-4 shrink-0" />
+              ) : result.improvementDelta < 0 ? (
+                <TrendingDown className="h-4 w-4 shrink-0" />
+              ) : null}
+              <span>
+                {result.improvementDelta > 0
+                  ? `${pickText(UI_TEXT.quiz.improvementUp, lang)}: +${result.improvementDelta}/20`
+                  : result.improvementDelta < 0
+                    ? `${pickText(UI_TEXT.quiz.improvementDown, lang)}: ${result.improvementDelta}/20`
+                    : pickText(UI_TEXT.quiz.improvementSame, lang)}
+                {typeof result.previousAttemptScore === 'number'
+                  ? ` (${result.previousAttemptScore}/20 → ${result.scoreOutOf20}/20)`
+                  : ''}
+              </span>
+            </div>
+          )}
 
           <p
             className={`text-xs font-medium ${
