@@ -183,7 +183,7 @@ export const MonitorSimulator: React.FC<MonitorSimulatorProps> = ({ lang }) => {
   return (
     <div className="space-y-6">
       {/* Dark bedside monitor mockup */}
-      <div className="rounded-xl overflow-hidden border border-[#1E3A5F] bg-[#05121F] shadow-lg">
+      <div className="rounded-xl overflow-hidden border border-[#1E3A5F] dark:border-[#29415E] bg-[#05121F] shadow-lg">
         {/* IEC 60601-1-8 alarm bar */}
         <div
           className={`px-4 py-2 text-xs font-semibold flex items-center justify-between gap-2 ${
@@ -235,10 +235,10 @@ export const MonitorSimulator: React.FC<MonitorSimulatorProps> = ({ lang }) => {
 
       {/* Controls & explanations */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <div className="lg:col-span-7 bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545]">
-              <Monitor className="w-4 h-4 text-[#0D9488]" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
+              <Monitor className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
               <span>{pickText({ fr: 'Modifier les constantes simulées', ar: 'تعديل القيم الحيوية المحاكاة', en: 'Adjust simulated vital parameters' }, lang)}</span>
             </div>
             <button
@@ -250,7 +250,7 @@ export const MonitorSimulator: React.FC<MonitorSimulatorProps> = ({ lang }) => {
                 setDia(76);
                 setResp(16);
               }}
-              className="text-xs text-[#0A5C8A] hover:underline cursor-pointer"
+              className="text-xs text-[#0A5C8A] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
               {pickText({ fr: 'Réinitialiser', ar: 'إعادة ضبط', en: 'Reset normal' }, lang)}
             </button>
@@ -259,54 +259,54 @@ export const MonitorSimulator: React.FC<MonitorSimulatorProps> = ({ lang }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <label className="space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-slate-600">{pickText({ fr: 'Fréquence cardiaque', ar: 'النبض (HR)', en: 'Heart rate (HR)' }, lang)}</span>
-                <span className="font-mono font-bold text-[#0B2545] tabular-nums">{hr} bpm</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">{pickText({ fr: 'Fréquence cardiaque', ar: 'النبض (HR)', en: 'Heart rate (HR)' }, lang)}</span>
+                <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{hr} bpm</span>
               </div>
               <input type="range" min={35} max={165} value={hr} onChange={(e) => setHr(Number(e.target.value))} className="w-full accent-emerald-600 cursor-pointer" />
             </label>
 
             <label className="space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-slate-600">{pickText({ fr: 'Saturation SpO2', ar: 'تشبع الأكسجين SpO2', en: 'Oxygen saturation (SpO2)' }, lang)}</span>
-                <span className="font-mono font-bold text-[#0B2545] tabular-nums">{spo2}%</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">{pickText({ fr: 'Saturation SpO2', ar: 'تشبع الأكسجين SpO2', en: 'Oxygen saturation (SpO2)' }, lang)}</span>
+                <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{spo2}%</span>
               </div>
               <input type="range" min={75} max={100} value={spo2} onChange={(e) => setSpo2(Number(e.target.value))} className="w-full accent-sky-600 cursor-pointer" />
             </label>
 
             <label className="space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-slate-600">{pickText({ fr: 'Pression systolique (PAS)', ar: 'الضغط الانقباضي', en: 'Systolic BP (SBP)' }, lang)}</span>
-                <span className="font-mono font-bold text-[#0B2545] tabular-nums">{sys} mmHg</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">{pickText({ fr: 'Pression systolique (PAS)', ar: 'الضغط الانقباضي', en: 'Systolic BP (SBP)' }, lang)}</span>
+                <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{sys} mmHg</span>
               </div>
               <input type="range" min={70} max={200} value={sys} onChange={(e) => setSys(Math.max(dia + 15, Number(e.target.value)))} className="w-full accent-amber-500 cursor-pointer" />
             </label>
 
             <label className="space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-slate-600">{pickText({ fr: 'Pression diastolique (PAD)', ar: 'الضغط الانبساطي', en: 'Diastolic BP (DBP)' }, lang)}</span>
-                <span className="font-mono font-bold text-[#0B2545] tabular-nums">{dia} mmHg</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">{pickText({ fr: 'Pression diastolique (PAD)', ar: 'الضغط الانبساطي', en: 'Diastolic BP (DBP)' }, lang)}</span>
+                <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{dia} mmHg</span>
               </div>
               <input type="range" min={40} max={120} value={dia} onChange={(e) => setDia(Math.min(sys - 15, Number(e.target.value)))} className="w-full accent-amber-500 cursor-pointer" />
             </label>
 
             <label className="space-y-1.5 sm:col-span-2">
               <div className="flex justify-between">
-                <span className="text-slate-600">{pickText({ fr: 'Fréquence respiratoire', ar: 'معدل التنفس', en: 'Respiration rate' }, lang)}</span>
-                <span className="font-mono font-bold text-[#0B2545] tabular-nums">{resp} /min</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">{pickText({ fr: 'Fréquence respiratoire', ar: 'معدل التنفس', en: 'Respiration rate' }, lang)}</span>
+                <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{resp} /min</span>
               </div>
               <input type="range" min={6} max={40} value={resp} onChange={(e) => setResp(Number(e.target.value))} className="w-full accent-purple-600 cursor-pointer" />
             </label>
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545]">
-            <Info className="w-4 h-4 text-[#0D9488]" />
+        <div className="lg:col-span-5 bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-5 space-y-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
+            <Info className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
             <span>{pickText({ fr: 'Alarmes actives & explication', ar: 'الإنذارات النشطة والشرح', en: 'Simulated alarms & explanations' }, lang)}</span>
           </div>
 
           {alarms.length === 0 ? (
-            <p className="text-xs text-slate-600 leading-relaxed bg-[#F6F9FC] rounded-lg p-3.5">
+            <p className="text-xs text-slate-600 dark:text-[#CBD5E1] leading-relaxed bg-[#F6F9FC] dark:bg-[#14263D] rounded-lg p-3.5">
               {pickText(
                 {
                   fr: 'Essayez de baisser la SpO2 sous 90 % ou de monter la FC au-delà de 130 bpm pour observer la hiérarchie d’alarmes IEC 60601-1-8 (Rouge = urgente, Jaune = moyenne).',
@@ -322,17 +322,19 @@ export const MonitorSimulator: React.FC<MonitorSimulatorProps> = ({ lang }) => {
                 <div
                   key={i}
                   className={`rounded-lg p-3 border text-xs ${
-                    al.level === 'high' ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-amber-50 border-amber-200 text-amber-950'
+                    al.level === 'high'
+                      ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200'
+                      : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900/60 text-amber-950 dark:text-amber-200'
                   }`}
                 >
                   <div className="font-semibold mb-1">{pickText(al.label, lang)}</div>
-                  <div className="opacity-85 leading-relaxed">{pickText(al.detail, lang)}</div>
+                  <div className="opacity-90 leading-relaxed">{pickText(al.detail, lang)}</div>
                 </div>
               ))}
             </div>
           )}
 
-          <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100 leading-relaxed">
+          <p className="text-[11px] text-slate-500 dark:text-[#94A3B8] pt-2 border-t border-slate-100 dark:border-[#1E334D] leading-relaxed">
             {pickText(
               {
                 fr: 'Signification : HR = fréquence cardiaque (ECG), SpO2 = oxygénation optique (660/940 nm), MAP = pression moyenne de perfusion ≈ PAD + (PAS−PAD)/3, RESP = variation d’impédance thoracique.',

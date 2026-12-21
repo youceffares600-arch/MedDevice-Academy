@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
@@ -17,6 +18,10 @@
 
 :root {
   color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 html {
@@ -71,6 +76,13 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+html.dark button:focus-visible,
+html.dark a:focus-visible,
+html.dark input:focus-visible,
+html.dark select:focus-visible {
+  outline-color: #38BDF8;
+}
+
 /* Subtle custom scrollbars for lesson nav */
 ::-webkit-scrollbar {
   width: 8px;
@@ -85,6 +97,16 @@ select:focus-visible {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0F1E31;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #29415E;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3B5B82;
 }
 
 /* Print / Save-as-PDF styles for lesson summaries & completion certificates */

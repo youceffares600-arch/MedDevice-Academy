@@ -21,8 +21,20 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('meddevice_theme');
+          var mode = saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F6F9FC] text-[#0F1F33] antialiased selection:bg-[#0EA5A4]/20 selection:text-[#0B4F6C]">
+  <body class="bg-[#F6F9FC] text-[#0F1F33] dark:bg-[#081220] dark:text-[#F1F5F9] antialiased transition-colors duration-200 selection:bg-[#0EA5A4]/20 selection:text-[#0B4F6C] dark:selection:bg-[#2DD4BF]/25 dark:selection:text-[#CCFBF1]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

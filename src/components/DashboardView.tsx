@@ -10,11 +10,13 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import type { DeviceCategory, Language } from '../types/academy.ts';
+import type { AcademicLevel, AppView, DeviceCategory, Language } from '../types/academy.ts';
 import { ALL_DEVICES, getDeviceById } from '../data/devices/index.ts';
+import { ACADEMIC_LEVEL_OPTIONS } from '../data/masterCurriculum.ts';
 import { CHALLENGES } from '../data/challenges.ts';
 import { UI_TEXT, pickText } from '../data/i18n.ts';
 import { useAuth } from '../context/AuthContext.tsx';
+import { useTheme } from '../context/ThemeContext.tsx';
 
 interface DashboardViewProps {
   lang: Language;
@@ -24,6 +26,7 @@ interface DashboardViewProps {
   onOpenCertificate: (deviceId: string) => void;
   onGoToSimulator: () => void;
   onGoToChallenges: () => void;
+  onNavigate?: (view: AppView) => void;
 }
 
 const CATEGORY_ORDER: DeviceCategory[] = [
@@ -48,9 +51,15 @@ export function DashboardView({
   onOpenCertificate,
   onGoToSimulator,
   onGoToChallenges,
+  onNavigate,
 }: DashboardViewProps) {
-  const { student, isAuthenticated, progress } = useAuth();
+  const { student, isAuthenticated, progress, updateProfile } = useAuth();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
   const [expandedAttemptId, setExpandedAttemptId] = useState<string | null>(null);
+  const [levelSaving, setLevelSaving] = useState(false);
+  const [levelSavedMsg, setLevelSavedMsg] = useState(false);
+  const activeLevel: AcademicLevel = student?.academicLevel ?? 'L1';
 
   const attempts = progress.attempts;
   const totalAttempts = attempts.length;
@@ -161,30 +170,60 @@ export function DashboardView({
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#0B2545]">
+          <h1 className="text-3xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.dashboard.title, lang)}
           </h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#475569] dark:text-[#CBD5E1]">
             {isAuthenticated && student
               ? `${student.fullName}${student.institution ? ` · ${student.institution}` : ''}`
               : pickText(UI_TEXT.dashboard.subtitle, lang)}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {isAuthenticated && (
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#0F1E31] px-3 py-1.5">
+              <label className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
+                {pickText(UI_TEXT.auth.academicLevel, lang)}:
+              </label>
+              <select
+                disabled={levelSaving}
+                value={activeLevel}
+                onChange={async (e) => {
+                  setLevelSaving(true);
+                  const res = await updateProfile({ academicLevel: e.target.value as AcademicLevel });
+                  setLevelSaving(false);
+                  if (res.ok) {
+                    setLevelSavedMsg(true);
+                    window.setTimeout(() => setLevelSavedMsg(false), 2000);
+                  }
+                }}
+                className="bg-transparent text-xs font-bold text-[#0A5C8A] dark:text-[#2DD4BF] outline-none cursor-pointer"
+              >
+                {ACADEMIC_LEVEL_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id} className="bg-white dark:bg-[#0F1E31] text-[#0B2545] dark:text-[#F1F5F9]">
+                    {opt.id}
+                  </option>
+                ))}
+              </select>
+              {levelSavedMsg && (
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              )}
+            </div>
+          )}
           <button
             type="button"
             onClick={onGoToSimulator}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B2545] hover:border-[#0D9488] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#0F1E31] px-3.5 py-2 text-xs font-semibold text-[#0B2545] dark:text-[#F1F5F9] hover:border-[#0D9488] dark:hover:border-[#2DD4BF] transition-colors cursor-pointer"
           >
-            <FlaskConical className="h-3.5 w-3.5 text-[#0D9488]" />
+            <FlaskConical className="h-3.5 w-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
             <span>{pickText(UI_TEXT.nav.simulator, lang)}</span>
           </button>
           <button
             type="button"
             onClick={onGoToChallenges}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B2545] hover:border-[#0A5C8A] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#0F1E31] px-3.5 py-2 text-xs font-semibold text-[#0B2545] dark:text-[#F1F5F9] hover:border-[#0A5C8A] dark:hover:border-[#38BDF8] transition-colors cursor-pointer"
           >
-            <Trophy className="h-3.5 w-3.5 text-[#0A5C8A]" />
+            <Trophy className="h-3.5 w-3.5 text-[#0A5C8A] dark:text-[#38BDF8]" />
             <span>{pickText(UI_TEXT.nav.challenges, lang)}</span>
           </button>
         </div>
@@ -192,20 +231,20 @@ export function DashboardView({
 
       {/* Guest Privacy Prompt */}
       {!isAuthenticated && (
-        <div className="rounded-2xl border border-[#DDE7F0] bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="rounded-2xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-2xl">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#0B2545]">
-              <Lock className="h-4 w-4 text-[#0D9488]" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#0B2545] dark:text-[#F1F5F9]">
+              <Lock className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF]" />
               <span>{pickText(UI_TEXT.dashboard.guestTitle, lang)}</span>
             </h2>
-            <p className="text-sm leading-relaxed text-[#475569]">
+            <p className="text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
               {pickText(UI_TEXT.dashboard.guestText, lang)}
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenAuth}
-            className="rounded-lg bg-[#0A5C8A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#084A6F] whitespace-nowrap shrink-0 cursor-pointer"
+            className="rounded-lg bg-[#0A5C8A] dark:bg-[#0C72A8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#084A6F] dark:hover:bg-[#0E83C2] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
             {pickText(UI_TEXT.nav.signIn, lang)}
           </button>
@@ -214,52 +253,52 @@ export function DashboardView({
 
       {/* 8 Real KPI Cards */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.lessons, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] tabular-nums">
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.lessons, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">
             {completedLessonsCount}
-            <span className="text-sm font-normal text-[#94A3B8]"> / {ALL_DEVICES.length}</span>
+            <span className="text-sm font-normal text-[#94A3B8] dark:text-[#64748B]"> / {ALL_DEVICES.length}</span>
           </p>
         </div>
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.attempts, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] tabular-nums">{totalAttempts}</p>
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.attempts, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{totalAttempts}</p>
         </div>
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.average, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0A5C8A] tabular-nums">
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.average, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0A5C8A] dark:text-[#38BDF8] tabular-nums">
             {avgScore !== null ? `${avgScore}/20` : '—'}
           </p>
         </div>
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.best, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0D9488] tabular-nums">
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.best, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0D9488] dark:text-[#2DD4BF] tabular-nums">
             {bestScore !== null ? `${bestScore}/20` : '—'}
           </p>
         </div>
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.progress, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] tabular-nums">{progressPct}%</p>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EBF1F6]">
-            <div className="h-full bg-[#0D9488] transition-all" style={{ width: `${progressPct}%` }} />
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.progress, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{progressPct}%</p>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EBF1F6] dark:bg-[#14263D]">
+            <div className="h-full bg-[#0D9488] dark:bg-[#2DD4BF] transition-all" style={{ width: `${progressPct}%` }} />
           </div>
         </div>
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.certificates, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0A5C8A] tabular-nums">{completedLessonsCount}</p>
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.certificates, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0A5C8A] dark:text-[#38BDF8] tabular-nums">{completedLessonsCount}</p>
         </div>
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.simulators, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0D9488] tabular-nums">
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.simulators, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0D9488] dark:text-[#2DD4BF] tabular-nums">
             {simCount}
-            <span className="text-sm font-normal text-[#94A3B8]"> / 5</span>
+            <span className="text-sm font-normal text-[#94A3B8] dark:text-[#64748B]"> / 5</span>
           </p>
         </div>
-        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4">
-          <p className="text-xs text-[#64748B]">{pickText(UI_TEXT.dashboard.stats.challengePts, lang)}</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] tabular-nums">
+        <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-4">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{pickText(UI_TEXT.dashboard.stats.challengePts, lang)}</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">
             {challengePoints}
-            <span className="text-sm font-normal text-[#94A3B8]"> / {maxChallengePoints}</span>
+            <span className="text-sm font-normal text-[#94A3B8] dark:text-[#64748B]"> / {maxChallengePoints}</span>
           </p>
         </div>
       </div>
@@ -267,20 +306,20 @@ export function DashboardView({
       {/* Progress Charts Row */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Quiz Score Evolution Line/Area Chart */}
-        <section className="lg:col-span-7 rounded-2xl border border-[#DDE7F0] bg-white p-5 space-y-4">
-          <h2 className="text-base font-bold text-[#0B2545]">
+        <section className="lg:col-span-7 rounded-2xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-5 space-y-4">
+          <h2 className="text-base font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.dashboard.charts.scoreTrend, lang)}
           </h2>
           {trendAttempts.length === 0 ? (
-            <div className="flex h-[175px] items-center justify-center rounded-xl bg-[#F6F9FC] px-6 text-center text-xs text-[#64748B]">
+            <div className="flex h-[175px] items-center justify-center rounded-xl bg-[#F6F9FC] dark:bg-[#14263D] px-6 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
               {pickText(UI_TEXT.dashboard.charts.noChartData, lang)}
             </div>
           ) : (
             <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full h-auto" role="img" aria-label={pickText(UI_TEXT.dashboard.charts.scoreTrend, lang)}>
               <defs>
                 <linearGradient id="scoreArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#0D9488" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#0D9488" stopOpacity="0.02" />
+                  <stop offset="0%" stopColor={isDark ? '#2DD4BF' : '#0D9488'} stopOpacity={isDark ? '0.32' : '0.28'} />
+                  <stop offset="100%" stopColor={isDark ? '#2DD4BF' : '#0D9488'} stopOpacity="0.02" />
                 </linearGradient>
               </defs>
               {[0, 5, 10, 15, 20].map((val) => {
@@ -292,11 +331,11 @@ export function DashboardView({
                       y1={y}
                       x2={chartW - padR}
                       y2={y}
-                      stroke={val === 10 ? '#0A5C8A' : '#E2E8F0'}
+                      stroke={val === 10 ? (isDark ? '#38BDF8' : '#0A5C8A') : (isDark ? '#1E334D' : '#E2E8F0')}
                       strokeDasharray={val === 10 ? '4 4' : undefined}
                       strokeWidth="1"
                     />
-                    <text x={padL - 8} y={y + 3.5} textAnchor="end" fontSize="10" fill="#64748B">
+                    <text x={padL - 8} y={y + 3.5} textAnchor="end" fontSize="10" fill={isDark ? '#94A3B8' : '#64748B'}>
                       {val}
                     </text>
                   </g>
@@ -307,7 +346,7 @@ export function DashboardView({
                 <path
                   d={linePath}
                   fill="none"
-                  stroke="#0D9488"
+                  stroke={isDark ? '#2DD4BF' : '#0D9488'}
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -319,11 +358,11 @@ export function DashboardView({
                     cx={pt.x}
                     cy={pt.y}
                     r="4.5"
-                    fill={pt.att.passed ? '#0D9488' : '#DC2626'}
-                    stroke="#FFFFFF"
+                    fill={pt.att.passed ? (isDark ? '#2DD4BF' : '#0D9488') : (isDark ? '#F87171' : '#DC2626')}
+                    stroke={isDark ? '#0F1E31' : '#FFFFFF'}
                     strokeWidth="2"
                   />
-                  <text x={pt.x} y={chartH - 8} textAnchor="middle" fontSize="9.5" fill="#64748B">
+                  <text x={pt.x} y={chartH - 8} textAnchor="middle" fontSize="9.5" fill={isDark ? '#94A3B8' : '#64748B'}>
                     #{i + 1}
                   </text>
                 </g>
@@ -333,24 +372,24 @@ export function DashboardView({
         </section>
 
         {/* Category Mastery Bars */}
-        <section className="lg:col-span-5 rounded-2xl border border-[#DDE7F0] bg-white p-5 space-y-4">
-          <h2 className="text-base font-bold text-[#0B2545]">
+        <section className="lg:col-span-5 rounded-2xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-5 space-y-4">
+          <h2 className="text-base font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.dashboard.charts.categoryMastery, lang)}
           </h2>
           <div className="space-y-3.5 pt-1">
             {categoryStats.map((cs) => (
               <div key={cs.cat} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#334155]">
+                  <span className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                     {pickText(UI_TEXT.categories[cs.cat], lang)}
                   </span>
-                  <span className="font-mono font-semibold text-[#0A5C8A] tabular-nums">
+                  <span className="font-mono font-semibold text-[#0A5C8A] dark:text-[#38BDF8] tabular-nums">
                     {cs.done}/{cs.total} ({cs.pct}%)
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-[#EBF1F6]">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#EBF1F6] dark:bg-[#14263D]">
                   <div
-                    className="h-full rounded-full bg-[#0A5C8A] transition-all"
+                    className="h-full rounded-full bg-[#0A5C8A] dark:bg-[#38BDF8] transition-all"
                     style={{ width: `${cs.pct}%` }}
                   />
                 </div>
@@ -360,30 +399,108 @@ export function DashboardView({
         </section>
       </div>
 
+      {/* Personalized Learning Insights & Extended Activity Summary */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <button
+          type="button"
+          onClick={() => onNavigate?.('lab3d')}
+          className="rounded-xl border border-[#DDE7F0] bg-white p-4 text-start transition hover:border-[#0D9488] dark:border-[#1E334D] dark:bg-[#0F1E31] cursor-pointer"
+        >
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            {pickText(UI_TEXT.nav.lab3d, lang)}
+          </p>
+          <p className="mt-1 text-2xl font-bold text-[#0D9488] tabular-nums">
+            {progress.explored3DDevices?.length ?? 0}
+            <span className="text-sm font-normal text-[#94A3B8]"> / 8</span>
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate?.('faults')}
+          className="rounded-xl border border-[#DDE7F0] bg-white p-4 text-start transition hover:border-[#0D9488] dark:border-[#1E334D] dark:bg-[#0F1E31] cursor-pointer"
+        >
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            {pickText(UI_TEXT.nav.faults, lang)}
+          </p>
+          <p className="mt-1 text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">
+            {(progress.faultAttempts ?? []).filter((f) => f.isCorrect).length}
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate?.('exams')}
+          className="rounded-xl border border-[#DDE7F0] bg-white p-4 text-start transition hover:border-[#0D9488] dark:border-[#1E334D] dark:bg-[#0F1E31] cursor-pointer"
+        >
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            {pickText(UI_TEXT.nav.exams, lang)}
+          </p>
+          <p className="mt-1 text-2xl font-bold text-[#0A5C8A] dark:text-[#38BDF8] tabular-nums">
+            {(progress.examAttempts?.length ?? 0) > 0
+              ? `${Math.max(...(progress.examAttempts ?? []).map((e) => e.scoreOutOf20)).toFixed(1)}/20`
+              : '—'}
+          </p>
+        </button>
+
+        <div className="rounded-xl border border-[#DDE7F0] bg-white p-4 dark:border-[#1E334D] dark:bg-[#0F1E31]">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            {lang === 'ar' ? `توصية (${activeLevel})` : lang === 'en' ? `Next step (${activeLevel})` : `Recommandation (${activeLevel})`}
+          </p>
+          <p className="mt-1 text-xs font-semibold leading-snug text-[#0B2545] dark:text-[#F1F5F9]">
+            {(() => {
+              if (activeLevel === 'M1') {
+                return lang === 'ar'
+                  ? 'راجع محاور M1 العشرة وجرّب امتحان الماستر 1.'
+                  : lang === 'en'
+                    ? 'Explore the 10 M1 engineering modules and take the M1 Exam.'
+                    : 'Explorez les 10 modules M1 et tentez l’examen Master 1.';
+              }
+              if (activeLevel === 'M2') {
+                return lang === 'ar'
+                  ? 'تابع مشاريع البحث والروبوتات وجرّب امتحان الماستر 2.'
+                  : lang === 'en'
+                    ? 'Focus on M2 research case studies, robotics, and the M2 Exam.'
+                    : 'Travaillez les études de cas M2 et tentez l’examen Master 2.';
+              }
+              const weakest = [...categoryStats].sort((a, b) => a.pct - b.pct)[0];
+              if (!weakest || weakest.pct === 100) {
+                return lang === 'ar'
+                  ? `أحسنت! جرّب الامتحان الجامعي ${activeLevel}.`
+                  : lang === 'en'
+                    ? `Great progress! Attempt the ${activeLevel} University Exam.`
+                    : `Bravo ! Tentez l’examen universitaire ${activeLevel}.`;
+              }
+              return `${pickText(UI_TEXT.categories[weakest.cat], lang)} (${weakest.pct}%)`;
+            })()}
+          </p>
+        </div>
+      </div>
+
       {/* Recent Activity + Quiz History */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Recent Activity Feed */}
         <section className="lg:col-span-4 space-y-4">
-          <h2 className="text-xl font-bold text-[#0B2545]">
+          <h2 className="text-xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.dashboard.recentActivity, lang)}
           </h2>
           {recentActivity.length === 0 ? (
-            <div className="rounded-xl border border-[#DDE7F0] bg-white p-6 text-center text-xs text-[#64748B]">
+            <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-6 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
               {pickText(UI_TEXT.dashboard.emptyActivity, lang)}
             </div>
           ) : (
-            <ul className="divide-y divide-[#EBF1F6] rounded-xl border border-[#DDE7F0] bg-white overflow-hidden">
+            <ul className="divide-y divide-[#EBF1F6] dark:divide-[#1E334D] rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] overflow-hidden">
               {recentActivity.map((item) => (
                 <li key={item.id} className="flex items-start gap-3 p-4 text-xs">
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F0FDFA] text-[#0D9488]">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F0FDFA] dark:bg-[#0C2E32] text-[#0D9488] dark:text-[#2DD4BF]">
                     {item.kind === 'quiz' && <Activity className="h-3.5 w-3.5" />}
-                    {item.kind === 'challenge' && <Trophy className="h-3.5 w-3.5 text-[#0A5C8A]" />}
+                    {item.kind === 'challenge' && <Trophy className="h-3.5 w-3.5 text-[#0A5C8A] dark:text-[#38BDF8]" />}
                     {item.kind === 'simulator' && <FlaskConical className="h-3.5 w-3.5" />}
-                    {item.kind === 'lesson' && <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />}
+                    {item.kind === 'lesson' && <CheckCircle2 className="h-3.5 w-3.5 text-[#059669] dark:text-emerald-400" />}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#0B2545] truncate">{item.label}</p>
-                    <p className="mt-0.5 text-[#64748B] tabular-nums">
+                    <p className="font-semibold text-[#0B2545] dark:text-[#F1F5F9] truncate">{item.label}</p>
+                    <p className="mt-0.5 text-[#64748B] dark:text-[#94A3B8] tabular-nums">
                       {item.meta}
                       {item.date ? ` · ${new Date(item.date).toLocaleDateString(locale)}` : ''}
                     </p>
@@ -396,12 +513,12 @@ export function DashboardView({
 
         {/* Quiz History & Expandable Correction Review */}
         <section className="lg:col-span-8 space-y-4">
-          <h2 className="text-xl font-bold text-[#0B2545]">
+          <h2 className="text-xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.dashboard.historyTitle, lang)}
           </h2>
 
           {attempts.length === 0 ? (
-            <div className="rounded-xl border border-[#DDE7F0] bg-white p-8 text-center text-sm text-[#475569]">
+            <div className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-8 text-center text-sm text-[#475569] dark:text-[#CBD5E1]">
               {pickText(UI_TEXT.dashboard.emptyHistory, lang)}
             </div>
           ) : (
@@ -413,14 +530,14 @@ export function DashboardView({
                 return (
                   <div
                     key={att.id}
-                    className="rounded-xl border border-[#DDE7F0] bg-white overflow-hidden"
+                    className="rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] overflow-hidden"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
                       <div>
-                        <p className="text-sm font-bold text-[#0B2545]">
+                        <p className="text-sm font-bold text-[#0B2545] dark:text-[#F1F5F9]">
                           {device ? pickText(device.title, lang) : att.deviceId}
                         </p>
-                        <p className="mt-0.5 text-xs text-[#64748B] tabular-nums">
+                        <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
                           {new Date(att.submittedAt).toLocaleDateString(locale)} ·{' '}
                           {att.correctCount}/{att.totalQuestions} · {att.percentage}%
                         </p>
@@ -430,8 +547,8 @@ export function DashboardView({
                           <span
                             className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
                               delta > 0
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : 'bg-rose-50 text-rose-700'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
+                                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'
                             }`}
                           >
                             {delta > 0 ? (
@@ -444,7 +561,7 @@ export function DashboardView({
                         )}
                         <span
                           className={`font-mono text-base font-bold tabular-nums ${
-                            att.passed ? 'text-[#059669]' : 'text-[#DC2626]'
+                            att.passed ? 'text-[#059669] dark:text-emerald-400' : 'text-[#DC2626] dark:text-rose-400'
                           }`}
                         >
                           {att.scoreOutOf20}/20
@@ -452,7 +569,7 @@ export function DashboardView({
                         <button
                           type="button"
                           onClick={() => setExpandedAttemptId(isExpanded ? null : att.id)}
-                          className="rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-xs font-semibold text-[#0A5C8A] hover:border-[#0A5C8A] cursor-pointer"
+                          className="rounded-lg border border-[#CBD5E1] dark:border-[#29415E] px-3 py-1.5 text-xs font-semibold text-[#0A5C8A] dark:text-[#38BDF8] hover:border-[#0A5C8A] dark:hover:border-[#38BDF8] transition-colors cursor-pointer"
                         >
                           {isExpanded
                             ? pickText(UI_TEXT.dashboard.closeReview, lang)
@@ -462,29 +579,29 @@ export function DashboardView({
                     </div>
 
                     {isExpanded && (
-                      <div className="border-t border-[#EBF1F6] bg-[#F8FAFC] p-5 space-y-3">
+                      <div className="border-t border-[#EBF1F6] dark:border-[#1E334D] bg-[#F8FAFC] dark:bg-[#0B1728] p-5 space-y-3">
                         {att.corrections.map((c, idx) => (
                           <div
                             key={c.questionId}
-                            className="rounded-lg border border-[#DDE7F0] bg-white p-3.5 text-xs space-y-1.5"
+                            className="rounded-lg border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-3.5 text-xs space-y-1.5"
                           >
                             <div className="flex items-start justify-between gap-2">
-                              <p className="font-semibold text-[#0B2545]">
+                              <p className="font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
                                 {idx + 1}. {pickText(c.question, lang)}
                               </p>
                               {c.isCorrect ? (
-                                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#059669]" />
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#059669] dark:text-emerald-400" />
                               ) : (
-                                <XCircle className="h-4 w-4 shrink-0 text-[#DC2626]" />
+                                <XCircle className="h-4 w-4 shrink-0 text-[#DC2626] dark:text-rose-400" />
                               )}
                             </div>
                             {!c.isCorrect && (
-                              <p className="text-[#065F46]">
+                              <p className="text-[#065F46] dark:text-emerald-300">
                                 <strong>{pickText(UI_TEXT.quiz.correctAnswer, lang)}:</strong>{' '}
                                 {pickText(c.options[c.correctIndex], lang)}
                               </p>
                             )}
-                            <p className="text-[#475569]">{pickText(c.explanation, lang)}</p>
+                            <p className="text-[#475569] dark:text-[#CBD5E1]">{pickText(c.explanation, lang)}</p>
                           </div>
                         ))}
                       </div>
@@ -499,12 +616,12 @@ export function DashboardView({
 
       {/* Module Progress & Certificates Table */}
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-[#0B2545]">
+        <h2 className="text-xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
           {pickText(UI_TEXT.dashboard.modulesTitle, lang)}
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-[#DDE7F0] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31]">
           <table className="w-full text-start text-sm">
-            <thead className="border-b border-[#DDE7F0] bg-[#F6F9FC] text-xs font-semibold text-[#475569]">
+            <thead className="border-b border-[#DDE7F0] dark:border-[#1E334D] bg-[#F6F9FC] dark:bg-[#14263D] text-xs font-semibold text-[#475569] dark:text-[#CBD5E1]">
               <tr>
                 <th className="px-4 py-3 text-start">Code</th>
                 <th className="px-4 py-3 text-start">{pickText(UI_TEXT.nav.catalog, lang)}</th>
@@ -512,26 +629,26 @@ export function DashboardView({
                 <th className="px-4 py-3 text-end">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EBF1F6]">
+            <tbody className="divide-y divide-[#EBF1F6] dark:divide-[#1E334D]">
               {ALL_DEVICES.map((device) => {
                 const isDone = progress.completedLessons.includes(device.id);
                 const list = attempts.filter((a) => a.deviceId === device.id);
                 const best = list.length > 0 ? Math.max(...list.map((a) => a.scoreOutOf20)) : null;
                 return (
-                  <tr key={device.id} className="hover:bg-[#F8FAFC]">
-                    <td className="px-4 py-3 font-mono text-xs text-[#64748B] tabular-nums">
+                  <tr key={device.id} className="hover:bg-[#F8FAFC] dark:hover:bg-[#14263D]/70 transition-colors">
+                    <td className="px-4 py-3 font-mono text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
                       {device.code}
                     </td>
-                    <td className="px-4 py-3 font-medium text-[#0B2545]">
+                    <td className="px-4 py-3 font-medium text-[#0B2545] dark:text-[#F1F5F9]">
                       <button
                         type="button"
                         onClick={() => onOpenLesson(device.id)}
-                        className="hover:text-[#0A5C8A] text-start cursor-pointer"
+                        className="hover:text-[#0A5C8A] dark:hover:text-[#38BDF8] text-start cursor-pointer"
                       >
                         {pickText(device.title, lang)}
                       </button>
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs font-semibold tabular-nums text-[#0F766E]">
+                    <td className="px-4 py-3 font-mono text-xs font-semibold tabular-nums text-[#0F766E] dark:text-[#2DD4BF]">
                       {best !== null ? `${best}/20` : '—'}
                     </td>
                     <td className="px-4 py-3 text-end">
@@ -540,7 +657,7 @@ export function DashboardView({
                           <button
                             type="button"
                             onClick={() => onOpenCertificate(device.id)}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:underline cursor-pointer"
                           >
                             <Award className="h-3.5 w-3.5" />
                             <span>{pickText(UI_TEXT.dashboard.downloadCert, lang)}</span>
@@ -549,7 +666,7 @@ export function DashboardView({
                         <button
                           type="button"
                           onClick={() => onStartQuiz(device.id)}
-                          className="text-xs font-semibold text-[#0A5C8A] hover:underline cursor-pointer"
+                          className="text-xs font-semibold text-[#0A5C8A] dark:text-[#38BDF8] hover:underline cursor-pointer"
                         >
                           Quiz
                         </button>

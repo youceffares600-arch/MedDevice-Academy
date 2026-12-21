@@ -147,10 +147,10 @@ export function QuizView({
     return (
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
         <div className="space-y-2 max-w-3xl">
-          <h1 className="text-3xl font-bold text-[#0B2545]">
+          <h1 className="text-3xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.quiz.hubTitle, lang)}
           </h1>
-          <p className="text-base text-[#475569]">
+          <p className="text-base text-[#475569] dark:text-[#94A3B8]">
             {pickText(UI_TEXT.quiz.hubSubtitle, lang)}
           </p>
         </div>
@@ -167,34 +167,34 @@ export function QuizView({
             return (
               <div
                 key={device.id}
-                className="flex flex-col justify-between rounded-xl border border-[#DDE7F0] bg-white p-5 hover:border-[#0A5C8A] transition-colors"
+                className="flex flex-col justify-between rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-5 hover:border-[#0A5C8A] dark:hover:border-[#2DD4BF] transition-colors"
               >
                 <div>
-                  <p className="text-xs text-[#64748B] tabular-nums">
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
                     {device.code} · {pickText(UI_TEXT.categories[device.category], lang)} · 12 Q
                   </p>
-                  <h2 className="mt-1.5 text-base font-bold text-[#0B2545]">
+                  <h2 className="mt-1.5 text-base font-bold text-[#0B2545] dark:text-[#F1F5F9]">
                     {pickText(device.title, lang)}
                   </h2>
                   {best !== null && (
-                    <p className="mt-2 text-xs font-semibold text-[#0F766E] tabular-nums">
+                    <p className="mt-2 text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF] tabular-nums">
                       {pickText(UI_TEXT.dashboard.stats.best, lang)}: {best}/20 · {deviceAttempts.length} {pickText(UI_TEXT.quiz.attemptsLabel, lang)}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#EBF1F6] pt-3">
+                <div className="mt-5 flex items-center justify-between border-t border-[#EBF1F6] dark:border-[#1E334D] pt-3">
                   <button
                     type="button"
                     onClick={() => onBackToLesson(device.id)}
-                    className="text-xs font-medium text-[#475569] hover:text-[#0B2545] cursor-pointer"
+                    className="text-xs font-medium text-[#475569] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9] cursor-pointer"
                   >
                     {pickText(UI_TEXT.quiz.backToLesson, lang)}
                   </button>
                   <button
                     type="button"
                     onClick={() => onSelectDevice(device.id)}
-                    className="rounded-lg bg-[#0A5C8A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#084A6F] cursor-pointer"
+                    className="rounded-lg bg-[#0A5C8A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#084A6F] dark:bg-[#0C72A8] dark:hover:bg-[#0E83C2] cursor-pointer"
                   >
                     {pickText(UI_TEXT.quiz.startQuiz, lang)}
                   </button>
@@ -214,31 +214,31 @@ export function QuizView({
         <button
           type="button"
           onClick={() => onBackToLesson(activeDevice.id)}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] hover:text-[#0B2545] cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9] cursor-pointer"
         >
           <BackArrow className="h-4 w-4" />
           <span>{pickText(UI_TEXT.quiz.backToLesson, lang)}</span>
         </button>
 
-        <div className="rounded-2xl border border-[#DDE7F0] bg-white p-6 sm:p-8 space-y-6">
+        <div className="rounded-2xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-6 sm:p-8 space-y-6">
           <div>
-            <p className="text-xs font-semibold text-[#0D9488] tabular-nums">
+            <p className="text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] tabular-nums">
               {activeDevice.code} · {pickText(UI_TEXT.quiz.configureTitle, lang)}
             </p>
-            <h1 className="mt-1 text-2xl font-bold text-[#0B2545]">
+            <h1 className="mt-1 text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
               {pickText(activeDevice.title, lang)}
             </h1>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-[#334155] mb-2">
+              <label className="block text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] mb-2">
                 {pickText(UI_TEXT.quiz.difficultyLabel, lang)}
               </label>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as 'all' | DifficultyLevel)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm text-[#0B2545]"
+                className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3 py-2.5 text-sm text-[#0B2545] dark:text-[#F1F5F9]"
               >
                 <option value="all">{pickText(UI_TEXT.difficulty.all, lang)}</option>
                 <option value="easy">{pickText(UI_TEXT.difficulty.easy, lang)}</option>
@@ -248,13 +248,13 @@ export function QuizView({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#334155] mb-2">
+              <label className="block text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] mb-2">
                 {pickText(UI_TEXT.quiz.timerLabel, lang)}
               </label>
               <select
                 value={timerMinutes}
                 onChange={(e) => setTimerMinutes(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm text-[#0B2545]"
+                className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3 py-2.5 text-sm text-[#0B2545] dark:text-[#F1F5F9]"
               >
                 <option value={0}>{pickText(UI_TEXT.quiz.timerOff, lang)}</option>
                 <option value={5}>5 min</option>
@@ -264,13 +264,13 @@ export function QuizView({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#334155] mb-2">
+              <label className="block text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] mb-2">
                 {pickText(UI_TEXT.quiz.questionCountLabel, lang)}
               </label>
               <select
                 value={questionCount}
                 onChange={(e) => setQuestionCount(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2.5 text-sm text-[#0B2545]"
+                className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3 py-2.5 text-sm text-[#0B2545] dark:text-[#F1F5F9]"
               >
                 <option value={12}>12</option>
                 <option value={6}>6</option>
@@ -278,12 +278,12 @@ export function QuizView({
             </div>
 
             <div className="flex items-end pb-1">
-              <label className="flex items-center gap-2.5 text-sm text-[#334155] cursor-pointer">
+              <label className="flex items-center gap-2.5 text-sm text-[#334155] dark:text-[#CBD5E1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={shuffle}
                   onChange={(e) => setShuffle(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#CBD5E1] accent-[#0A5C8A]"
+                  className="h-4 w-4 rounded border-[#CBD5E1] dark:border-[#29415E] accent-[#0A5C8A] dark:accent-[#2DD4BF]"
                 />
                 <span>{pickText(UI_TEXT.quiz.shuffleLabel, lang)}</span>
               </label>
@@ -291,12 +291,12 @@ export function QuizView({
           </div>
 
           {!isAuthenticated && (
-            <div className="rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] p-3.5 text-xs text-[#0C4A6E] flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-lg border border-[#BAE6FD] dark:border-sky-500/35 bg-[#F0F9FF] dark:bg-sky-950/35 p-3.5 text-xs text-[#0C4A6E] dark:text-sky-200 flex flex-wrap items-center justify-between gap-2">
               <span>{pickText(UI_TEXT.quiz.guestNotice, lang)}</span>
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="font-semibold underline hover:text-[#0A5C8A] cursor-pointer"
+                className="font-semibold underline hover:text-[#0A5C8A] dark:hover:text-white cursor-pointer"
               >
                 {pickText(UI_TEXT.nav.signIn, lang)}
               </button>
@@ -304,7 +304,7 @@ export function QuizView({
           )}
 
           {error && (
-            <div className="rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] px-3 py-2 text-xs text-[#991B1B]">
+            <div className="rounded-lg border border-[#FCA5A5] dark:border-rose-500/40 bg-[#FEF2F2] dark:bg-rose-950/45 px-3 py-2 text-xs text-[#991B1B] dark:text-rose-200">
               {error}
             </div>
           )}
@@ -313,7 +313,7 @@ export function QuizView({
             type="button"
             disabled={loading}
             onClick={startQuiz}
-            className="w-full rounded-lg bg-[#0A5C8A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#084A6F] disabled:opacity-60 cursor-pointer"
+            className="w-full rounded-lg bg-[#0A5C8A] hover:bg-[#084A6F] dark:bg-[#0C72A8] dark:hover:bg-[#0E83C2] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
           >
             {loading ? '…' : pickText(UI_TEXT.quiz.startQuiz, lang)}
           </button>
@@ -332,17 +332,17 @@ export function QuizView({
     return (
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 space-y-6">
         {/* Progress & Timer Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDE7F0] bg-white px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] px-5 py-3.5">
           <div>
-            <p className="text-sm font-bold text-[#0B2545]">
+            <p className="text-sm font-bold text-[#0B2545] dark:text-[#F1F5F9]">
               {pickText(activeDevice.title, lang)}
             </p>
-            <p className="text-xs text-[#64748B] tabular-nums">
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
               {answeredCount}/{questions.length} {pickText(UI_TEXT.quiz.answered, lang)}
             </p>
           </div>
-          <div className="flex items-center gap-2 font-mono text-sm font-semibold text-[#0A5C8A] tabular-nums">
-            <Clock className="h-4 w-4 text-[#0D9488]" />
+          <div className="flex items-center gap-2 font-mono text-sm font-semibold text-[#0A5C8A] dark:text-[#38BDF8] tabular-nums">
+            <Clock className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF]" />
             <span>
               {remainingSeconds !== null
                 ? formatDuration(remainingSeconds)
@@ -363,10 +363,10 @@ export function QuizView({
                 onClick={() => setCurrentIndex(idx)}
                 className={`h-8 w-8 rounded-md text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                   isCurr
-                    ? 'bg-[#0A5C8A] text-white'
+                    ? 'bg-[#0A5C8A] dark:bg-[#0C72A8] text-white'
                     : isAns
-                    ? 'bg-[#E6F7F6] text-[#0F766E] border border-[#0D9488]/40'
-                    : 'bg-white text-[#475569] border border-[#DDE7F0]'
+                    ? 'bg-[#E6F7F6] dark:bg-[#0C2E32] text-[#0F766E] dark:text-[#5EEAD4] border border-[#0D9488]/40 dark:border-[#2DD4BF]/40'
+                    : 'bg-white dark:bg-[#0F1E31] text-[#475569] dark:text-[#94A3B8] border border-[#DDE7F0] dark:border-[#1E334D]'
                 }`}
               >
                 {idx + 1}
@@ -376,8 +376,8 @@ export function QuizView({
         </div>
 
         {/* Question Card */}
-        <div className="rounded-2xl border border-[#DDE7F0] bg-white p-6 sm:p-8 space-y-6">
-          <div className="flex items-center gap-2 text-xs text-[#64748B] tabular-nums">
+        <div className="rounded-2xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-6 sm:p-8 space-y-6">
+          <div className="flex items-center gap-2 text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
             <span>
               Q{currentIndex + 1}/{questions.length}
             </span>
@@ -391,7 +391,7 @@ export function QuizView({
             <span>{pickText(UI_TEXT.difficulty[q.difficulty], lang)}</span>
           </div>
 
-          <h2 className="text-lg sm:text-xl font-bold leading-snug text-[#0B2545]">
+          <h2 className="text-lg sm:text-xl font-bold leading-snug text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(q.question, lang)}
           </h2>
 
@@ -410,15 +410,15 @@ export function QuizView({
                   }
                   className={`flex w-full items-center gap-3 rounded-xl border p-4 text-start text-sm transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#0A5C8A] bg-[#EBF5FB] text-[#0B2545] font-semibold'
-                      : 'border-[#DDE7F0] bg-white text-[#334155] hover:border-[#94A3B8]'
+                      ? 'border-[#0A5C8A] dark:border-[#2DD4BF] bg-[#EBF5FB] dark:bg-[#14263D] text-[#0B2545] dark:text-[#F1F5F9] font-semibold'
+                      : 'border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0B1728] text-[#334155] dark:text-[#CBD5E1] hover:border-[#94A3B8] dark:hover:border-[#29415E]'
                   }`}
                 >
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums ${
                       selected
-                        ? 'border-[#0A5C8A] bg-[#0A5C8A] text-white'
-                        : 'border-[#CBD5E1] text-[#64748B]'
+                        ? 'border-[#0A5C8A] bg-[#0A5C8A] dark:border-[#2DD4BF] dark:bg-[#0D9488] text-white'
+                        : 'border-[#CBD5E1] dark:border-[#29415E] text-[#64748B] dark:text-[#94A3B8]'
                     }`}
                   >
                     {String.fromCharCode(65 + idx)}
@@ -430,17 +430,17 @@ export function QuizView({
           </div>
 
           {error && (
-            <div className="rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] px-3 py-2 text-xs text-[#991B1B]">
+            <div className="rounded-lg border border-[#FCA5A5] dark:border-rose-500/40 bg-[#FEF2F2] dark:bg-rose-950/45 px-3 py-2 text-xs text-[#991B1B] dark:text-rose-200">
               {error}
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EBF1F6] pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EBF1F6] dark:border-[#1E334D] pt-5">
             <button
               type="button"
               disabled={currentIndex === 0}
               onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-4 py-2 text-sm font-medium text-[#334155] disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] dark:border-[#29415E] px-4 py-2 text-sm font-medium text-[#334155] dark:text-[#CBD5E1] disabled:opacity-40 cursor-pointer"
             >
               <BackArrow className="h-4 w-4" />
               <span>{pickText(UI_TEXT.quiz.prevQuestion, lang)}</span>
@@ -450,7 +450,7 @@ export function QuizView({
               <button
                 type="button"
                 onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A5C8A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#084A6F] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A5C8A] dark:bg-[#0C72A8] px-5 py-2 text-sm font-semibold text-white hover:bg-[#084A6F] dark:hover:bg-[#0E83C2] cursor-pointer"
               >
                 <span>{pickText(UI_TEXT.quiz.nextQuestion, lang)}</span>
                 <NextArrow className="h-4 w-4" />
@@ -483,21 +483,21 @@ export function QuizView({
   if (phase === 'result' && result) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
-        <div className="rounded-2xl border border-[#DDE7F0] bg-white p-6 sm:p-8 space-y-6">
+        <div className="rounded-2xl border border-[#DDE7F0] dark:border-[#1E334D] bg-white dark:bg-[#0F1E31] p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-[#0D9488]">
+              <p className="text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF]">
                 {pickText(UI_TEXT.quiz.resultTitle, lang)}
               </p>
-              <h1 className="mt-1 text-2xl font-bold text-[#0B2545]">
+              <h1 className="mt-1 text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
                 {pickText(activeDevice.title, lang)}
               </h1>
             </div>
             <div
               className={`rounded-lg px-3.5 py-1.5 text-xs font-bold ${
                 result.passed
-                  ? 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]'
-                  : 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]'
+                  ? 'bg-[#ECFDF5] dark:bg-emerald-950/50 text-[#065F46] dark:text-emerald-300 border border-[#A7F3D0] dark:border-emerald-500/40'
+                  : 'bg-[#FEF2F2] dark:bg-rose-950/50 text-[#991B1B] dark:text-rose-300 border border-[#FECACA] dark:border-rose-500/40'
               }`}
             >
               {result.passed
@@ -506,44 +506,44 @@ export function QuizView({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5 border-y border-[#EBF1F6] py-5">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5 border-y border-[#EBF1F6] dark:border-[#1E334D] py-5">
             <div>
-              <p className="text-2xl font-bold text-[#0A5C8A] tabular-nums">
+              <p className="text-2xl font-bold text-[#0A5C8A] dark:text-[#38BDF8] tabular-nums">
                 {result.scoreOutOf20}/20
               </p>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 {pickText(UI_TEXT.quiz.scoreLabel, lang)}
               </p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#0B2545] tabular-nums">
+              <p className="text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">
                 {result.percentage}%
               </p>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 {pickText(UI_TEXT.quiz.percentageLabel, lang)}
               </p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#059669] tabular-nums">
+              <p className="text-2xl font-bold text-[#059669] dark:text-emerald-400 tabular-nums">
                 {result.correctCount}
               </p>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 {pickText(UI_TEXT.quiz.correctLabel, lang)}
               </p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#DC2626] tabular-nums">
+              <p className="text-2xl font-bold text-[#DC2626] dark:text-rose-400 tabular-nums">
                 {result.incorrectCount}
               </p>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 {pickText(UI_TEXT.quiz.incorrectLabel, lang)}
               </p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-[#0B2545] font-mono tabular-nums">
+              <p className="text-2xl font-bold text-[#0B2545] dark:text-[#F1F5F9] font-mono tabular-nums">
                 {formatDuration(result.durationSeconds)}
               </p>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 {pickText(UI_TEXT.quiz.timeSpentLabel, lang)}
               </p>
             </div>
@@ -553,10 +553,10 @@ export function QuizView({
             <div
               className={`rounded-xl border px-4 py-3 text-xs font-semibold flex items-center gap-2 tabular-nums ${
                 result.improvementDelta > 0
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  ? 'border-emerald-200 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200'
                   : result.improvementDelta < 0
-                    ? 'border-rose-200 bg-rose-50 text-rose-800'
-                    : 'border-slate-200 bg-slate-50 text-slate-700'
+                    ? 'border-rose-200 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200'
+                    : 'border-slate-200 dark:border-[#29415E] bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1]'
               }`}
             >
               {result.improvementDelta > 0 ? (
@@ -579,7 +579,7 @@ export function QuizView({
 
           <p
             className={`text-xs font-medium ${
-              result.saved ? 'text-[#0F766E]' : 'text-[#475569]'
+              result.saved ? 'text-[#0F766E] dark:text-[#2DD4BF]' : 'text-[#475569] dark:text-[#94A3B8]'
             }`}
           >
             {result.saved
@@ -591,7 +591,7 @@ export function QuizView({
             <button
               type="button"
               onClick={() => setPhase('config')}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0A5C8A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#084A6F] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0A5C8A] dark:bg-[#0C72A8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#084A6F] dark:hover:bg-[#0E83C2] cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
               <span>{pickText(UI_TEXT.quiz.retake, lang)}</span>
@@ -599,7 +599,7 @@ export function QuizView({
             <button
               type="button"
               onClick={() => onBackToLesson(activeDevice.id)}
-              className="rounded-lg border border-[#CBD5E1] px-5 py-2.5 text-sm font-semibold text-[#0B2545] hover:border-[#0A5C8A] cursor-pointer"
+              className="rounded-lg border border-[#CBD5E1] dark:border-[#29415E] px-5 py-2.5 text-sm font-semibold text-[#0B2545] dark:text-[#F1F5F9] hover:border-[#0A5C8A] dark:hover:border-[#2DD4BF] cursor-pointer"
             >
               {pickText(UI_TEXT.quiz.backToLesson, lang)}
             </button>
@@ -608,43 +608,43 @@ export function QuizView({
 
         {/* Full Question-by-Question Review & Explanations */}
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-[#0B2545]">
+          <h2 className="text-xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.quiz.correctionTitle, lang)}
           </h2>
           {result.corrections.map((c, idx) => (
             <div
               key={c.questionId}
-              className={`rounded-xl border p-5 space-y-3 bg-white ${
-                c.isCorrect ? 'border-[#A7F3D0]' : 'border-[#FECACA]'
+              className={`rounded-xl border p-5 space-y-3 bg-white dark:bg-[#0F1E31] ${
+                c.isCorrect ? 'border-[#A7F3D0] dark:border-emerald-500/40' : 'border-[#FECACA] dark:border-rose-500/40'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="text-sm font-bold text-[#0B2545]">
+                <p className="text-sm font-bold text-[#0B2545] dark:text-[#F1F5F9]">
                   {idx + 1}. {pickText(c.question, lang)}
                 </p>
                 {c.isCorrect ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#059669]" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#059669] dark:text-emerald-400" />
                 ) : (
-                  <XCircle className="h-5 w-5 shrink-0 text-[#DC2626]" />
+                  <XCircle className="h-5 w-5 shrink-0 text-[#DC2626] dark:text-rose-400" />
                 )}
               </div>
 
               <div className="space-y-1 text-xs">
-                <p className={c.isCorrect ? 'text-[#065F46]' : 'text-[#991B1B]'}>
+                <p className={c.isCorrect ? 'text-[#065F46] dark:text-emerald-300' : 'text-[#991B1B] dark:text-rose-300'}>
                   <strong>{pickText(UI_TEXT.quiz.yourAnswer, lang)}:</strong>{' '}
                   {c.selectedIndex >= 0 && c.options[c.selectedIndex]
                     ? pickText(c.options[c.selectedIndex], lang)
                     : '—'}
                 </p>
                 {!c.isCorrect && (
-                  <p className="text-[#065F46]">
+                  <p className="text-[#065F46] dark:text-emerald-300">
                     <strong>{pickText(UI_TEXT.quiz.correctAnswer, lang)}:</strong>{' '}
                     {pickText(c.options[c.correctIndex], lang)}
                   </p>
                 )}
               </div>
 
-              <div className="rounded-lg bg-[#F6F9FC] p-3 text-xs leading-relaxed text-[#334155]">
+              <div className="rounded-lg bg-[#F6F9FC] dark:bg-[#14263D] p-3 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
                 <strong>{pickText(UI_TEXT.quiz.explanation, lang)}:</strong>{' '}
                 {pickText(c.explanation, lang)}
               </div>

@@ -1,8 +1,17 @@
-import { useEffect, useState } from 'react';
-import type { AppView, Language } from './types/academy.ts';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import type {
+  AnnouncementItem,
+  AppView,
+  CustomCourseItem,
+  Language,
+  LeaderboardEntry,
+  LibraryDocument,
+  ResearchAssignmentItem,
+} from './types/academy.ts';
 import { getDeviceById } from './data/devices/index.ts';
 import { UI_TEXT, pickText } from './data/i18n.ts';
-import { AuthProvider } from './context/AuthContext.tsx';
+import { AuthProvider, useAuth } from './context/AuthContext.tsx';
+import { ThemeProvider } from './context/ThemeContext.tsx';
 import { Header } from './components/Header.tsx';
 import { AuthModal } from './components/AuthModal.tsx';
 import { CatalogView } from './components/CatalogView.tsx';
@@ -13,6 +22,16 @@ import { ChallengesView } from './components/ChallengesView.tsx';
 import { DashboardView } from './components/DashboardView.tsx';
 import { FlashcardsView } from './components/FlashcardsView.tsx';
 import { CertificateView } from './components/CertificateView.tsx';
+import { FaultSimulatorView } from './components/FaultSimulatorView.tsx';
+import { TutorView } from './components/TutorView.tsx';
+import { ExamCenterView } from './components/ExamCenterView.tsx';
+import { LibraryView } from './components/LibraryView.tsx';
+import { AdminView } from './components/AdminView.tsx';
+
+// Lazy-load the heavy Three.js 3D Laboratory chunk for fast initial page loads
+const Lab3DView = lazy(() =>
+  import('./components/Lab3DView.tsx').then((m) => ({ default: m.Lab3DView })),
+);
 
 const LANG_STORAGE_KEY = 'meddevice_lang';
 
@@ -28,11 +47,51 @@ function readInitialLang(): Language {
   return 'fr';
 }
 
+function isAdminUrl(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/admin' || window.location.hash === '#/admin';
+}
+
 function AcademyShell() {
+  const { isAdmin, isAuthenticated, sessionLoading } = useAuth();
   const [lang, setLang] = useState<Language>(readInitialLang);
-  const [activeView, setActiveView] = useState<AppView>('catalog');
+  const [activeView, setActiveView] = useState<AppView>(() =>
+    isAdminUrl() ? 'admin' : 'catalog',
+  );
   const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+
+  const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
+  const [customCourses, setCustomCourses] = useState<CustomCourseItem[]>([]);
+  const [customDocuments, setCustomDocuments] = useState<LibraryDocument[]>([]);
+  const [researchAssignments, setResearchAssignments] = useState<ResearchAssignmentItem[]>([]);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
+
+  const loadPublicContent = useCallback(async () => {
+    try {
+      const res = await fetch('/api/content/public');
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        announcements?: AnnouncementItem[];
+        customCourses?: CustomCourseItem[];
+        customDocuments?: LibraryDocument[];
+        researchAssignments?: ResearchAssignmentItem[];
+        leaderboard?: LeaderboardEntry[];
+      };
+      setAnnouncements(data.announcements ?? []);
+      setCustomCourses(data.customCourses ?? []);
+      setCustomDocuments(data.customDocuments ?? []);
+      setResearchAssignments(data.researchAssignments ?? []);
+      setLeaderboard(data.leaderboard ?? []);
+    } catch {
+      // Keep UI functional offline
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadPublicContent();
+  }, [loadPublicContent]);
 
   // Sync HTML lang, RTL/LTR direction, and persist UI language preference only
   useEffect(() => {
@@ -45,7 +104,48 @@ function AcademyShell() {
     }
   }, [lang]);
 
+  // Block direct /admin URL navigation for guests and students once session check finishes
+  useEffect(() => {
+    if (sessionLoading) return;
+    if (activeView === 'admin' && !isAdmin) {
+      if (isAdminUrl()) {
+        window.history.replaceState(null, '', '/');
+      }
+      setActiveView(isAuthenticated ? 'dashboard' : 'catalog');
+    }
+  }, [activeView, isAdmin, isAuthenticated, sessionLoading]);
+
+  // Listen to browser back/forward history changes targeting /admin
+  useEffect(() => {
+    const onPopState = () => {
+      if (isAdminUrl()) {
+        if (isAdmin) {
+          setActiveView('admin');
+        } else if (!sessionLoading) {
+          window.history.replaceState(null, '', '/');
+          setActiveView(isAuthenticated ? 'dashboard' : 'catalog');
+        }
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('hashchange', onPopState);
+    };
+  }, [isAdmin, isAuthenticated, sessionLoading]);
+
   const navigate = (view: AppView) => {
+    if (view === 'admin' && !isAdmin) {
+      window.history.replaceState(null, '', '/');
+      setActiveView(isAuthenticated ? 'dashboard' : 'catalog');
+      return;
+    }
+    if (view === 'admin') {
+      window.history.replaceState(null, '', '/admin');
+    } else if (isAdminUrl()) {
+      window.history.replaceState(null, '', '/');
+    }
     setActiveView(view);
     if (view === 'quizzes') {
       setSelectedDeviceId(null);
@@ -73,7 +173,7 @@ function AcademyShell() {
   const selectedDevice = selectedDeviceId ? getDeviceById(selectedDeviceId) : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F9FC] text-[#0F1F33]">
+    <div className="min-h-screen flex flex-col bg-[#F6F9FC] text-[#0F1F33] dark:bg-[#081220] dark:text-[#F1F5F9] transition-colors duration-200">
       <Header
         lang={lang}
         onLangChange={setLang}
@@ -86,10 +186,14 @@ function AcademyShell() {
         {activeView === 'catalog' && (
           <CatalogView
             lang={lang}
+            announcements={announcements}
+            customCourses={customCourses}
+            researchAssignments={researchAssignments}
             onOpenLesson={openLesson}
             onOpenQuiz={openQuiz}
             onGoToSimulator={() => navigate('simulator')}
             onGoToChallenges={() => navigate('challenges')}
+            onNavigate={navigate}
           />
         )}
 
@@ -114,6 +218,18 @@ function AcademyShell() {
           />
         )}
 
+        {activeView === 'lab3d' && (
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#64748B] dark:text-[#94A3B8]">
+                Loading 3D Medical Device Laboratory…
+              </div>
+            }
+          >
+            <Lab3DView lang={lang} onOpenLesson={openLesson} />
+          </Suspense>
+        )}
+
         {activeView === 'simulator' && (
           <SimulatorView
             lang={lang}
@@ -121,9 +237,30 @@ function AcademyShell() {
           />
         )}
 
+        {activeView === 'faults' && (
+          <FaultSimulatorView
+            lang={lang}
+            onRequireAuth={() => setAuthModalOpen(true)}
+          />
+        )}
+
+        {activeView === 'tutor' && <TutorView lang={lang} />}
+
+        {activeView === 'exams' && (
+          <ExamCenterView
+            lang={lang}
+            onRequireAuth={() => setAuthModalOpen(true)}
+          />
+        )}
+
+        {activeView === 'library' && (
+          <LibraryView lang={lang} customDocuments={customDocuments} />
+        )}
+
         {activeView === 'challenges' && (
           <ChallengesView
             lang={lang}
+            leaderboard={leaderboard}
             onRequireAuth={() => setAuthModalOpen(true)}
           />
         )}
@@ -137,6 +274,7 @@ function AcademyShell() {
             onOpenCertificate={openCertificate}
             onGoToSimulator={() => navigate('simulator')}
             onGoToChallenges={() => navigate('challenges')}
+            onNavigate={navigate}
           />
         )}
 
@@ -149,12 +287,19 @@ function AcademyShell() {
             onBack={() => navigate('dashboard')}
           />
         )}
+
+        {activeView === 'admin' && isAdmin && (
+          <AdminView
+            lang={lang}
+            onContentUpdated={() => void loadPublicContent()}
+          />
+        )}
       </main>
 
-      <footer className="no-print border-t border-[#DDE7F0] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-[#64748B] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <footer className="no-print border-t border-[#DDE7F0] bg-white dark:border-[#1E334D] dark:bg-[#0F1E31] transition-colors duration-200">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-[#64748B] dark:text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
-            <strong className="text-[#0B2545]">{UI_TEXT.brand}</strong> ·{' '}
+            <strong className="text-[#0B2545] dark:text-[#F1F5F9]">{UI_TEXT.brand}</strong> ·{' '}
             {pickText(UI_TEXT.footer.note, lang)}
           </p>
           <p>© {new Date().getFullYear()} {UI_TEXT.brand}</p>
@@ -172,8 +317,10 @@ function AcademyShell() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AcademyShell />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AcademyShell />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

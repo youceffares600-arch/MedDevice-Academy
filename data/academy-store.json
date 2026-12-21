@@ -1,0 +1,22 @@
+{
+  "students": [],
+  "announcements": [],
+  "customCourses": [],
+  "customDocuments": [],
+  "customScenarios": [],
+  "researchAssignments": [],
+  "certificates": [],
+  "activityLog": [
+    {
+      "id": "act_a9e39f53-19af-4878-ba0a-b8c1b56addcd",
+      "action": "admin_configured",
+      "detail": "Administrator password initialized",
+      "createdAt": "2026-12-21T14:56:24.552Z"
+    }
+  ],
+  "adminConfig": {
+    "salt": "cc9c6f6cdecd2716da16d7a1a4bcb839",
+    "hash": "c12b7c2852ea85ce41fac6bb76a7a2e363197d4d874936b669438ab0301caacbfe9da6d482804295eadc24f524d5e04d06f4e48987b35a1615f79e682a5768c1",
+    "createdAt": "2026-12-21T14:56:24.551Z"
+  }
+}

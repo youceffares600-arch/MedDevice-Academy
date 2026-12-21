@@ -85,8 +85,8 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
   return (
     <div className="space-y-6">
       {/* Safe Educational Workflow Stepper */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4">
-        <div className="text-xs font-semibold text-slate-500 mb-3">
+      <div className="bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-4">
+        <div className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8] mb-3">
           {pickText({ fr: 'Séquence pédagogique (simulation non clinique)', ar: 'تسلسل تعليمي آمن (محاكاة غير سريرية)', en: 'Educational workflow (non-clinical simulation)' }, lang)}
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -100,8 +100,8 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
               }}
               className={`px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                 stage === st.id
-                  ? 'bg-[#0B2545] text-white border-[#0B2545]'
-                  : 'bg-[#F6F9FC] text-slate-700 border-slate-200 hover:bg-slate-100'
+                  ? 'bg-[#0B2545] dark:bg-[#0C72A8] text-white border-[#0B2545] dark:border-[#0C72A8]'
+                  : 'bg-[#F6F9FC] dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
               }`}
             >
               {pickText(st.label, lang)}
@@ -112,7 +112,7 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Oscilloscope waveform & capacitor formula */}
-        <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#1E3A5F] bg-[#061829] shadow-lg">
+        <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#1E3A5F] dark:border-[#29415E] bg-[#061829] shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#0A2239] border-b border-white/10 text-xs text-slate-300 font-mono tabular-nums">
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#FBBF24]" />
@@ -166,11 +166,11 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
         </div>
 
         {/* Energy, impedance, safety controls */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <div className="lg:col-span-5 bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-5 space-y-4">
           <div>
-            <div className="flex justify-between text-xs text-slate-600 mb-1">
+            <div className="flex justify-between text-xs text-slate-600 dark:text-[#94A3B8] mb-1">
               <span>{pickText({ fr: 'Énergie sélectionnée', ar: 'الطاقة المختارة', en: 'Selected energy' }, lang)}</span>
-              <span className="font-mono font-bold text-[#0B2545] tabular-nums">{energyJ} J</span>
+              <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{energyJ} J</span>
             </div>
             <input
               type="range"
@@ -184,9 +184,9 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
           </div>
 
           <div>
-            <div className="flex justify-between text-xs text-slate-600 mb-1">
+            <div className="flex justify-between text-xs text-slate-600 dark:text-[#94A3B8] mb-1">
               <span>{pickText({ fr: 'Impédance de charge simulée', ar: 'مقاومة الحمل المحاكاة', en: 'Simulated load impedance' }, lang)}</span>
-              <span className="font-mono font-bold text-[#0B2545] tabular-nums">{impedanceOhm} Ω</span>
+              <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{impedanceOhm} Ω</span>
             </div>
             <input
               type="range"
@@ -197,7 +197,7 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
               onChange={(e) => setImpedanceOhm(Number(e.target.value))}
               className="w-full accent-[#0D9488] cursor-pointer"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-1">
               {pickText(
                 {
                   fr: 'Référence standard IEC 60601-2-4 : 50 Ω. Plus l’impédance augmente, plus le circuit ajuste la durée d’impulsion.',
@@ -209,13 +209,13 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
             </p>
           </div>
 
-          <div className="space-y-2 pt-2 border-t border-slate-100">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2545]">
-              <ShieldCheck className="w-4 h-4 text-[#0D9488]" />
+          <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-[#1E334D]">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
+              <ShieldCheck className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
               <span>{pickText({ fr: 'Vérifications de sécurité (banc)', ar: 'فحوصات السلامة التعليمية', en: 'Bench safety checklist' }, lang)}</span>
             </div>
             {safetyItems.map((item, idx) => (
-              <label key={idx} className="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+              <label key={idx} className="flex items-start gap-2 text-xs text-slate-700 dark:text-[#CBD5E1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={safetyChecks[idx]}
@@ -237,8 +237,8 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
               }}
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                 allSafe
-                  ? 'bg-[#0D9488] hover:bg-[#0F766E] text-white cursor-pointer'
-                  : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                  ? 'bg-[#0D9488] hover:bg-[#0F766E] dark:bg-[#0D9488] dark:hover:bg-[#14B8A6] text-white cursor-pointer'
+                  : 'bg-slate-100 dark:bg-[#14263D] text-slate-400 dark:text-[#64748B] cursor-not-allowed'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
                 setStage('analyze');
                 setSafetyChecks([false, false, false]);
               }}
-              className="py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer inline-flex items-center gap-1"
+              className="py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#14263D] hover:bg-slate-200 dark:hover:bg-[#1B314C] text-slate-700 dark:text-[#CBD5E1] cursor-pointer inline-flex items-center gap-1 transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{pickText({ fr: 'Désarmer', ar: 'تفريغ آمن', en: 'Disarm' }, lang)}</span>
@@ -262,18 +262,18 @@ export const DefibrillatorSimulator: React.FC<DefibrillatorSimulatorProps> = ({ 
 
       {/* Stage explanation + main components */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#F6F9FC] rounded-xl border border-slate-200 p-4 text-xs space-y-1.5">
-          <div className="flex items-center gap-2 font-semibold text-[#0B2545]">
-            <Info className="w-4 h-4 text-[#0A5C8A]" />
+        <div className="bg-[#F6F9FC] dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-4 text-xs space-y-1.5">
+          <div className="flex items-center gap-2 font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
+            <Info className="w-4 h-4 text-[#0A5C8A] dark:text-[#38BDF8]" />
             <span>{pickText(STAGES.find((s) => s.id === stage)!.label, lang)}</span>
           </div>
-          <p className="text-slate-600 leading-relaxed">{pickText(stageNotes[stage], lang)}</p>
+          <p className="text-slate-600 dark:text-[#CBD5E1] leading-relaxed">{pickText(stageNotes[stage], lang)}</p>
         </div>
-        <div className="bg-[#F6F9FC] rounded-xl border border-slate-200 p-4 text-xs space-y-1.5">
-          <div className="font-semibold text-[#0B2545]">
+        <div className="bg-[#F6F9FC] dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-4 text-xs space-y-1.5">
+          <div className="font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText({ fr: 'Architecture interne principale', ar: 'المكونات الداخلية الرئيسية', en: 'Key internal subsystems' }, lang)}
           </div>
-          <p className="text-slate-600 leading-relaxed">
+          <p className="text-slate-600 dark:text-[#CBD5E1] leading-relaxed">
             {pickText(
               {
                 fr: 'Batterie → Convertisseur HT DC/DC → Condensateur (stockage en J) → Pont en H (forme biphasique) → Résistance interne de désarmement → Circuit d’analyse ECG et détection d’impédance.',

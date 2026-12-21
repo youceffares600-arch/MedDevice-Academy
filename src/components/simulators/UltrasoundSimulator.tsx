@@ -79,7 +79,7 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Simulated B-Mode screen */}
-        <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#1E3A5F] bg-[#040F1C] shadow-lg flex flex-col">
+        <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#1E3A5F] dark:border-[#29415E] bg-[#040F1C] shadow-lg flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#0A2239] border-b border-white/10 text-xs text-slate-300 font-mono tabular-nums">
             <div className="flex items-center gap-2">
               <Radio className="w-4 h-4 text-[#2DD4BF]" />
@@ -200,9 +200,9 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
 
         {/* Controls panel */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545]">
-              <SlidersHorizontal className="w-4 h-4 text-[#0D9488]" />
+          <div className="bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-5 space-y-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
+              <SlidersHorizontal className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
               <span>{pickText({ fr: 'Choix de la sonde & réglages', ar: 'اختيار المسبار والإعدادات', en: 'Transducer & scan controls' }, lang)}</span>
             </div>
 
@@ -211,7 +211,9 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
                 type="button"
                 onClick={() => handleProbeChange('linear')}
                 className={`py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition ${
-                  probe === 'linear' ? 'bg-[#0A5C8A] text-white border-[#0A5C8A]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  probe === 'linear'
+                    ? 'bg-[#0A5C8A] dark:bg-[#0C72A8] text-white border-[#0A5C8A] dark:border-[#0C72A8]'
+                    : 'bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
                 }`}
               >
                 {pickText({ fr: 'Linéaire (7–15 MHz)', ar: 'خطي (7–15 MHz)', en: 'Linear (7–15 MHz)' }, lang)}
@@ -220,7 +222,9 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
                 type="button"
                 onClick={() => handleProbeChange('convex')}
                 className={`py-2 px-3 rounded-lg text-xs font-semibold border cursor-pointer transition ${
-                  probe === 'convex' ? 'bg-[#0A5C8A] text-white border-[#0A5C8A]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  probe === 'convex'
+                    ? 'bg-[#0A5C8A] dark:bg-[#0C72A8] text-white border-[#0A5C8A] dark:border-[#0C72A8]'
+                    : 'bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
                 }`}
               >
                 {pickText({ fr: 'Convexe (2–5 MHz)', ar: 'محدب (2–5 MHz)', en: 'Convex (2–5 MHz)' }, lang)}
@@ -228,9 +232,9 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-slate-600 mb-1">
+              <div className="flex justify-between text-xs text-slate-600 dark:text-[#94A3B8] mb-1">
                 <span>{pickText({ fr: 'Fréquence d’émission', ar: 'تردد الموجات', en: 'Transmit frequency' }, lang)}</span>
-                <span className="font-mono font-semibold text-[#0B2545] tabular-nums">{freqMhz} MHz</span>
+                <span className="font-mono font-semibold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{freqMhz} MHz</span>
               </div>
               <input
                 type="range"
@@ -244,9 +248,9 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-slate-600 mb-1">
+              <div className="flex justify-between text-xs text-slate-600 dark:text-[#94A3B8] mb-1">
                 <span>{pickText({ fr: 'Profondeur explorée', ar: 'عمق الفحص', en: 'Scan depth' }, lang)}</span>
-                <span className="font-mono font-semibold text-[#0B2545] tabular-nums">{depthCm} cm</span>
+                <span className="font-mono font-semibold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{depthCm} cm</span>
               </div>
               <input
                 type="range"
@@ -259,9 +263,9 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-slate-600 mb-1">
+              <div className="flex justify-between text-xs text-slate-600 dark:text-[#94A3B8] mb-1">
                 <span>{pickText({ fr: 'Compensation TGC', ar: 'تعويض الكسب بالعمق TGC', en: 'TGC gain compensation' }, lang)}</span>
-                <span className="font-mono font-semibold text-[#0B2545] tabular-nums">{tgcGain}%</span>
+                <span className="font-mono font-semibold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{tgcGain}%</span>
               </div>
               <input
                 type="range"
@@ -273,7 +277,7 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
               />
             </div>
 
-            <p className="text-[11px] text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+            <p className="text-[11px] text-slate-500 dark:text-[#94A3B8] leading-relaxed pt-2 border-t border-slate-100 dark:border-[#1E334D]">
               {pickText(
                 {
                   fr: 'Rôle du transducteur : les cristaux piézoélectriques (PZT) transforment les impulsions électriques en ondes acoustiques, puis convertissent les échos réfléchis en signaux numériques pour former l’image B-Mode.',
@@ -286,8 +290,8 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
           </div>
 
           {/* Acoustic reflection interface demo */}
-          <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
-            <div className="text-xs font-semibold text-[#0B2545]">
+          <div className="bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-4 space-y-3">
+            <div className="text-xs font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
               {pickText({ fr: 'Réflexion aux interfaces · R = ((Z₂−Z₁)/(Z₂+Z₁))²', ar: 'الانعكاس عند الحدود الفاصلة', en: 'Interface reflection · R = ((Z₂−Z₁)/(Z₂+Z₁))²' }, lang)}
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -296,30 +300,32 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
                   key={it.id}
                   type="button"
                   onClick={() => setInterfaceIdx(idx)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-medium border cursor-pointer ${
-                    interfaceIdx === idx ? 'bg-[#0B2545] text-white border-[#0B2545]' : 'bg-slate-50 text-slate-700 border-slate-200'
+                  className={`px-2.5 py-1 rounded text-[11px] font-medium border cursor-pointer transition ${
+                    interfaceIdx === idx
+                      ? 'bg-[#0B2545] dark:bg-[#0C72A8] text-white border-[#0B2545] dark:border-[#0C72A8]'
+                      : 'bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
                   }`}
                 >
                   {pickText(it.label, lang)}
                 </button>
               ))}
             </div>
-            <div className="flex items-center justify-between text-xs bg-[#F6F9FC] rounded-lg px-3 py-2 font-mono tabular-nums">
-              <span className="text-slate-600">Z₁={activeIface.z1} · Z₂={activeIface.z2} MRayl</span>
-              <span className="font-bold text-[#0A5C8A]">R = {reflectionPct.toFixed(reflectionPct < 2 ? 2 : 1)}%</span>
+            <div className="flex items-center justify-between text-xs bg-[#F6F9FC] dark:bg-[#14263D] rounded-lg px-3 py-2 font-mono tabular-nums">
+              <span className="text-slate-600 dark:text-[#CBD5E1]">Z₁={activeIface.z1} · Z₂={activeIface.z2} MRayl</span>
+              <span className="font-bold text-[#0A5C8A] dark:text-[#38BDF8]">R = {reflectionPct.toFixed(reflectionPct < 2 ? 2 : 1)}%</span>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">{pickText(activeIface.note, lang)}</p>
+            <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] leading-relaxed">{pickText(activeIface.note, lang)}</p>
           </div>
         </div>
       </div>
 
       {/* Interactive learning activity */}
-      <div className="bg-[#F0FDFA] rounded-xl border border-[#99F6E4] p-4 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E]">
+      <div className="bg-[#F0FDFA] dark:bg-[#0C2629] rounded-xl border border-[#99F6E4] dark:border-[#0D9488]/40 p-4 space-y-3">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF]">
           <HelpCircle className="w-4 h-4" />
           <span>{pickText({ fr: 'Activité interactive rapide', ar: 'نشاط تفاعلي سريع', en: 'Quick interactive activity' }, lang)}</span>
         </div>
-        <p className="text-sm text-[#0B2545] font-medium">
+        <p className="text-sm text-[#0B2545] dark:text-[#F1F5F9] font-medium">
           {pickText(
             {
               fr: 'Vous devez observer une artère carotide superficielle (2 à 4 cm de profondeur) avec la meilleure résolution axiale possible. Quelle sonde choisir ?',
@@ -344,7 +350,7 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
                   ? idx === 1
                     ? 'bg-emerald-600 text-white border-emerald-600'
                     : 'bg-rose-600 text-white border-rose-600'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                  : 'bg-white dark:bg-[#0F1E31] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-50 dark:hover:bg-[#14263D]'
               }`}
             >
               {pickText(opt, lang)}
@@ -352,8 +358,8 @@ export const UltrasoundSimulator: React.FC<UltrasoundSimulatorProps> = ({ lang }
           ))}
         </div>
         {activityChoice !== null && (
-          <div className="flex items-start gap-2 text-xs text-slate-700 pt-1">
-            {activityCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />}
+          <div className="flex items-start gap-2 text-xs text-slate-700 dark:text-[#CBD5E1] pt-1">
+            {activityCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />}
             <span>
               {activityCorrect
                 ? pickText(

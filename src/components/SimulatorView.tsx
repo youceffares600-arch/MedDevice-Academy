@@ -55,7 +55,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({ lang, onRequireAut
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-[#2DD4BF]">
             {pickText(
               {
                 fr: `Laboratoire interactif · ${progress.simulatorCompleted.length}/5 ateliers validés`,
@@ -65,10 +65,10 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({ lang, onRequireAut
               lang
             )}
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0B2545]">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#0B2545] dark:text-[#F1F5F9]">
             {pickText(UI_TEXT.simulator.title, lang)}
           </h1>
-          <p className="text-sm text-slate-600 max-w-2xl">
+          <p className="text-sm text-slate-600 dark:text-[#94A3B8] max-w-2xl">
             {pickText(UI_TEXT.simulator.subtitle, lang)}
           </p>
         </div>
@@ -79,7 +79,7 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({ lang, onRequireAut
           disabled={saving}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer shrink-0 ${
             isCompleted
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/70'
               : 'bg-[#0D9488] text-white hover:bg-[#0F766E]'
           }`}
         >
@@ -89,13 +89,13 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({ lang, onRequireAut
       </div>
 
       {/* Mandatory Educational Disclaimer */}
-      <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 flex items-start gap-3 text-xs text-amber-950">
-        <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+      <div className="rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-500/40 px-4 py-3 flex items-start gap-3 text-xs text-amber-950 dark:text-amber-200">
+        <ShieldAlert className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
         <p className="leading-relaxed font-medium">{pickText(UI_TEXT.simulator.disclaimer, lang)}</p>
       </div>
 
       {/* 5 Simulator Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-[#1E334D] pb-3">
         {SIM_TABS.map(({ id, icon: Icon }) => {
           const active = activeSim === id;
           const done = progress.simulatorCompleted.includes(id);
@@ -106,13 +106,13 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({ lang, onRequireAut
               onClick={() => setActiveSim(id)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
                 active
-                  ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-sm'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#0A5C8A]/40 hover:bg-[#F6F9FC]'
+                  ? 'bg-[#0B2545] dark:bg-[#0C72A8] text-white border-[#0B2545] dark:border-[#38BDF8]/60 shadow-sm'
+                  : 'bg-white dark:bg-[#0F1E31] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#1E334D] hover:border-[#0A5C8A]/40 dark:hover:border-[#2DD4BF]/50 hover:bg-[#F6F9FC] dark:hover:bg-[#14263D]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${active ? 'text-[#2DD4BF]' : 'text-[#0A5C8A]'}`} />
+              <Icon className={`w-4 h-4 ${active ? 'text-[#2DD4BF] dark:text-white' : 'text-[#0A5C8A] dark:text-[#38BDF8]'}`} />
               <span>{pickText(UI_TEXT.simulator.tabs[id], lang)}</span>
-              {done && <CheckCircle2 className={`w-3.5 h-3.5 ${active ? 'text-emerald-300' : 'text-emerald-600'}`} />}
+              {done && <CheckCircle2 className={`w-3.5 h-3.5 ${active ? 'text-emerald-300' : 'text-emerald-600 dark:text-emerald-400'}`} />}
             </button>
           );
         })}

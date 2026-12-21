@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { Menu, X, LogOut } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, LogOut, Menu, Shield, X } from 'lucide-react';
 import type { AppView, Language } from '../types/academy.ts';
 import { UI_TEXT, pickText } from '../data/i18n.ts';
 import { useAuth } from '../context/AuthContext.tsx';
+import { ThemeToggle } from './ThemeToggle.tsx';
 
 interface HeaderProps {
   lang: Language;
@@ -25,68 +26,174 @@ export function Header({
   onNavigate,
   onOpenAuth,
 }: HeaderProps) {
-  const { student, isAuthenticated, logout } = useAuth();
+  const { student, isAuthenticated, isAdmin, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'labs' | 'assessments' | null>(null);
+  const navRef = useRef<HTMLDivElement | null>(null);
 
-  const navItems: { id: AppView; label: string }[] = [
-    { id: 'catalog', label: pickText(UI_TEXT.nav.catalog, lang) },
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
+
+  const labsItems: { id: AppView; label: string }[] = [
+    { id: 'lab3d', label: pickText(UI_TEXT.nav.lab3d, lang) },
     { id: 'simulator', label: pickText(UI_TEXT.nav.simulator, lang) },
-    { id: 'challenges', label: pickText(UI_TEXT.nav.challenges, lang) },
-    { id: 'quizzes', label: pickText(UI_TEXT.nav.quizzes, lang) },
-    { id: 'flashcards', label: pickText(UI_TEXT.nav.flashcards, lang) },
-    { id: 'dashboard', label: pickText(UI_TEXT.nav.dashboard, lang) },
+    { id: 'faults', label: pickText(UI_TEXT.nav.faults, lang) },
+    { id: 'tutor', label: pickText(UI_TEXT.nav.tutor, lang) },
   ];
 
-  const isNavActive = (id: AppView) => {
-    if (id === 'catalog' && activeView === 'lesson') return true;
-    if (id === 'quizzes' && activeView === 'quiz') return true;
-    if (id === 'dashboard' && activeView === 'certificate') return true;
-    return activeView === id;
+  const assessmentItems: { id: AppView; label: string }[] = [
+    { id: 'exams', label: pickText(UI_TEXT.nav.exams, lang) },
+    { id: 'quizzes', label: pickText(UI_TEXT.nav.quizzes, lang) },
+    { id: 'challenges', label: pickText(UI_TEXT.nav.challenges, lang) },
+    { id: 'flashcards', label: pickText(UI_TEXT.nav.flashcards, lang) },
+  ];
+
+  const go = (view: AppView) => {
+    onNavigate(view);
+    setOpenMenu(null);
+    setMobileOpen(false);
   };
 
+  const labsActive = ['lab3d', 'simulator', 'faults', 'tutor'].includes(activeView);
+  const assessmentsActive = ['exams', 'quizzes', 'quiz', 'challenges', 'flashcards'].includes(
+    activeView,
+  );
+
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#DDE7F0] bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand wordmark */}
+    <header className="no-print sticky top-0 z-40 border-b border-[#DDE7F0] bg-white/95 backdrop-blur dark:border-[#1E334D] dark:bg-[#0B1728]/95 transition-colors duration-200">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <button
           type="button"
-          onClick={() => onNavigate('catalog')}
-          className="text-lg font-bold tracking-tight text-[#0B2545] whitespace-nowrap shrink-0 cursor-pointer"
+          onClick={() => go('catalog')}
+          className="text-lg font-bold tracking-tight text-[#0B2545] dark:text-[#F1F5F9] whitespace-nowrap shrink-0 cursor-pointer"
         >
           {UI_TEXT.brand}
         </button>
 
-        {/* Primary nav links */}
+        {/* Clean single-row desktop nav */}
         <nav
+          ref={navRef}
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#475569]"
+          className="hidden lg:flex items-center gap-5 text-sm font-medium text-[#475569] dark:text-[#94A3B8]"
         >
-          {navItems.map((item) => {
-            const active = isNavActive(item.id);
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  active ? 'text-[#0A5C8A] font-semibold' : 'hover:text-[#0B2545]'
-                }`}
-              >
-                {item.label}
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-[21px] h-0.5 bg-[#0D9488]" />
-                )}
-              </button>
-            );
-          })}
+          <button
+            type="button"
+            onClick={() => go('catalog')}
+            className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              activeView === 'catalog' || activeView === 'lesson'
+                ? 'text-[#0A5C8A] dark:text-[#2DD4BF] font-semibold'
+                : 'hover:text-[#0B2545] dark:hover:text-[#F1F5F9]'
+            }`}
+          >
+            {pickText(UI_TEXT.nav.catalog, lang)}
+          </button>
+
+          {/* Labs Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setOpenMenu((m) => (m === 'labs' ? null : 'labs'))}
+              className={`inline-flex items-center gap-1 py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                labsActive
+                  ? 'text-[#0A5C8A] dark:text-[#2DD4BF] font-semibold'
+                  : 'hover:text-[#0B2545] dark:hover:text-[#F1F5F9]'
+              }`}
+            >
+              {pickText(UI_TEXT.nav.labsMenu, lang)}
+              <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+            {openMenu === 'labs' && (
+              <div className="absolute start-0 top-full mt-2 w-52 rounded-xl border border-[#DDE7F0] bg-white p-1.5 shadow-lg dark:border-[#1E334D] dark:bg-[#0F1E31]">
+                {labsItems.map((it) => (
+                  <button
+                    key={it.id}
+                    type="button"
+                    onClick={() => go(it.id)}
+                    className={`block w-full rounded-lg px-3 py-2 text-start text-xs font-semibold transition cursor-pointer ${
+                      activeView === it.id
+                        ? 'bg-[#EBF5FB] text-[#0A5C8A] dark:bg-[#14263D] dark:text-[#2DD4BF]'
+                        : 'text-[#334155] hover:bg-[#F6F9FC] dark:text-[#CBD5E1] dark:hover:bg-[#14263D]/70'
+                    }`}
+                  >
+                    {it.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Assessments Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setOpenMenu((m) => (m === 'assessments' ? null : 'assessments'))}
+              className={`inline-flex items-center gap-1 py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                assessmentsActive
+                  ? 'text-[#0A5C8A] dark:text-[#2DD4BF] font-semibold'
+                  : 'hover:text-[#0B2545] dark:hover:text-[#F1F5F9]'
+              }`}
+            >
+              {pickText(UI_TEXT.nav.academicsMenu, lang)}
+              <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+            {openMenu === 'assessments' && (
+              <div className="absolute start-0 top-full mt-2 w-52 rounded-xl border border-[#DDE7F0] bg-white p-1.5 shadow-lg dark:border-[#1E334D] dark:bg-[#0F1E31]">
+                {assessmentItems.map((it) => (
+                  <button
+                    key={it.id}
+                    type="button"
+                    onClick={() => go(it.id)}
+                    className={`block w-full rounded-lg px-3 py-2 text-start text-xs font-semibold transition cursor-pointer ${
+                      activeView === it.id || (it.id === 'quizzes' && activeView === 'quiz')
+                        ? 'bg-[#EBF5FB] text-[#0A5C8A] dark:bg-[#14263D] dark:text-[#2DD4BF]'
+                        : 'text-[#334155] hover:bg-[#F6F9FC] dark:text-[#CBD5E1] dark:hover:bg-[#14263D]/70'
+                    }`}
+                  >
+                    {it.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => go('library')}
+            className={`py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              activeView === 'library'
+                ? 'text-[#0A5C8A] dark:text-[#2DD4BF] font-semibold'
+                : 'hover:text-[#0B2545] dark:hover:text-[#F1F5F9]'
+            }`}
+          >
+            {pickText(UI_TEXT.nav.library, lang)}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => go('dashboard')}
+            className={`py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              activeView === 'dashboard' || activeView === 'certificate'
+                ? 'text-[#0A5C8A] dark:text-[#2DD4BF] font-semibold'
+                : 'hover:text-[#0B2545] dark:hover:text-[#F1F5F9]'
+            }`}
+          >
+            {pickText(UI_TEXT.nav.dashboard, lang)}
+          </button>
         </nav>
 
-        {/* Language selector + primary student action */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        {/* Right Controls */}
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex items-center rounded-lg bg-[#EBF1F6] p-0.5 text-[11px] font-bold"
+            className="inline-flex items-center rounded-lg bg-[#EBF1F6] p-0.5 text-[11px] font-bold dark:bg-[#14263D]"
           >
             {LANG_OPTIONS.map((opt) => (
               <button
@@ -96,8 +203,8 @@ export function Header({
                 onClick={() => onLangChange(opt.id)}
                 className={`rounded-md px-2 py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   lang === opt.id
-                    ? 'bg-white text-[#0A5C8A] shadow-xs'
-                    : 'text-[#475569] hover:text-[#0B2545]'
+                    ? 'bg-white text-[#0A5C8A] shadow-xs dark:bg-[#0F1E31] dark:text-[#2DD4BF]'
+                    : 'text-[#475569] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]'
                 }`}
               >
                 {opt.label}
@@ -105,21 +212,42 @@ export function Header({
             ))}
           </div>
 
+          <ThemeToggle lang={lang} variant="dropdown" />
+
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => go('admin')}
+              title={pickText(UI_TEXT.nav.admin, lang)}
+              aria-label={pickText(UI_TEXT.nav.admin, lang)}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition cursor-pointer ${
+                activeView === 'admin'
+                  ? 'border-[#0D9488] bg-[#F0FDFA] text-[#0D9488] dark:bg-[#092429] dark:text-[#2DD4BF]'
+                  : 'border-[#DDE7F0] bg-white text-[#475569] hover:text-[#0B2545] dark:border-[#29415E] dark:bg-[#0F1E31] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]'
+              }`}
+            >
+              <Shield className="h-4 w-4" />
+            </button>
+          )}
+
           {isAuthenticated && student ? (
             <button
               type="button"
               onClick={() => logout()}
               title={pickText(UI_TEXT.nav.signOut, lang)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#DDE7F0] bg-[#F6F9FC] px-3.5 py-2 text-xs font-semibold text-[#0B2545] hover:border-[#0A5C8A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#DDE7F0] bg-[#F6F9FC] px-3 py-2 text-xs font-semibold text-[#0B2545] hover:border-[#0A5C8A] dark:border-[#29415E] dark:bg-[#14263D] dark:text-[#F1F5F9] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span className="max-w-[120px] truncate">{student.fullName}</span>
-              <LogOut className="h-3.5 w-3.5 text-[#475569]" />
+              <span className="rounded bg-[#0D9488]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#0D9488] dark:text-[#2DD4BF]">
+                {student.academicLevel ?? 'L1'}
+              </span>
+              <span className="max-w-[110px] truncate">{student.fullName}</span>
+              <LogOut className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8]" />
             </button>
           ) : (
             <button
               type="button"
               onClick={onOpenAuth}
-              className="rounded-lg bg-[#0A5C8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#084A6F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="rounded-lg bg-[#0A5C8A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#084A6F] dark:bg-[#0C72A8] dark:hover:bg-[#0E83C2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {pickText(UI_TEXT.nav.signIn, lang)}
             </button>
@@ -131,7 +259,7 @@ export function Header({
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex items-center rounded-lg bg-[#EBF1F6] p-0.5 text-[11px] font-bold"
+            className="inline-flex items-center rounded-lg bg-[#EBF1F6] p-0.5 text-[11px] font-bold dark:bg-[#14263D]"
           >
             {LANG_OPTIONS.map((opt) => (
               <button
@@ -140,45 +268,55 @@ export function Header({
                 title={opt.title}
                 onClick={() => onLangChange(opt.id)}
                 className={`rounded-md px-1.5 py-1 whitespace-nowrap shrink-0 cursor-pointer ${
-                  lang === opt.id ? 'bg-white text-[#0A5C8A] shadow-xs' : 'text-[#475569]'
+                  lang === opt.id
+                    ? 'bg-white text-[#0A5C8A] shadow-xs dark:bg-[#0F1E31] dark:text-[#2DD4BF]'
+                    : 'text-[#475569] dark:text-[#94A3B8]'
                 }`}
               >
                 {opt.label}
               </button>
             ))}
           </div>
+          <ThemeToggle lang={lang} variant="dropdown" />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#0B2545] hover:bg-[#F1F5F9] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#0B2545] hover:bg-[#F1F5F9] dark:text-[#F1F5F9] dark:hover:bg-[#14263D] cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation panel */}
+      {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#DDE7F0] bg-white px-4 py-3 space-y-1">
-          {navItems.map((item) => (
+        <div className="lg:hidden border-t border-[#DDE7F0] bg-white px-4 py-3 space-y-1 max-h-[82vh] overflow-y-auto dark:border-[#1E334D] dark:bg-[#0B1728]">
+          {[
+            { id: 'catalog' as AppView, label: pickText(UI_TEXT.nav.catalog, lang) },
+            ...labsItems,
+            ...assessmentItems,
+            { id: 'library' as AppView, label: pickText(UI_TEXT.nav.library, lang) },
+            { id: 'dashboard' as AppView, label: pickText(UI_TEXT.nav.dashboard, lang) },
+            ...(isAdmin ? [{ id: 'admin' as AppView, label: pickText(UI_TEXT.nav.admin, lang) }] : []),
+          ].map((item) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => {
-                onNavigate(item.id);
-                setMobileOpen(false);
-              }}
-              className={`block w-full rounded-lg px-3 py-2.5 text-start text-sm font-medium cursor-pointer ${
-                isNavActive(item.id)
-                  ? 'bg-[#EBF5FB] text-[#0A5C8A] font-semibold'
-                  : 'text-[#334155] hover:bg-[#F6F9FC]'
+              onClick={() => go(item.id)}
+              className={`block w-full rounded-lg px-3 py-2 text-start text-sm font-medium cursor-pointer ${
+                activeView === item.id
+                  ? 'bg-[#EBF5FB] text-[#0A5C8A] font-semibold dark:bg-[#14263D] dark:text-[#2DD4BF]'
+                  : 'text-[#334155] hover:bg-[#F6F9FC] dark:text-[#CBD5E1] dark:hover:bg-[#14263D]/60'
               }`}
             >
               {item.label}
             </button>
           ))}
-          <div className="pt-2 border-t border-[#DDE7F0]">
+          <div className="pt-3 pb-2 border-t border-[#DDE7F0] dark:border-[#1E334D]">
+            <ThemeToggle lang={lang} variant="segmented" />
+          </div>
+          <div className="pt-2 border-t border-[#DDE7F0] dark:border-[#1E334D]">
             {isAuthenticated && student ? (
               <button
                 type="button"
@@ -186,10 +324,12 @@ export function Header({
                   logout();
                   setMobileOpen(false);
                 }}
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#0B2545] hover:bg-[#F6F9FC] cursor-pointer"
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#0B2545] hover:bg-[#F6F9FC] dark:text-[#F1F5F9] cursor-pointer"
               >
                 <span className="truncate">{student.fullName}</span>
-                <span className="text-xs text-[#475569]">{pickText(UI_TEXT.nav.signOut, lang)}</span>
+                <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                  {pickText(UI_TEXT.nav.signOut, lang)}
+                </span>
               </button>
             ) : (
               <button

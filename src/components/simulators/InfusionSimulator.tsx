@@ -51,7 +51,7 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
   return (
     <div className="space-y-6">
       {/* Animated peristaltic schematic */}
-      <div className="rounded-xl overflow-hidden border border-[#1E3A5F] bg-[#061829] shadow-lg">
+      <div className="rounded-xl overflow-hidden border border-[#1E3A5F] dark:border-[#29415E] bg-[#061829] shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#0A2239] border-b border-white/10 text-xs text-slate-300 font-mono tabular-nums">
           <div className="flex items-center gap-2">
             <Droplets className="w-4 h-4 text-[#2DD4BF]" />
@@ -163,7 +163,7 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
 
       {/* Controls & scenario presets */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <div className="lg:col-span-7 bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-5 space-y-4">
           <div className="flex flex-wrap gap-2">
             {SCENARIOS.map((sc) => (
               <button
@@ -173,7 +173,7 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
                   setRateMlH(sc.rate);
                   setVtbiMl(sc.vtbi);
                 }}
-                className="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-50 dark:bg-[#14263D] hover:bg-slate-100 dark:hover:bg-[#1B314C] text-slate-700 dark:text-[#CBD5E1] border border-slate-200 dark:border-[#29415E] cursor-pointer transition"
               >
                 {pickText(sc.label, lang)}
               </button>
@@ -183,25 +183,25 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <label className="space-y-1">
               <div className="flex justify-between">
-                <span className="text-slate-600">{pickText({ fr: 'Débit (mL/h)', ar: 'معدل التدفق', en: 'Flow rate (mL/h)' }, lang)}</span>
-                <span className="font-mono font-bold text-[#0B2545] tabular-nums">{rateMlH} mL/h</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">{pickText({ fr: 'Débit (mL/h)', ar: 'معدل التدفق', en: 'Flow rate (mL/h)' }, lang)}</span>
+                <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{rateMlH} mL/h</span>
               </div>
               <input type="range" min={5} max={250} step={5} value={rateMlH} onChange={(e) => setRateMlH(Number(e.target.value))} className="w-full accent-[#0D9488] cursor-pointer" />
             </label>
             <label className="space-y-1">
               <div className="flex justify-between">
-                <span className="text-slate-600">{pickText({ fr: 'Volume fictif VTBI (mL)', ar: 'الحجم الافتراضي (VTBI)', en: 'Fictional VTBI (mL)' }, lang)}</span>
-                <span className="font-mono font-bold text-[#0B2545] tabular-nums">{vtbiMl} mL</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">{pickText({ fr: 'Volume fictif VTBI (mL)', ar: 'الحجم الافتراضي (VTBI)', en: 'Fictional VTBI (mL)' }, lang)}</span>
+                <span className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{vtbiMl} mL</span>
               </div>
               <input type="range" min={50} max={1000} step={25} value={vtbiMl} onChange={(e) => setVtbiMl(Number(e.target.value))} className="w-full accent-[#0A5C8A] cursor-pointer" />
             </label>
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-[#1E334D]">
             <button
               type="button"
               onClick={() => setRunning((r) => !r)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0B2545] text-white cursor-pointer hover:bg-[#133863]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0B2545] dark:bg-[#0C72A8] text-white cursor-pointer hover:bg-[#133863] dark:hover:bg-[#0E83C2] transition"
             >
               {running ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{running ? pickText({ fr: 'Pause', ar: 'إيقاف', en: 'Pause' }, lang) : pickText({ fr: 'Démarrer', ar: 'تشغيل', en: 'Start' }, lang)}</span>
@@ -209,8 +209,10 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
             <button
               type="button"
               onClick={() => setOcclusionFault((f) => !f)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${
-                occlusionFault ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
+                occlusionFault
+                  ? 'bg-rose-600 text-white border-rose-600'
+                  : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-900/60 hover:bg-rose-100 dark:hover:bg-rose-950/70'
               }`}
             >
               {pickText({ fr: 'Simuler occlusion', ar: 'محاكاة انسداد', en: 'Toggle occlusion fault' }, lang)}
@@ -218,8 +220,10 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
             <button
               type="button"
               onClick={() => setAirFault((f) => !f)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${
-                airFault ? 'bg-rose-600 text-white border-rose-600' : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
+                airFault
+                  ? 'bg-rose-600 text-white border-rose-600'
+                  : 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-amber-200 dark:border-amber-900/60 hover:bg-amber-100 dark:hover:bg-amber-950/70'
               }`}
             >
               {pickText({ fr: 'Simuler bulle d’air', ar: 'محاكاة فقاعة هواء', en: 'Toggle air-in-line' }, lang)}
@@ -228,12 +232,12 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
         </div>
 
         {/* Educational calculation exercise */}
-        <div className="lg:col-span-5 bg-[#F0FDFA] rounded-xl border border-[#99F6E4] p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E]">
+        <div className="lg:col-span-5 bg-[#F0FDFA] dark:bg-[#0C2629] rounded-xl border border-[#99F6E4] dark:border-[#0D9488]/40 p-5 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF]">
             <HelpCircle className="w-4 h-4" />
             <span>{pickText({ fr: 'Exercice de calcul (fictif)', ar: 'تمرين حسابي افتراضي', en: 'Practice calculation (fictional)' }, lang)}</span>
           </div>
-          <p className="text-xs text-[#0B2545] leading-relaxed">
+          <p className="text-xs text-[#0B2545] dark:text-[#F1F5F9] leading-relaxed">
             {pickText(
               {
                 fr: 'Un exemple fictif prévoit VTBI = 400 mL à un débit constant de 100 mL/h. Combien d’heures dure la perfusion (t = V / D) ?',
@@ -253,20 +257,20 @@ export const InfusionSimulator: React.FC<InfusionSimulatorProps> = ({ lang }) =>
                 setExerciseChecked(false);
               }}
               placeholder={pickText({ fr: 'Réponse en heures…', ar: 'الإجابة بالساعات…', en: 'Hours…' }, lang)}
-              className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-mono tabular-nums"
+              className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#29415E] bg-white dark:bg-[#081220] text-[#0B2545] dark:text-[#F1F5F9] placeholder:text-slate-400 dark:placeholder:text-[#64748B] text-sm font-mono tabular-nums"
             />
             <button
               type="button"
               onClick={() => setExerciseChecked(true)}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0D9488] text-white hover:bg-[#0F766E] cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0D9488] text-white hover:bg-[#0F766E] dark:hover:bg-[#14B8A6] transition cursor-pointer"
             >
               {pickText({ fr: 'Vérifier', ar: 'تحقق', en: 'Check' }, lang)}
             </button>
           </div>
           {exerciseChecked && (
             <div className="flex items-start gap-2 text-xs">
-              <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${exerciseOk ? 'text-emerald-600' : 'text-rose-600'}`} />
-              <span className={exerciseOk ? 'text-emerald-900' : 'text-rose-800'}>
+              <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${exerciseOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} />
+              <span className={exerciseOk ? 'text-emerald-900 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'}>
                 {exerciseOk
                   ? pickText({ fr: 'Exact ! 400 mL ÷ 100 mL/h = 4 heures.', ar: 'صحيح! 400 ÷ 100 = 4 ساعات.', en: 'Correct! 400 mL ÷ 100 mL/h = 4 hours.' }, lang)
                   : pickText({ fr: 'Essayez encore : divisez le volume (400 mL) par le débit (100 mL/h).', ar: 'حاول مرة أخرى: اقسم الحجم (400) على معدل التدفق (100).', en: 'Try again: divide volume (400 mL) by flow rate (100 mL/h).' }, lang)}

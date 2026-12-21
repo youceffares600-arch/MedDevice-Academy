@@ -1,7 +1,22 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import type {
+  AcademicLevel,
   ChallengeId,
   DifficultyLevel,
+  ExamAttemptResult,
+  FaultAttemptResult,
+  IssuedCertificate,
+  Lab3DDeviceId,
+  PublicExamQuestion,
+  PublicFaultScenario,
   PublicQuizQuestion,
   QuizAttemptResult,
   QuizSubmissionAnswer,
@@ -10,16 +25,28 @@ import type {
   StudentProgressState,
 } from '../types/academy.ts';
 
+const AUTHORIZED_ADMIN_EMAIL = 'youceffares600@gmail.com';
+const CSRF_HEADER_NAME = 'X-Requested-With';
+const CSRF_HEADER_VALUE = 'MedDeviceAcademy';
+
 interface AuthContextValue {
   student: StudentProfile | null;
   progress: StudentProgressState;
   token: string | null;
   isAuthenticated: boolean;
+  isAdmin: boolean;
+  sessionLoading: boolean;
+  authHeaders: (activeToken?: string | null) => HeadersInit;
   login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   register: (payload: {
     fullName: string;
     email: string;
     password: string;
+    institution?: string;
+    academicLevel?: AcademicLevel;
+  }) => Promise<{ ok: boolean; error?: string }>;
+  updateProfile: (payload: {
+    academicLevel?: AcademicLevel;
     institution?: string;
   }) => Promise<{ ok: boolean; error?: string }>;
   logout: () => Promise<void>;
@@ -28,6 +55,8 @@ interface AuthContextValue {
   toggleComplete: (deviceId: string, completed?: boolean) => Promise<void>;
   toggleFlashcardMastered: (cardId: string) => Promise<void>;
   toggleSimulatorCompleted: (simulatorId: SimulatorId, completed?: boolean) => Promise<void>;
+  recordExplored3D: (deviceId: Lab3DDeviceId) => Promise<void>;
+  toggleLibraryFavorite: (docId: string) => Promise<void>;
   recordChallengeResult: (challengeId: ChallengeId, pointsEarned: number, maxPoints: number) => Promise<void>;
   fetchQuizQuestions: (
     deviceId: string,
@@ -41,6 +70,17 @@ interface AuthContextValue {
       difficultyFilter: 'all' | DifficultyLevel;
     },
   ) => Promise<QuizAttemptResult>;
+  fetchFaultScenarios: () => Promise<PublicFaultScenario[]>;
+  submitFaultScenario: (
+    scenarioId: string,
+    payload: { selectedIndex: number; optionOrder: number[] },
+  ) => Promise<FaultAttemptResult>;
+  fetchExamQuestions: (level: AcademicLevel) => Promise<PublicExamQuestion[]>;
+  submitExam: (
+    level: AcademicLevel,
+    payload: { answers: QuizSubmissionAnswer[]; durationSeconds: number },
+  ) => Promise<ExamAttemptResult>;
+  issueCertificate: (deviceId: string) => Promise<{ ok: boolean; certificate?: IssuedCertificate; error?: string }>;
 }
 
 const EMPTY_PROGRESS: StudentProgressState = {
@@ -51,19 +91,30 @@ const EMPTY_PROGRESS: StudentProgressState = {
   simulatorCompleted: [],
   challengeResults: [],
   attempts: [],
+  faultAttempts: [],
+  examAttempts: [],
+  explored3DDevices: [],
+  libraryFavorites: [],
+  issuedCertificates: [],
+  achievements: [],
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  // Strictly held in React memory (never persisted to localStorage)
+  // Strictly held in React memory (never persisted to localStorage/sessionStorage);
+  // cross-refresh persistence is handled by the server-issued HttpOnly session cookie.
   const [token, setToken] = useState<string | null>(null);
   const [student, setStudent] = useState<StudentProfile | null>(null);
   const [progress, setProgress] = useState<StudentProgressState>(EMPTY_PROGRESS);
+  const [sessionLoading, setSessionLoading] = useState(true);
 
   const authHeaders = useCallback(
     (activeToken?: string | null): HeadersInit => {
-      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
+      };
       const t = activeToken ?? token;
       if (t) {
         headers.Authorization = `Bearer ${t}`;
@@ -73,11 +124,55 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [token],
   );
 
+  // Restore verified session from HttpOnly cookie on initial load / page refresh
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/auth/me', {
+      credentials: 'include',
+      headers: { [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE },
+    })
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as {
+          student?: StudentProfile;
+          progress?: StudentProgressState;
+        };
+      })
+      .then((data) => {
+        if (cancelled || !data?.student) return;
+        setStudent(data.student);
+        setProgress({
+          ...EMPTY_PROGRESS,
+          ...(data.progress ?? {}),
+        });
+      })
+      .catch(() => {
+        // Ignore offline/network failures during session check
+      })
+      .finally(() => {
+        if (!cancelled) setSessionLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const isAuthenticated = Boolean(student);
+  const isAdmin = Boolean(
+    student &&
+      student.role === 'admin' &&
+      student.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL,
+  );
+
   const login = useCallback(async (email: string, password: string) => {
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
+        },
         body: JSON.stringify({ email, password }),
       });
       const data = (await res.json()) as {
@@ -86,10 +181,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         progress?: StudentProgressState;
         error?: string;
       };
-      if (!res.ok || !data.token || !data.student) {
+      if (!res.ok || !data.student) {
         return { ok: false, error: data.error || 'Unable to sign in.' };
       }
-      setToken(data.token);
+      setToken(data.token ?? null);
       setStudent(data.student);
       setProgress({
         ...EMPTY_PROGRESS,
@@ -107,11 +202,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email: string;
       password: string;
       institution?: string;
+      academicLevel?: AcademicLevel;
     }) => {
       try {
         const res = await fetch('/api/auth/register', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
+          },
           body: JSON.stringify(payload),
         });
         const data = (await res.json()) as {
@@ -120,10 +220,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           progress?: StudentProgressState;
           error?: string;
         };
-        if (!res.ok || !data.token || !data.student) {
+        if (!res.ok || !data.student) {
           return { ok: false, error: data.error || 'Unable to create account.' };
         }
-        setToken(data.token);
+        setToken(data.token ?? null);
         setStudent(data.student);
         setProgress({
           ...EMPTY_PROGRESS,
@@ -137,11 +237,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const updateProfile = useCallback(
+    async (payload: { academicLevel?: AcademicLevel; institution?: string }) => {
+      if (!isAuthenticated) return { ok: false, error: 'Authentication required.' };
+      try {
+        const res = await fetch('/api/student/profile', {
+          method: 'PATCH',
+          credentials: 'include',
+          headers: authHeaders(token),
+          body: JSON.stringify(payload),
+        });
+        const data = (await res.json()) as { student?: StudentProfile; error?: string };
+        if (!res.ok || !data.student) {
+          return { ok: false, error: data.error || 'Unable to update profile.' };
+        }
+        setStudent(data.student);
+        return { ok: true };
+      } catch {
+        return { ok: false, error: 'Network error updating profile.' };
+      }
+    },
+    [authHeaders, isAuthenticated, token],
+  );
+
   const logout = useCallback(async () => {
     try {
-      if (token) {
-        await fetch('/api/auth/logout', { method: 'POST', headers: authHeaders(token) });
-      }
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include',
+        headers: authHeaders(token),
+      });
+    } catch {
+      // Always clear local UI state even if network request fails
     } finally {
       setToken(null);
       setStudent(null);
@@ -160,9 +287,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             : [...prev.favorites, deviceId],
         };
       });
-      if (!token) return;
+      if (!isAuthenticated) return;
       const res = await fetch('/api/student/favorite', {
         method: 'POST',
+        credentials: 'include',
         headers: authHeaders(token),
         body: JSON.stringify({ deviceId }),
       });
@@ -171,7 +299,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setProgress((prev) => ({ ...prev, favorites: data.favorites }));
       }
     },
-    [authHeaders, token],
+    [authHeaders, isAuthenticated, token],
   );
 
   const recordRecent = useCallback(
@@ -183,14 +311,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ...prev.recentlyViewed.filter((id) => id !== deviceId),
         ].slice(0, 6),
       }));
-      if (!token) return;
+      if (!isAuthenticated) return;
       await fetch('/api/student/recent', {
         method: 'POST',
+        credentials: 'include',
         headers: authHeaders(token),
         body: JSON.stringify({ deviceId }),
       });
     },
-    [authHeaders, token],
+    [authHeaders, isAuthenticated, token],
   );
 
   const toggleComplete = useCallback(
@@ -202,18 +331,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ? Array.from(new Set([...prev.completedLessons, deviceId]))
           : prev.completedLessons.filter((id) => id !== deviceId),
       }));
-      if (!token) return;
+      if (!isAuthenticated) return;
       const res = await fetch('/api/student/complete', {
         method: 'POST',
+        credentials: 'include',
         headers: authHeaders(token),
         body: JSON.stringify({ deviceId, completed: nextVal }),
       });
       if (res.ok) {
-        const data = (await res.json()) as { completedLessons: string[] };
-        setProgress((prev) => ({ ...prev, completedLessons: data.completedLessons }));
+        const data = (await res.json()) as { completedLessons: string[]; achievements?: string[] };
+        setProgress((prev) => ({
+          ...prev,
+          completedLessons: data.completedLessons,
+          achievements: data.achievements ?? prev.achievements,
+        }));
       }
     },
-    [authHeaders, progress.completedLessons, token],
+    [authHeaders, isAuthenticated, progress.completedLessons, token],
   );
 
   const toggleFlashcardMastered = useCallback(
@@ -227,9 +361,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             : [...prev.flashcardMastered, cardId],
         };
       });
-      if (!token) return;
+      if (!isAuthenticated) return;
       const res = await fetch('/api/student/flashcard', {
         method: 'POST',
+        credentials: 'include',
         headers: authHeaders(token),
         body: JSON.stringify({ cardId }),
       });
@@ -238,7 +373,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setProgress((prev) => ({ ...prev, flashcardMastered: data.flashcardMastered }));
       }
     },
-    [authHeaders, token],
+    [authHeaders, isAuthenticated, token],
   );
 
   const toggleSimulatorCompleted = useCallback(
@@ -250,18 +385,79 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ? Array.from(new Set([...prev.simulatorCompleted, simulatorId]))
           : prev.simulatorCompleted.filter((id) => id !== simulatorId),
       }));
-      if (!token) return;
+      if (!isAuthenticated) return;
       const res = await fetch('/api/student/simulator', {
         method: 'POST',
+        credentials: 'include',
         headers: authHeaders(token),
         body: JSON.stringify({ simulatorId, completed: nextVal }),
       });
       if (res.ok) {
-        const data = (await res.json()) as { simulatorCompleted: SimulatorId[] };
-        setProgress((prev) => ({ ...prev, simulatorCompleted: data.simulatorCompleted }));
+        const data = (await res.json()) as {
+          simulatorCompleted: SimulatorId[];
+          achievements?: string[];
+        };
+        setProgress((prev) => ({
+          ...prev,
+          simulatorCompleted: data.simulatorCompleted,
+          achievements: data.achievements ?? prev.achievements,
+        }));
       }
     },
-    [authHeaders, progress.simulatorCompleted, token],
+    [authHeaders, isAuthenticated, progress.simulatorCompleted, token],
+  );
+
+  const recordExplored3D = useCallback(
+    async (deviceId: Lab3DDeviceId) => {
+      setProgress((prev) => ({
+        ...prev,
+        explored3DDevices: Array.from(new Set([...(prev.explored3DDevices ?? []), deviceId])),
+      }));
+      if (!isAuthenticated) return;
+      const res = await fetch('/api/student/lab3d', {
+        method: 'POST',
+        credentials: 'include',
+        headers: authHeaders(token),
+        body: JSON.stringify({ deviceId }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          explored3DDevices: Lab3DDeviceId[];
+          achievements?: string[];
+        };
+        setProgress((prev) => ({
+          ...prev,
+          explored3DDevices: data.explored3DDevices,
+          achievements: data.achievements ?? prev.achievements,
+        }));
+      }
+    },
+    [authHeaders, isAuthenticated, token],
+  );
+
+  const toggleLibraryFavorite = useCallback(
+    async (docId: string) => {
+      setProgress((prev) => {
+        const cur = prev.libraryFavorites ?? [];
+        const exists = cur.includes(docId);
+        return {
+          ...prev,
+          libraryFavorites: exists ? cur.filter((id) => id !== docId) : [...cur, docId],
+        };
+      });
+      if (!isAuthenticated) return;
+      const res = await fetch('/api/student/library-favorite', {
+        method: 'POST',
+        credentials: 'include',
+        headers: authHeaders(token),
+        body: JSON.stringify({ docId }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { libraryFavorites: string[] };
+        setProgress((prev) => ({ ...prev, libraryFavorites: data.libraryFavorites }));
+      }
+    },
+    [authHeaders, isAuthenticated, token],
   );
 
   const recordChallengeResult = useCallback(
@@ -284,18 +480,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         return { ...prev, challengeResults: nextList };
       });
-      if (!token) return;
+      if (!isAuthenticated) return;
       const res = await fetch('/api/student/challenge', {
         method: 'POST',
+        credentials: 'include',
         headers: authHeaders(token),
         body: JSON.stringify({ challengeId, pointsEarned: entry.pointsEarned }),
       });
       if (res.ok) {
-        const data = (await res.json()) as { challengeResults: StudentProgressState['challengeResults'] };
-        setProgress((prev) => ({ ...prev, challengeResults: data.challengeResults }));
+        const data = (await res.json()) as {
+          challengeResults: StudentProgressState['challengeResults'];
+          achievements?: string[];
+        };
+        setProgress((prev) => ({
+          ...prev,
+          challengeResults: data.challengeResults,
+          achievements: data.achievements ?? prev.achievements,
+        }));
       }
     },
-    [authHeaders, token],
+    [authHeaders, isAuthenticated, token],
   );
 
   const fetchQuizQuestions = useCallback(
@@ -309,9 +513,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         count: String(opts.count),
       });
       const res = await fetch(`/api/quizzes/${encodeURIComponent(deviceId)}?${params.toString()}`);
-      if (!res.ok) {
-        throw new Error('Failed to load quiz questions.');
-      }
+      if (!res.ok) throw new Error('Failed to load quiz questions.');
       const data = (await res.json()) as { questions: PublicQuizQuestion[] };
       return data.questions;
     },
@@ -329,6 +531,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ) => {
       const res = await fetch(`/api/quizzes/${encodeURIComponent(deviceId)}/submit`, {
         method: 'POST',
+        credentials: 'include',
         headers: authHeaders(token),
         body: JSON.stringify(payload),
       });
@@ -336,7 +539,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const err = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(err.error || 'Failed to grade quiz.');
       }
-      const data = (await res.json()) as { attempt: QuizAttemptResult };
+      const data = (await res.json()) as { attempt: QuizAttemptResult; achievements?: string[] };
       if (data.attempt.saved) {
         setProgress((prev) => ({
           ...prev,
@@ -345,6 +548,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             data.attempt.passed && !prev.completedLessons.includes(deviceId)
               ? [...prev.completedLessons, deviceId]
               : prev.completedLessons,
+          achievements: data.achievements ?? prev.achievements,
         }));
       }
       return data.attempt;
@@ -352,39 +556,160 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [authHeaders, token],
   );
 
+  const fetchFaultScenarios = useCallback(async () => {
+    const res = await fetch('/api/faults');
+    if (!res.ok) throw new Error('Failed to load fault scenarios.');
+    const data = (await res.json()) as { scenarios: PublicFaultScenario[] };
+    return data.scenarios;
+  }, []);
+
+  const submitFaultScenario = useCallback(
+    async (scenarioId: string, payload: { selectedIndex: number; optionOrder: number[] }) => {
+      const res = await fetch(`/api/faults/${encodeURIComponent(scenarioId)}/submit`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: authHeaders(token),
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(err.error || 'Failed to evaluate scenario.');
+      }
+      const data = (await res.json()) as { attempt: FaultAttemptResult; achievements?: string[] };
+      if (data.attempt.saved) {
+        setProgress((prev) => ({
+          ...prev,
+          faultAttempts: [data.attempt, ...(prev.faultAttempts ?? [])].slice(0, 60),
+          achievements: data.achievements ?? prev.achievements,
+        }));
+      }
+      return data.attempt;
+    },
+    [authHeaders, token],
+  );
+
+  const fetchExamQuestions = useCallback(async (level: AcademicLevel) => {
+    const res = await fetch(`/api/exams/${encodeURIComponent(level)}`);
+    if (!res.ok) throw new Error('Failed to load exam questions.');
+    const data = (await res.json()) as { questions: PublicExamQuestion[] };
+    return data.questions;
+  }, []);
+
+  const submitExam = useCallback(
+    async (
+      level: AcademicLevel,
+      payload: { answers: QuizSubmissionAnswer[]; durationSeconds: number },
+    ) => {
+      const res = await fetch(`/api/exams/${encodeURIComponent(level)}/submit`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: authHeaders(token),
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(err.error || 'Failed to grade exam.');
+      }
+      const data = (await res.json()) as { attempt: ExamAttemptResult; achievements?: string[] };
+      if (data.attempt.saved) {
+        setProgress((prev) => ({
+          ...prev,
+          examAttempts: [data.attempt, ...(prev.examAttempts ?? [])].slice(0, 40),
+          achievements: data.achievements ?? prev.achievements,
+        }));
+      }
+      return data.attempt;
+    },
+    [authHeaders, token],
+  );
+
+  const issueCertificate = useCallback(
+    async (deviceId: string) => {
+      if (!isAuthenticated) {
+        return { ok: false, error: 'Sign in required to issue a server-verified certificate.' };
+      }
+      try {
+        const res = await fetch('/api/certificates/issue', {
+          method: 'POST',
+          credentials: 'include',
+          headers: authHeaders(token),
+          body: JSON.stringify({ deviceId }),
+        });
+        const data = (await res.json()) as { certificate?: IssuedCertificate; error?: string };
+        if (!res.ok || !data.certificate) {
+          return { ok: false, error: data.error || 'Certificate conditions not yet met.' };
+        }
+        setProgress((prev) => ({
+          ...prev,
+          issuedCertificates: [
+            data.certificate!,
+            ...(prev.issuedCertificates ?? []).filter((c) => c.deviceId !== deviceId),
+          ],
+        }));
+        return { ok: true, certificate: data.certificate };
+      } catch {
+        return { ok: false, error: 'Network error issuing certificate.' };
+      }
+    },
+    [authHeaders, isAuthenticated, token],
+  );
+
   const value = useMemo<AuthContextValue>(
     () => ({
       student,
       progress,
       token,
-      isAuthenticated: Boolean(student && token),
+      isAuthenticated,
+      isAdmin,
+      sessionLoading,
+      authHeaders,
       login,
       register,
+      updateProfile,
       logout,
       toggleFavorite,
       recordRecent,
       toggleComplete,
       toggleFlashcardMastered,
       toggleSimulatorCompleted,
+      recordExplored3D,
+      toggleLibraryFavorite,
       recordChallengeResult,
       fetchQuizQuestions,
       submitQuiz,
+      fetchFaultScenarios,
+      submitFaultScenario,
+      fetchExamQuestions,
+      submitExam,
+      issueCertificate,
     }),
     [
       student,
       progress,
       token,
+      isAuthenticated,
+      isAdmin,
+      sessionLoading,
+      authHeaders,
       login,
       register,
+      updateProfile,
       logout,
       toggleFavorite,
       recordRecent,
       toggleComplete,
       toggleFlashcardMastered,
       toggleSimulatorCompleted,
+      recordExplored3D,
+      toggleLibraryFavorite,
       recordChallengeResult,
       fetchQuizQuestions,
       submitQuiz,
+      fetchFaultScenarios,
+      submitFaultScenario,
+      fetchExamQuestions,
+      submitExam,
+      issueCertificate,
     ],
   );
 

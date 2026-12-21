@@ -223,7 +223,7 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
   return (
     <div className="space-y-6">
       {/* Live waveform monitor */}
-      <div className="rounded-xl overflow-hidden border border-[#1E3A5F] bg-[#061829] shadow-lg">
+      <div className="rounded-xl overflow-hidden border border-[#1E3A5F] dark:border-[#29415E] bg-[#061829] shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#0A2239] border-b border-white/10 text-xs text-slate-300">
           <div className="flex items-center gap-2 font-mono">
             <Activity className="w-4 h-4 text-[#2DD4BF]" />
@@ -253,9 +253,9 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
 
       {/* Controls + Wave explanation */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 space-y-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545]">
-            <SlidersHorizontal className="w-4 h-4 text-[#0D9488]" />
+        <div className="lg:col-span-7 bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-5 space-y-5">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
+            <SlidersHorizontal className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
             <span>{pickText({ fr: 'Paramètres de simulation ECG', ar: 'إعدادات محاكاة تخطيط القلب', en: 'ECG simulation controls' }, lang)}</span>
           </div>
 
@@ -271,8 +271,8 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
                 onClick={() => applyPreset(item.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                   preset === item.id
-                    ? 'bg-[#0A5C8A] text-white border-[#0A5C8A]'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    ? 'bg-[#0A5C8A] dark:bg-[#0C72A8] text-white border-[#0A5C8A] dark:border-[#0C72A8]'
+                    : 'bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
                 }`}
               >
                 {pickText(item.label, lang)}
@@ -281,9 +281,9 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
           </div>
 
           <div>
-            <div className="flex justify-between text-xs text-slate-600 mb-1.5">
+            <div className="flex justify-between text-xs text-slate-600 dark:text-[#94A3B8] mb-1.5">
               <span>{pickText({ fr: 'Fréquence cardiaque', ar: 'معدل ضربات القلب', en: 'Heart rate' }, lang)}</span>
-              <span className="font-mono font-semibold text-[#0B2545] tabular-nums">{heartRate} bpm</span>
+              <span className="font-mono font-semibold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums">{heartRate} bpm</span>
             </div>
             <input
               type="range"
@@ -297,7 +297,7 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
               }}
               className="w-full accent-[#0D9488] cursor-pointer"
             />
-            <div className="flex justify-between text-[11px] text-slate-400 tabular-nums mt-0.5">
+            <div className="flex justify-between text-[11px] text-slate-400 dark:text-[#64748B] tabular-nums mt-0.5">
               <span>35 bpm</span>
               <span>100 bpm</span>
               <span>160 bpm</span>
@@ -306,7 +306,7 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <span className="block text-xs text-slate-600 mb-1.5">
+              <span className="block text-xs text-slate-600 dark:text-[#94A3B8] mb-1.5">
                 {pickText({ fr: 'Vitesse de balayage', ar: 'سرعة المسح', en: 'Sweep speed' }, lang)}
               </span>
               <div className="flex gap-1.5">
@@ -315,10 +315,10 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
                     key={s}
                     type="button"
                     onClick={() => setSweepSpeed(s)}
-                    className={`flex-1 py-1.5 rounded text-xs font-mono border cursor-pointer ${
+                    className={`flex-1 py-1.5 rounded text-xs font-mono border cursor-pointer transition ${
                       sweepSpeed === s
-                        ? 'bg-[#0D9488] text-white border-[#0D9488]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-[#0D9488] dark:bg-[#14B8A6] text-white border-[#0D9488] dark:border-[#14B8A6]'
+                        : 'bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
                     }`}
                   >
                     {s}
@@ -327,7 +327,7 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
               </div>
             </div>
             <div>
-              <span className="block text-xs text-slate-600 mb-1.5">
+              <span className="block text-xs text-slate-600 dark:text-[#94A3B8] mb-1.5">
                 {pickText({ fr: 'Gain vertical (mm/mV)', ar: 'التكبير العمودي', en: 'Vertical gain (mm/mV)' }, lang)}
               </span>
               <div className="flex gap-1.5">
@@ -336,10 +336,10 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
                     key={g}
                     type="button"
                     onClick={() => setGain(g)}
-                    className={`flex-1 py-1.5 rounded text-xs font-mono border cursor-pointer ${
+                    className={`flex-1 py-1.5 rounded text-xs font-mono border cursor-pointer transition ${
                       gain === g
-                        ? 'bg-[#0D9488] text-white border-[#0D9488]'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-[#0D9488] dark:bg-[#14B8A6] text-white border-[#0D9488] dark:border-[#14B8A6]'
+                        : 'bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
                     }`}
                   >
                     {g}
@@ -349,27 +349,27 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-2 border-t border-slate-100 text-xs">
-            <div className="bg-[#F6F9FC] rounded-lg p-2.5">
-              <div className="text-slate-500">{pickText({ fr: 'Intervalle R–R', ar: 'المسافة R–R', en: 'R–R interval' }, lang)}</div>
-              <div className="font-mono font-bold text-[#0B2545] tabular-nums text-sm">{rrMs} ms</div>
+          <div className="grid grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-[#1E334D] text-xs">
+            <div className="bg-[#F6F9FC] dark:bg-[#14263D] rounded-lg p-2.5">
+              <div className="text-slate-500 dark:text-[#94A3B8]">{pickText({ fr: 'Intervalle R–R', ar: 'المسافة R–R', en: 'R–R interval' }, lang)}</div>
+              <div className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums text-sm">{rrMs} ms</div>
             </div>
-            <div className="bg-[#F6F9FC] rounded-lg p-2.5">
-              <div className="text-slate-500">{pickText({ fr: 'QT estimé', ar: 'زمن QT التقريبي', en: 'Est. QT' }, lang)}</div>
-              <div className="font-mono font-bold text-[#0B2545] tabular-nums text-sm">{qtEstMs} ms</div>
+            <div className="bg-[#F6F9FC] dark:bg-[#14263D] rounded-lg p-2.5">
+              <div className="text-slate-500 dark:text-[#94A3B8]">{pickText({ fr: 'QT estimé', ar: 'زمن QT التقريبي', en: 'Est. QT' }, lang)}</div>
+              <div className="font-mono font-bold text-[#0B2545] dark:text-[#F1F5F9] tabular-nums text-sm">{qtEstMs} ms</div>
             </div>
-            <div className="bg-[#F6F9FC] rounded-lg p-2.5">
-              <div className="text-slate-500">{pickText({ fr: 'État éducatif', ar: 'الوصف', en: 'Status' }, lang)}</div>
-              <div className="font-semibold text-[#0A5C8A] leading-tight">{pickText(rhythmStatus, lang)}</div>
+            <div className="bg-[#F6F9FC] dark:bg-[#14263D] rounded-lg p-2.5">
+              <div className="text-slate-500 dark:text-[#94A3B8]">{pickText({ fr: 'État éducatif', ar: 'الوصف', en: 'Status' }, lang)}</div>
+              <div className="font-semibold text-[#0A5C8A] dark:text-[#38BDF8] leading-tight">{pickText(rhythmStatus, lang)}</div>
             </div>
           </div>
         </div>
 
         {/* Interactive Wave Breakdown */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 bg-white dark:bg-[#0F1E31] rounded-xl border border-slate-200 dark:border-[#1E334D] p-5 flex flex-col justify-between gap-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545]">
-              <Info className="w-4 h-4 text-[#0D9488]" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#0B2545] dark:text-[#F1F5F9]">
+              <Info className="w-4 h-4 text-[#0D9488] dark:text-[#2DD4BF]" />
               <span>{pickText({ fr: 'Anatomie d’une onde ECG', ar: 'تحليل موجات ECG', en: 'ECG waveform anatomy' }, lang)}</span>
             </div>
 
@@ -399,8 +399,8 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
                   onClick={() => setWaveFocus(wKey)}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                     waveFocus === wKey
-                      ? 'bg-[#0B2545] text-white border-[#0B2545]'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-[#0B2545] dark:bg-[#0C72A8] text-white border-[#0B2545] dark:border-[#0C72A8]'
+                      : 'bg-slate-50 dark:bg-[#14263D] text-slate-700 dark:text-[#CBD5E1] border-slate-200 dark:border-[#29415E] hover:bg-slate-100 dark:hover:bg-[#1B314C]'
                   }`}
                 >
                   {wKey.toUpperCase()}
@@ -408,16 +408,16 @@ export const EcgSimulator: React.FC<EcgSimulatorProps> = ({ lang }) => {
               ))}
             </div>
 
-            <div className="rounded-lg bg-[#F6F9FC] border border-slate-200/80 p-3.5 text-xs space-y-1.5">
+            <div className="rounded-lg bg-[#F6F9FC] dark:bg-[#14263D] border border-slate-200/80 dark:border-[#29415E] p-3.5 text-xs space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-[#0B2545]">{pickText(activeWave.title, lang)}</span>
-                <span className="font-mono text-[#0D9488]">{activeWave.dur}</span>
+                <span className="font-semibold text-[#0B2545] dark:text-[#F1F5F9]">{pickText(activeWave.title, lang)}</span>
+                <span className="font-mono text-[#0D9488] dark:text-[#2DD4BF]">{activeWave.dur}</span>
               </div>
-              <p className="text-slate-600 leading-relaxed">{pickText(activeWave.body, lang)}</p>
+              <p className="text-slate-600 dark:text-[#CBD5E1] leading-relaxed">{pickText(activeWave.body, lang)}</p>
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-500 leading-relaxed border-t border-slate-100 pt-3">
+          <p className="text-[11px] text-slate-500 dark:text-[#94A3B8] leading-relaxed border-t border-slate-100 dark:border-[#1E334D] pt-3">
             {pickText(
               {
                 fr: 'Effet des paramètres : augmenter la fréquence raccourcit l’intervalle R–R ; augmenter la vitesse (50 mm/s) étire le tracé horizontalement ; augmenter le gain (20 mm/mV) amplifie verticalement les faibles ondes.',
