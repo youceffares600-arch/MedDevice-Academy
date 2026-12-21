@@ -1,0 +1,6 @@
+{
+  "name": "MedDevice Academy",
+  "description": "Plateforme éducative bilingue (français et arabe) dédiée au génie biomédical : 14 dispositifs médicaux, schémas interactifs, quiz corrigés automatiquement, suivi des notes sur 20 et certificats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
