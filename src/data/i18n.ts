@@ -28,14 +28,14 @@ export const UI_TEXT = {
       en: 'Biomedical engineering education · French, Arabic & English',
     },
     title: {
-      fr: 'Maîtrisez les dispositifs médicaux de la théorie à la simulation',
-      ar: 'أتقن الأجهزة الطبية من النظرية إلى المحاكاة التفاعلية',
-      en: 'Master medical devices from physics to interactive simulation',
+      fr: "Apprenez, explorez et maîtrisez l'ingénierie biomédicale",
+      ar: 'تعلّم، استكشف وأتقن الهندسة الطبية الحيوية',
+      en: 'Learn, explore, and master biomedical engineering',
     },
     subtitle: {
-      fr: '14 modules complets, un laboratoire virtuel avec 5 simulateurs interactifs, des défis pratiques de génie biomédical et des quiz corrigés automatiquement sur 20.',
-      ar: '14 وحدة تعليمية متكاملة، مختبر افتراضي يضم 5 محاكيات تفاعلية، تحديات عملية في الهندسة الطبية واختبارات مصححة آلياً من 20.',
-      en: '14 complete modules, a virtual lab with 5 interactive simulators, practical biomedical engineering challenges, and auto-graded quizzes out of 20.',
+      fr: 'Une plateforme universitaire complète de la L1 au M2 : cours illustrés, laboratoire 3D, simulateurs de pannes, examens corrigés, bibliothèque technique et certificats vérifiables.',
+      ar: 'منصة جامعية متكاملة من السنة الأولى ليسانس إلى الماستر 2: دروس مصورة، مختبر ثلاثي الأبعاد، محاكي أعطال، امتحانات مصححة، مكتبة تقنية وشهادات موثقة.',
+      en: 'A complete university platform from L1 to M2: visual courses, a 3D lab, fault simulators, graded exams, a technical library, and verifiable certificates.',
     },
     primaryCta: {
       fr: 'Explorer les 14 modules',
