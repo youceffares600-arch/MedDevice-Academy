@@ -710,43 +710,90 @@ function toStudentProfileFromSources(user: User, row: ProfileRow | null): Studen
   };
 }
 
+async function fetchProfileRowDetailed(
+  client: SupabaseClient,
+  userId: string,
+): Promise<{ row: ProfileRow | null; errorCode: string | null; errorMessage: string | null }> {
+  const tryClient = async (
+    target: SupabaseClient,
+  ): Promise<{ row: ProfileRow | null; errorCode: string | null; errorMessage: string | null }> => {
+    const fullRes = await target
+      .from('profiles')
+      .select('id, email, full_name, institution, role, academic_level, created_at')
+      .eq('id', userId)
+      .maybeSingle();
+
+    if (!fullRes.error) {
+      return {
+        row: (fullRes.data as ProfileRow | null) ?? null,
+        errorCode: null,
+        errorMessage: null,
+      };
+    }
+
+    if (isMissingColumnError(fullRes.error, 'email')) {
+      const legacyRes = await target
+        .from('profiles')
+        .select('id, full_name, institution, role, academic_level, created_at')
+        .eq('id', userId)
+        .maybeSingle();
+      if (!legacyRes.error) {
+        return {
+          row: (legacyRes.data as ProfileRow | null) ?? null,
+          errorCode: null,
+          errorMessage: null,
+        };
+      }
+    }
+
+    if (fullRes.error.code === '42703' || fullRes.error.code === 'PGRST204') {
+      const minimalRes = await target
+        .from('profiles')
+        .select('id, role')
+        .eq('id', userId)
+        .maybeSingle();
+      if (!minimalRes.error) {
+        return {
+          row: (minimalRes.data as ProfileRow | null) ?? null,
+          errorCode: null,
+          errorMessage: null,
+        };
+      }
+    }
+
+    return {
+      row: null,
+      errorCode: fullRes.error.code || null,
+      errorMessage: fullRes.error.message || null,
+    };
+  };
+
+  const primary = await tryClient(client);
+  if (primary.row) {
+    return primary;
+  }
+
+  // Fallback to server-only service-role client strictly scoped to the verified auth userId
+  const serviceClient = createSupabaseServiceClient();
+  if (serviceClient) {
+    const fallback = await tryClient(serviceClient);
+    if (fallback.row) {
+      return fallback;
+    }
+    if (fallback.errorCode || fallback.errorMessage) {
+      return fallback;
+    }
+  }
+
+  if (primary.errorMessage && !isMissingTableError({ code: primary.errorCode ?? undefined, message: primary.errorMessage })) {
+    console.error('Supabase fetchProfileRow error:', primary.errorCode || null, primary.errorMessage);
+  }
+  return primary;
+}
+
 async function fetchProfileRow(client: SupabaseClient, userId: string): Promise<ProfileRow | null> {
-  const fullRes = await client
-    .from('profiles')
-    .select('id, email, full_name, institution, role, academic_level, created_at')
-    .eq('id', userId)
-    .maybeSingle();
-
-  if (!fullRes.error) {
-    return (fullRes.data as ProfileRow | null) ?? null;
-  }
-
-  if (isMissingColumnError(fullRes.error, 'email')) {
-    const legacyRes = await client
-      .from('profiles')
-      .select('id, full_name, institution, role, academic_level, created_at')
-      .eq('id', userId)
-      .maybeSingle();
-    if (!legacyRes.error) {
-      return (legacyRes.data as ProfileRow | null) ?? null;
-    }
-  }
-
-  if (fullRes.error.code === '42703' || fullRes.error.code === 'PGRST204') {
-    const minimalRes = await client
-      .from('profiles')
-      .select('id, role')
-      .eq('id', userId)
-      .maybeSingle();
-    if (!minimalRes.error) {
-      return (minimalRes.data as ProfileRow | null) ?? null;
-    }
-  }
-
-  if (!isMissingTableError(fullRes.error)) {
-    console.error('Supabase fetchProfileRow error:', fullRes.error.code || null, fullRes.error.message);
-  }
-  return null;
+  const { row } = await fetchProfileRowDetailed(client, userId);
+  return row;
 }
 
 async function ensureProfileRow(
@@ -2772,10 +2819,33 @@ export function createApiApp(): express.Express {
         return;
       }
       const ctx = await getAuthenticatedContext(req, res);
+      const authorized = isAuthorizedAdminContext(ctx);
+      if (ctx && !authorized && ctx.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL) {
+        const diag = await fetchProfileRowDetailed(ctx.dbClient, ctx.userId);
+        console.warn('Admin status mismatch for authorized email:', {
+          profileFound: Boolean(diag.row),
+          profileRole: diag.row?.role ?? null,
+          errorCode: diag.errorCode,
+          errorMessage: diag.errorMessage,
+          hasServiceKey: Boolean(createSupabaseServiceClient()),
+        });
+        res.json({
+          configured: true,
+          authenticated: true,
+          authorized: false,
+          diag: {
+            profileFound: Boolean(diag.row),
+            profileRole: diag.row?.role ?? null,
+            errorCode: diag.errorCode,
+            hasServiceKey: Boolean(createSupabaseServiceClient()),
+          },
+        });
+        return;
+      }
       res.json({
         configured: true,
         authenticated: Boolean(ctx),
-        authorized: isAuthorizedAdminContext(ctx),
+        authorized,
       });
     }),
   );
