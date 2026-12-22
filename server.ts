@@ -167,7 +167,7 @@ const REFRESH_COOKIE_NAME = 'mda_refresh_token';
 const REFRESH_COOKIE_MAX_AGE_SEC = 60 * 60 * 24 * 30; // 30 days
 const CSRF_HEADER_NAME = 'x-requested-with';
 const CSRF_HEADER_VALUE = 'MedDeviceAcademy';
-const AUTHORIZED_ADMIN_EMAIL = 'youceffares600@gmail.com';
+const AUTHORIZED_ADMIN_EMAIL = 'youceffares500@gmail.com';
 
 const VALID_DEVICE_IDS = new Set([
   'ecg',
