@@ -2850,14 +2850,76 @@ export function createApiApp(): express.Express {
     }),
   );
 
+  const fetchAllProfilesForAdmin = async (
+    primaryClient: SupabaseClient,
+  ): Promise<{ rows: ProfileRow[]; errorCode: string | null; errorMessage: string | null }> => {
+    const attempt = async (
+      target: SupabaseClient,
+    ): Promise<{ rows: ProfileRow[]; errorCode: string | null; errorMessage: string | null }> => {
+      const queries: Array<{ select: string; orderByCreated?: boolean }> = [
+        { select: 'id, email, full_name, institution, role, academic_level, created_at', orderByCreated: true },
+        { select: 'id, full_name, institution, role, academic_level, created_at', orderByCreated: true },
+        { select: 'id, email, full_name, institution, role, academic_level', orderByCreated: false },
+        { select: 'id, full_name, institution, role, academic_level', orderByCreated: false },
+        { select: 'id, email, full_name, role', orderByCreated: false },
+        { select: 'id, full_name, role', orderByCreated: false },
+        { select: 'id, role', orderByCreated: false },
+      ];
+
+      let lastCode: string | null = null;
+      let lastMessage: string | null = null;
+
+      for (const q of queries) {
+        let builder = target.from('profiles').select(q.select);
+        if (q.orderByCreated) {
+          builder = builder.order('created_at', { ascending: false });
+        }
+        const res = await builder;
+        if (!res.error && Array.isArray(res.data)) {
+          return { rows: res.data as unknown as ProfileRow[], errorCode: null, errorMessage: null };
+        }
+        lastCode = res.error?.code || null;
+        lastMessage = res.error?.message || null;
+        // Only continue falling back on missing-column / schema-cache errors
+        if (lastCode !== '42703' && lastCode !== 'PGRST204' && !(lastMessage || '').toLowerCase().includes('column')) {
+          break;
+        }
+      }
+      return { rows: [], errorCode: lastCode, errorMessage: lastMessage };
+    };
+
+    const primary = await attempt(primaryClient);
+    if (!primary.errorMessage && primary.rows.length > 0) {
+      return primary;
+    }
+
+    const serviceClient = createSupabaseServiceClient();
+    if (serviceClient) {
+      const fallback = await attempt(serviceClient);
+      if (!fallback.errorMessage && fallback.rows.length > 0) {
+        return fallback;
+      }
+      if (fallback.errorMessage) {
+        console.error('Admin fetchAllProfiles fallback error:', fallback.errorCode || null, fallback.errorMessage);
+        return fallback;
+      }
+    }
+
+    if (primary.errorMessage) {
+      console.error('Admin fetchAllProfiles error:', primary.errorCode || null, primary.errorMessage);
+    }
+    return primary;
+  };
+
   app.get(
     '/api/admin/overview',
     requireAdmin,
     asyncHandler(async (req, res) => {
       const adminClient = getAdminDbClient(req.auth!);
-      const [profilesRes, answersRes, examsRes, faultsRes, challengesRes, certsRes] =
+      const serviceClient = createSupabaseServiceClient();
+      const [profilesResult, answersRes, examsRes, faultsRes, challengesRes, certsRes] =
         await Promise.all([
-          adminClient.from('profiles').select('id, academic_level'),
+          fetchAllProfilesForAdmin(adminClient),
           adminClient.from('student_answers').select('score_out_of_20'),
           adminClient.from('examination_attempts').select('id'),
           adminClient.from('device_simulations').select('id'),
@@ -2865,7 +2927,22 @@ export function createApiApp(): express.Express {
           adminClient.from('certificates').select('reference'),
         ]);
 
-      const profiles = !profilesRes.error && Array.isArray(profilesRes.data) ? profilesRes.data : [];
+      const mergedLevels = new Map<string, AcademicLevel>();
+      for (const p of profilesResult.rows) {
+        if (p?.id) mergedLevels.set(p.id, normalizeAcademicLevel(p.academic_level));
+      }
+      if (serviceClient) {
+        const listRes = await serviceClient.auth.admin.listUsers({ page: 1, perPage: 1000 });
+        if (!listRes.error && Array.isArray(listRes.data?.users)) {
+          for (const u of listRes.data.users) {
+            if (u.id && !mergedLevels.has(u.id)) {
+              const meta = (u.user_metadata ?? {}) as Record<string, unknown>;
+              mergedLevels.set(u.id, normalizeAcademicLevel(meta.academic_level));
+            }
+          }
+        }
+      }
+
       const answers = !answersRes.error && Array.isArray(answersRes.data) ? answersRes.data : [];
       const avgScore =
         answers.length > 0
@@ -2876,8 +2953,7 @@ export function createApiApp(): express.Express {
           : 0;
 
       const levelStats: Record<AcademicLevel, number> = { L1: 0, L2: 0, L3: 0, M1: 0, M2: 0 };
-      for (const p of profiles as Array<{ academic_level?: string | null }>) {
-        const lvl = normalizeAcademicLevel(p.academic_level);
+      for (const lvl of mergedLevels.values()) {
         levelStats[lvl] += 1;
       }
 
@@ -2890,7 +2966,7 @@ export function createApiApp(): express.Express {
 
       res.json({
         stats: {
-          studentCount: profiles.length,
+          studentCount: mergedLevels.size,
           totalQuizAttempts: answers.length,
           averageQuizScore: avgScore,
           totalExamAttempts: !examsRes.error && Array.isArray(examsRes.data) ? examsRes.data.length : 0,
@@ -2922,23 +2998,8 @@ export function createApiApp(): express.Express {
       const adminClient = getAdminDbClient(req.auth!);
       const serviceClient = createSupabaseServiceClient();
 
-      let profileRows: ProfileRow[] = [];
-      const profilesRes = await adminClient
-        .from('profiles')
-        .select('id, email, full_name, institution, role, academic_level, created_at')
-        .order('created_at', { ascending: false });
-
-      if (!profilesRes.error && Array.isArray(profilesRes.data)) {
-        profileRows = profilesRes.data as ProfileRow[];
-      } else if (isMissingColumnError(profilesRes.error, 'email')) {
-        const legacyRes = await adminClient
-          .from('profiles')
-          .select('id, full_name, institution, role, academic_level, created_at')
-          .order('created_at', { ascending: false });
-        if (!legacyRes.error && Array.isArray(legacyRes.data)) {
-          profileRows = legacyRes.data as ProfileRow[];
-        }
-      }
+      const profilesResult = await fetchAllProfilesForAdmin(adminClient);
+      const profileRows = profilesResult.rows;
 
       const [progRes, answersRes, examsRes, challengesRes, certsRes] = await Promise.all([
         adminClient.from('student_progress').select('student_id, completed_lessons'),
@@ -2948,13 +3009,13 @@ export function createApiApp(): express.Express {
         adminClient.from('certificates').select('student_id'),
       ]);
 
-      // Optional auth.users email lookup when service role key is present
-      const authEmailMap = new Map<string, string>();
+      // Optional auth.users lookup when service role key is present
+      const authUserMap = new Map<string, User>();
       if (serviceClient) {
         const listRes = await serviceClient.auth.admin.listUsers({ page: 1, perPage: 1000 });
         if (!listRes.error && Array.isArray(listRes.data?.users)) {
           for (const u of listRes.data.users) {
-            if (u.id && u.email) authEmailMap.set(u.id, u.email.toLowerCase());
+            if (u.id) authUserMap.set(u.id, u);
           }
         }
       }
@@ -2982,16 +3043,24 @@ export function createApiApp(): express.Express {
       const challengesMap = countByStudent(!challengesRes.error ? challengesRes.data : []);
       const certsMap = countByStudent(!certsRes.error ? certsRes.data : []);
 
+      const seenIds = new Set<string>();
       const students = profileRows.map((p) => {
-        const email = (p.email || authEmailMap.get(p.id) || '').toLowerCase();
+        seenIds.add(p.id);
+        const authUser = authUserMap.get(p.id);
+        const meta = (authUser?.user_metadata ?? {}) as Record<string, unknown>;
+        const email = (p.email || authUser?.email || '').toLowerCase();
+        const fullName =
+          sanitizeText(p.full_name, 100) ||
+          sanitizeText(meta.full_name, 100) ||
+          (email ? email.split('@')[0] : 'Student');
         return {
           id: p.id,
-          fullName: p.full_name || 'Student',
+          fullName,
           email,
-          institution: p.institution || '',
+          institution: p.institution || sanitizeText(meta.institution, 120) || '',
           role: p.role === 'admin' && resolveRole(email) === 'admin' ? 'admin' : 'student',
-          academicLevel: normalizeAcademicLevel(p.academic_level),
-          createdAt: p.created_at || new Date().toISOString(),
+          academicLevel: normalizeAcademicLevel(p.academic_level ?? meta.academic_level),
+          createdAt: p.created_at || authUser?.created_at || new Date().toISOString(),
           completedLessonsCount: lessonsMap.get(p.id) ?? 0,
           attemptsCount: attemptsMap.get(p.id) ?? 0,
           examsCount: examsMap.get(p.id) ?? 0,
@@ -3000,7 +3069,35 @@ export function createApiApp(): express.Express {
         };
       });
 
-      res.json({ students });
+      // Include any auth.users accounts that do not yet have a public.profiles row
+      for (const [uid, u] of authUserMap.entries()) {
+        if (seenIds.has(uid)) continue;
+        const meta = (u.user_metadata ?? {}) as Record<string, unknown>;
+        const email = (u.email || '').toLowerCase();
+        students.push({
+          id: uid,
+          fullName:
+            sanitizeText(meta.full_name, 100) ||
+            (email ? email.split('@')[0] : 'Student'),
+          email,
+          institution: sanitizeText(meta.institution, 120) || '',
+          role: 'student',
+          academicLevel: normalizeAcademicLevel(meta.academic_level),
+          createdAt: u.created_at || new Date().toISOString(),
+          completedLessonsCount: lessonsMap.get(uid) ?? 0,
+          attemptsCount: attemptsMap.get(uid) ?? 0,
+          examsCount: examsMap.get(uid) ?? 0,
+          challengesCount: challengesMap.get(uid) ?? 0,
+          certificatesCount: certsMap.get(uid) ?? 0,
+        });
+      }
+
+      res.json({
+        students,
+        ...(profilesResult.errorMessage
+          ? { warning: `${profilesResult.errorCode ? `${profilesResult.errorCode}: ` : ''}${profilesResult.errorMessage}` }
+          : {}),
+      });
     }),
   );
 

@@ -104,6 +104,7 @@ export function AdminView({ lang, onContentUpdated }: AdminViewProps) {
   const [scnCorrectOpt, setScnCorrectOpt] = useState('');
   const [scnAltOpt, setScnAltOpt] = useState('');
   const [actionMsg, setActionMsg] = useState<string | null>(null);
+  const [studentsWarning, setStudentsWarning] = useState<string | null>(null);
 
   const loadDashboard = useCallback(async () => {
     const headers = authHeaders();
@@ -139,8 +140,11 @@ export function AdminView({ lang, onContentUpdated }: AdminViewProps) {
         setActivityLog(ov.activityLog);
       }
       if (stRes.ok) {
-        const st = (await stRes.json()) as { students: AdminStudentRow[] };
-        setStudents(st.students);
+        const st = (await stRes.json()) as { students: AdminStudentRow[]; warning?: string };
+        setStudents(st.students ?? []);
+        setStudentsWarning(st.warning ?? null);
+      } else {
+        setStudentsWarning(`HTTP ${stRes.status}`);
       }
       if (ctRes.ok) {
         const ct = (await ctRes.json()) as { certificates: IssuedCertificate[] };
@@ -959,6 +963,11 @@ export function AdminView({ lang, onContentUpdated }: AdminViewProps) {
             <Users className="h-4 w-4 text-[#0D9488]" />
             Registered Accounts ({students.length})
           </h2>
+          {studentsWarning && (
+            <div className="mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-700/50 dark:bg-amber-950/40 dark:text-amber-200">
+              {studentsWarning}
+            </div>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
