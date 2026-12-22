@@ -1,14 +1,27 @@
--- MedDevice Academy — Change Exclusive Authorized Administrator Email
+-- MedDevice Academy — Change Exclusive Authorized Administrator Email (Self-Contained)
 -- New Authorized Administrator Email: youceffares500@gmail.com
 --
 -- SAFETY NOTES:
 -- 1. Does NOT delete any accounts, passwords, courses, or learning progress.
 -- 2. Does NOT create accounts or reset passwords.
--- 3. Safely demotes all other accounts (including the previous admin email) to 'student'
+-- 3. Safely adds public.profiles.email if migration 005 has not been executed yet.
+-- 4. Demotes all other accounts (including the previous admin email) to 'student'
 --    and grants 'admin' strictly to youceffares500@gmail.com if it exists in auth.users.
--- 4. Run AFTER migrations 001 through 005 in the Supabase SQL Editor.
 
 begin;
+
+-- 0. Ensure public.profiles.email exists (safe if already added by migration 005)
+alter table if exists public.profiles
+  add column if not exists email text;
+
+create index if not exists idx_profiles_email_lower
+  on public.profiles (lower(email));
+
+update public.profiles p
+set email = lower(coalesce(u.email, ''))
+from auth.users u
+where u.id = p.id
+  and (p.email is null or p.email = '');
 
 -- 1. Update public.is_admin() to verify BOTH public.profiles.role='admin' AND auth.users.email
 create or replace function public.is_admin()
@@ -75,6 +88,11 @@ begin
 end;
 $$;
 
+drop trigger if exists trg_enforce_exclusive_admin_role on public.profiles;
+create trigger trg_enforce_exclusive_admin_role
+  before insert or update on public.profiles
+  for each row execute function public.enforce_exclusive_admin_role();
+
 -- 3. Update signup provisioning trigger
 create or replace function public.handle_new_auth_user()
 returns trigger
@@ -131,6 +149,11 @@ begin
 end;
 $$;
 
+drop trigger if exists on_auth_user_created_meddevice on auth.users;
+create trigger on_auth_user_created_meddevice
+  after insert on auth.users
+  for each row execute function public.handle_new_auth_user();
+
 -- 4. Update email-change sync trigger
 create or replace function public.sync_profile_email_from_auth()
 returns trigger
@@ -152,6 +175,11 @@ begin
   return new;
 end;
 $$;
+
+drop trigger if exists on_auth_user_email_updated_meddevice on auth.users;
+create trigger on_auth_user_email_updated_meddevice
+  after update of email on auth.users
+  for each row execute function public.sync_profile_email_from_auth();
 
 -- 5. Safe reconciliation of existing accounts (NO deletions, NO password changes)
 -- Demote every account other than youceffares500@gmail.com (including previous admin) to 'student'
