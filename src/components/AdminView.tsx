@@ -961,7 +961,9 @@ export function AdminView({ lang, onContentUpdated }: AdminViewProps) {
         <div className="rounded-2xl border border-[#DDE7F0] bg-white p-5 dark:border-[#1E334D] dark:bg-[#0F1E31]">
           <h2 className="mb-4 flex items-center gap-2 text-sm font-bold text-[#0B2545] dark:text-[#F8FAFC]">
             <Users className="h-4 w-4 text-[#0D9488]" />
-            Registered Accounts ({students.length})
+            <span>
+              Students ({students.filter((s) => s.role !== 'admin').length}) · Registered Accounts ({students.length})
+            </span>
           </h2>
           {studentsWarning && (
             <div className="mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-700/50 dark:bg-amber-950/40 dark:text-amber-200">

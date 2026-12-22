@@ -1919,6 +1919,21 @@ export function createApiApp(): express.Express {
         return;
       }
 
+      // Best-effort sync to auth.users user_metadata so fallback reads stay consistent
+      const metaUpdates: Record<string, unknown> = {
+        ...((ctx.user.user_metadata ?? {}) as Record<string, unknown>),
+      };
+      if (updates.academic_level !== undefined) metaUpdates.academic_level = updates.academic_level;
+      if (updates.institution !== undefined) metaUpdates.institution = updates.institution;
+      const serviceClient = createSupabaseServiceClient();
+      if (serviceClient) {
+        await serviceClient.auth.admin
+          .updateUserById(ctx.userId, { user_metadata: metaUpdates })
+          .catch(() => undefined);
+      } else {
+        await ctx.dbClient.auth.updateUser({ data: metaUpdates }).catch(() => undefined);
+      }
+
       const refreshedRow = await fetchProfileRow(ctx.dbClient, ctx.userId);
       const profile = toStudentProfileFromSources(ctx.user, refreshedRow);
       profile.role = ctx.dbRole;
@@ -2927,20 +2942,41 @@ export function createApiApp(): express.Express {
           adminClient.from('certificates').select('reference'),
         ]);
 
-      const mergedLevels = new Map<string, AcademicLevel>();
-      for (const p of profilesResult.rows) {
-        if (p?.id) mergedLevels.set(p.id, normalizeAcademicLevel(p.academic_level));
-      }
+      const authMetaById = new Map<string, { email: string; meta: Record<string, unknown> }>();
       if (serviceClient) {
         const listRes = await serviceClient.auth.admin.listUsers({ page: 1, perPage: 1000 });
         if (!listRes.error && Array.isArray(listRes.data?.users)) {
           for (const u of listRes.data.users) {
-            if (u.id && !mergedLevels.has(u.id)) {
-              const meta = (u.user_metadata ?? {}) as Record<string, unknown>;
-              mergedLevels.set(u.id, normalizeAcademicLevel(meta.academic_level));
+            if (u.id) {
+              authMetaById.set(u.id, {
+                email: (u.email || '').toLowerCase(),
+                meta: (u.user_metadata ?? {}) as Record<string, unknown>,
+              });
             }
           }
         }
+      }
+
+      const isAdminAccount = (id: string, email: string, role?: string | null): boolean => {
+        if (id === req.auth!.userId) return true;
+        if (role === 'admin' && resolveRole(email) === 'admin') return true;
+        if (resolveRole(email) === 'admin') return true;
+        return false;
+      };
+
+      const mergedLevels = new Map<string, AcademicLevel>();
+      for (const p of profilesResult.rows) {
+        if (!p?.id) continue;
+        const authInfo = authMetaById.get(p.id);
+        const email = (p.email || authInfo?.email || '').toLowerCase();
+        if (isAdminAccount(p.id, email, p.role)) continue;
+        const rawLevel = p.academic_level ?? authInfo?.meta?.academic_level;
+        mergedLevels.set(p.id, normalizeAcademicLevel(rawLevel));
+      }
+      for (const [uid, info] of authMetaById.entries()) {
+        if (mergedLevels.has(uid)) continue;
+        if (isAdminAccount(uid, info.email, null)) continue;
+        mergedLevels.set(uid, normalizeAcademicLevel(info.meta.academic_level));
       }
 
       const answers = !answersRes.error && Array.isArray(answersRes.data) ? answersRes.data : [];
