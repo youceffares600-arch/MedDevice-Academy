@@ -3081,7 +3081,10 @@ export function createApiApp(): express.Express {
             (email ? email.split('@')[0] : 'Student'),
           email,
           institution: sanitizeText(meta.institution, 120) || '',
-          role: 'student',
+          role:
+            uid === req.auth!.userId && req.auth!.dbRole === 'admin' && resolveRole(email) === 'admin'
+              ? 'admin'
+              : 'student',
           academicLevel: normalizeAcademicLevel(meta.academic_level),
           createdAt: u.created_at || new Date().toISOString(),
           completedLessonsCount: lessonsMap.get(uid) ?? 0,
