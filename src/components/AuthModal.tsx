@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { X, Lock, MailCheck, AlertTriangle } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { X, Lock, MailCheck, AlertTriangle, Eye, EyeOff, KeyRound } from 'lucide-react';
 import type { AcademicLevel, Language } from '../types/academy.ts';
 import { ACADEMIC_LEVEL_OPTIONS } from '../data/masterCurriculum.ts';
 import { UI_TEXT, pickText } from '../data/i18n.ts';
@@ -9,6 +9,8 @@ interface AuthModalProps {
   isOpen: boolean;
   lang: Language;
   onClose: () => void;
+  recoveryToken?: string | null;
+  onRecoveryComplete?: () => void;
 }
 
 const NOT_CONFIGURED_TEXT = {
@@ -27,6 +29,78 @@ const CONFIRM_EMAIL_BODY = {
   fr: 'Votre compte a été créé dans Supabase. Ouvrez le lien de confirmation reçu par e-mail avant de vous connecter.',
   ar: 'تم إنشاء حسابك في Supabase. افتح رابط التأكيد المرسل إلى بريدك الإلكتروني قبل تسجيل الدخول.',
   en: 'Your account has been created in Supabase. Please open the confirmation link sent to your email before signing in.',
+};
+
+const FORGOT_LINK_TEXT = {
+  fr: 'Mot de passe oublié ?',
+  ar: 'نسيت كلمة المرور؟',
+  en: 'Forgot password?',
+};
+
+const RESET_TITLE = {
+  fr: 'Réinitialiser le mot de passe',
+  ar: 'إعادة تعيين كلمة المرور',
+  en: 'Reset password',
+};
+
+const RESET_DESC = {
+  fr: 'Saisissez votre e-mail pour recevoir un lien sécurisé de réinitialisation via Supabase.',
+  ar: 'أدخل بريدك الإلكتروني لاستلام رابط آمن لإعادة تعيين كلمة المرور عبر Supabase.',
+  en: 'Enter your email address to receive a secure password reset link via Supabase.',
+};
+
+const RESET_SEND_BTN = {
+  fr: 'Envoyer le lien de réinitialisation',
+  ar: 'إرسال رابط إعادة التعيين',
+  en: 'Send reset link',
+};
+
+const RESET_SENT_MSG = {
+  fr: 'Si un compte existe pour cet e-mail dans Supabase, un lien de réinitialisation a été envoyé.',
+  ar: 'إذا كان هناك حساب مرتبط بهذا البريد في Supabase، فقد تم إرسال رابط إعادة تعيين كلمة المرور.',
+  en: 'If an account exists for this email in Supabase, a password reset link has been sent.',
+};
+
+const SET_NEW_PASSWORD_TITLE = {
+  fr: 'Définir un nouveau mot de passe',
+  ar: 'تعيين كلمة مرور جديدة',
+  en: 'Set a new password',
+};
+
+const SET_NEW_PASSWORD_BTN = {
+  fr: 'Mettre à jour le mot de passe',
+  ar: 'تحديث كلمة المرور',
+  en: 'Update password',
+};
+
+const PASSWORD_UPDATED_MSG = {
+  fr: 'Mot de passe mis à jour avec succès. Vous pouvez maintenant vous connecter.',
+  ar: 'تم تحديث كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.',
+  en: 'Password updated successfully. You can now sign in.',
+};
+
+const RESEND_BTN = {
+  fr: "Renvoyer l'e-mail de confirmation",
+  ar: 'إعادة إرسال رسالة التأكيد',
+  en: 'Resend confirmation email',
+};
+
+const RESEND_SENT_MSG = {
+  fr: "Si ce compte attend une confirmation, un nouvel e-mail de vérification vient d'être envoyé.",
+  ar: 'إذا كان هذا الحساب بانتظار التأكيد، فقد تم إرسال رسالة تحقق جديدة.',
+  en: 'If this account is awaiting confirmation, a new verification email has been sent.',
+};
+
+const BACK_TO_SIGNIN = {
+  fr: 'Retour à la connexion',
+  ar: 'العودة لتسجيل الدخول',
+  en: 'Back to sign in',
+};
+
+const INVALID_HINT = {
+  fr: "Si vous n'avez pas encore créé ce compte dans Supabase, cliquez sur « Inscription ».",
+  ar: 'إذا لم تنشئ هذا الحساب بعد داخل Supabase، اضغط على «إنشاء حساب».',
+  en: "If you haven't created this account in Supabase yet, switch to the Register tab.",
 };
 
 function localizeAuthError(lang: Language, code?: string, fallback?: string): string {
@@ -74,27 +148,110 @@ function localizeAuthError(lang: Language, code?: string, fallback?: string): st
   }
 }
 
-export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
-  const { login, register, authConfigured } = useAuth();
-  const [mode, setMode] = useState<'signin' | 'register'>('signin');
+type ModalMode = 'signin' | 'register' | 'forgot' | 'recovery';
+
+export function AuthModal({
+  isOpen,
+  lang,
+  onClose,
+  recoveryToken = null,
+  onRecoveryComplete,
+}: AuthModalProps) {
+  const {
+    login,
+    register,
+    requestPasswordReset,
+    confirmPasswordReset,
+    resendConfirmation,
+    authConfigured,
+    authProjectHost,
+  } = useAuth();
+  const [mode, setMode] = useState<ModalMode>('signin');
   const [fullName, setFullName] = useState('');
   const [institution, setInstitution] = useState('');
   const [academicLevel, setAcademicLevel] = useState<AcademicLevel>('L1');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [resending, setResending] = useState(false);
+
+  useEffect(() => {
+    if (isOpen && recoveryToken) {
+      setMode('recovery');
+      setError(null);
+      setErrorCode(null);
+      setInfoMessage(null);
+    }
+  }, [isOpen, recoveryToken]);
 
   if (!isOpen) return null;
 
+  const resetFeedback = () => {
+    setError(null);
+    setErrorCode(null);
+    setInfoMessage(null);
+  };
+
+  const handleResend = async (targetEmail: string) => {
+    if (!targetEmail.trim()) return;
+    setResending(true);
+    setError(null);
+    setErrorCode(null);
+    try {
+      const res = await resendConfirmation(targetEmail.trim());
+      if (!res.ok) {
+        setError(localizeAuthError(lang, res.code, res.error));
+        setErrorCode(res.code ?? null);
+        return;
+      }
+      setInfoMessage(pickText(RESEND_SENT_MSG, lang));
+    } finally {
+      setResending(false);
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
+    resetFeedback();
     setConfirmationEmail(null);
     setSubmitting(true);
     try {
       const normalizedEmail = email.trim();
+
+      if (mode === 'forgot') {
+        const res = await requestPasswordReset(normalizedEmail);
+        if (!res.ok) {
+          setError(localizeAuthError(lang, res.code, res.error));
+          setErrorCode(res.code ?? null);
+          return;
+        }
+        setInfoMessage(pickText(RESET_SENT_MSG, lang));
+        return;
+      }
+
+      if (mode === 'recovery') {
+        if (!recoveryToken) {
+          setError('Recovery link expired. Please request a new reset email.');
+          return;
+        }
+        const res = await confirmPasswordReset(recoveryToken, password);
+        if (!res.ok) {
+          setError(localizeAuthError(lang, res.code, res.error));
+          setErrorCode(res.code ?? null);
+          return;
+        }
+        setPassword('');
+        onRecoveryComplete?.();
+        setMode('signin');
+        setInfoMessage(pickText(PASSWORD_UPDATED_MSG, lang));
+        return;
+      }
+
       const result =
         mode === 'signin'
           ? await login(normalizedEmail, password)
@@ -107,6 +264,7 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
             });
       if (!result.ok) {
         setError(localizeAuthError(lang, result.code, result.error));
+        setErrorCode(result.code ?? null);
         return;
       }
       if ('requiresEmailConfirmation' in result && result.requiresEmailConfirmation) {
@@ -148,47 +306,86 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
           </div>
         )}
 
-        {/* Mode segmented control */}
-        <div className="mt-5 grid grid-cols-2 gap-1 rounded-lg bg-[#F1F5F9] dark:bg-[#14263D] p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMode('signin');
-              setError(null);
-            }}
-            className={`rounded-md py-2 text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'signin'
-                ? 'bg-white text-[#0B2545] shadow-xs dark:bg-[#0F1E31] dark:text-[#2DD4BF]'
-                : 'text-[#475569] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]'
-            }`}
-          >
-            {pickText(UI_TEXT.auth.signInTab, lang)}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode('register');
-              setError(null);
-              setConfirmationEmail(null);
-            }}
-            className={`rounded-md py-2 text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'register'
-                ? 'bg-white text-[#0B2545] shadow-xs dark:bg-[#0F1E31] dark:text-[#2DD4BF]'
-                : 'text-[#475569] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]'
-            }`}
-          >
-            {pickText(UI_TEXT.auth.registerTab, lang)}
-          </button>
-        </div>
+        {/* Mode segmented control for signin / register */}
+        {(mode === 'signin' || mode === 'register') && (
+          <div className="mt-5 grid grid-cols-2 gap-1 rounded-lg bg-[#F1F5F9] dark:bg-[#14263D] p-1">
+            <button
+              type="button"
+              onClick={() => {
+                setMode('signin');
+                resetFeedback();
+              }}
+              className={`rounded-md py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'signin'
+                  ? 'bg-white text-[#0B2545] shadow-xs dark:bg-[#0F1E31] dark:text-[#2DD4BF]'
+                  : 'text-[#475569] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]'
+              }`}
+            >
+              {pickText(UI_TEXT.auth.signInTab, lang)}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('register');
+                resetFeedback();
+                setConfirmationEmail(null);
+              }}
+              className={`rounded-md py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'register'
+                  ? 'bg-white text-[#0B2545] shadow-xs dark:bg-[#0F1E31] dark:text-[#2DD4BF]'
+                  : 'text-[#475569] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]'
+              }`}
+            >
+              {pickText(UI_TEXT.auth.registerTab, lang)}
+            </button>
+          </div>
+        )}
+
+        {mode === 'forgot' && (
+          <div className="mt-5 space-y-1">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B2545] dark:text-[#F1F5F9]">
+              <KeyRound className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF]" />
+              <span>{pickText(RESET_TITLE, lang)}</span>
+            </h3>
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+              {pickText(RESET_DESC, lang)}
+            </p>
+          </div>
+        )}
+
+        {mode === 'recovery' && (
+          <div className="mt-5 space-y-1">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B2545] dark:text-[#F1F5F9]">
+              <KeyRound className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF]" />
+              <span>{pickText(SET_NEW_PASSWORD_TITLE, lang)}</span>
+            </h3>
+          </div>
+        )}
 
         {confirmationEmail && (
-          <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2.5 text-xs text-emerald-900 dark:text-emerald-200">
-            <MailCheck className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
-            <div className="space-y-0.5">
-              <p className="font-semibold">{pickText(CONFIRM_EMAIL_TITLE, lang)}</p>
-              <p>{pickText(CONFIRM_EMAIL_BODY, lang)}</p>
-              <p className="font-mono text-[11px] opacity-90">{confirmationEmail}</p>
+          <div className="mt-4 flex flex-col gap-2 rounded-lg border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2.5 text-xs text-emerald-900 dark:text-emerald-200">
+            <div className="flex items-start gap-2.5">
+              <MailCheck className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+              <div className="space-y-0.5">
+                <p className="font-semibold">{pickText(CONFIRM_EMAIL_TITLE, lang)}</p>
+                <p>{pickText(CONFIRM_EMAIL_BODY, lang)}</p>
+                <p className="font-mono text-[11px] opacity-90">{confirmationEmail}</p>
+              </div>
             </div>
+            <button
+              type="button"
+              disabled={resending}
+              onClick={() => void handleResend(confirmationEmail)}
+              className="self-start text-[11px] font-semibold underline hover:opacity-80 disabled:opacity-50 cursor-pointer"
+            >
+              {resending ? '…' : pickText(RESEND_BTN, lang)}
+            </button>
+          </div>
+        )}
+
+        {infoMessage && (
+          <div className="mt-4 rounded-lg border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2 text-xs font-medium text-emerald-900 dark:text-emerald-200">
+            {infoMessage}
           </div>
         )}
 
@@ -237,43 +434,93 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
             </>
           )}
 
-          <div>
-            <label className="block text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1.5">
-              {pickText(UI_TEXT.auth.email, lang)}
-            </label>
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
-            />
-          </div>
+          {mode !== 'recovery' && (
+            <div>
+              <label className="block text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1.5">
+                {pickText(UI_TEXT.auth.email, lang)}
+              </label>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
+              />
+            </div>
+          )}
 
-          <div>
-            <label className="block text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1.5">
-              {pickText(UI_TEXT.auth.password, lang)}
-            </label>
-            <input
-              type="password"
-              required
-              minLength={mode === 'register' ? 8 : 1}
-              autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
-            />
-            {mode === 'register' && (
-              <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                {pickText(UI_TEXT.auth.passwordHint, lang)}
-              </p>
-            )}
-          </div>
+          {mode !== 'forgot' && (
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                  {pickText(UI_TEXT.auth.password, lang)}
+                </label>
+                {mode === 'signin' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('forgot');
+                      resetFeedback();
+                    }}
+                    className="text-[11px] font-semibold text-[#0A5C8A] dark:text-[#2DD4BF] hover:underline cursor-pointer"
+                  >
+                    {pickText(FORGOT_LINK_TEXT, lang)}
+                  </button>
+                )}
+              </div>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  minLength={mode === 'register' || mode === 'recovery' ? 8 : 1}
+                  autoComplete={
+                    mode === 'register' || mode === 'recovery' ? 'new-password' : 'current-password'
+                  }
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 pe-10 text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 end-0 flex items-center px-3 text-[#64748B] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9] cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              {(mode === 'register' || mode === 'recovery') && (
+                <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                  {pickText(UI_TEXT.auth.passwordHint, lang)}
+                </p>
+              )}
+            </div>
+          )}
 
           {error && (
-            <div className="rounded-lg border border-[#FCA5A5] dark:border-rose-500/40 bg-[#FEF2F2] dark:bg-rose-950/50 px-3 py-2 text-xs font-medium text-[#991B1B] dark:text-rose-200">
-              {error}
+            <div className="space-y-1.5 rounded-lg border border-[#FCA5A5] dark:border-rose-500/40 bg-[#FEF2F2] dark:bg-rose-950/50 px-3 py-2 text-xs font-medium text-[#991B1B] dark:text-rose-200">
+              <p>{error}</p>
+              {errorCode === 'INVALID_CREDENTIALS' && (
+                <>
+                  <p className="text-[11px] opacity-90">{pickText(INVALID_HINT, lang)}</p>
+                  {authProjectHost && (
+                    <p className="font-mono text-[10px] opacity-75" dir="ltr">
+                      Supabase: {authProjectHost}
+                    </p>
+                  )}
+                </>
+              )}
+              {errorCode === 'EMAIL_NOT_CONFIRMED' && email.trim() && (
+                <button
+                  type="button"
+                  disabled={resending}
+                  onClick={() => void handleResend(email.trim())}
+                  className="text-[11px] font-semibold underline hover:opacity-80 disabled:opacity-50 cursor-pointer"
+                >
+                  {resending ? '…' : pickText(RESEND_BTN, lang)}
+                </button>
+              )}
             </div>
           )}
 
@@ -286,8 +533,26 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
               ? '…'
               : mode === 'signin'
               ? pickText(UI_TEXT.auth.submitSignIn, lang)
-              : pickText(UI_TEXT.auth.submitRegister, lang)}
+              : mode === 'register'
+              ? pickText(UI_TEXT.auth.submitRegister, lang)
+              : mode === 'forgot'
+              ? pickText(RESET_SEND_BTN, lang)
+              : pickText(SET_NEW_PASSWORD_BTN, lang)}
           </button>
+
+          {(mode === 'forgot' || mode === 'recovery') && (
+            <button
+              type="button"
+              onClick={() => {
+                setMode('signin');
+                resetFeedback();
+                onRecoveryComplete?.();
+              }}
+              className="w-full text-center text-xs font-semibold text-[#64748B] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9] cursor-pointer"
+            >
+              {pickText(BACK_TO_SIGNIN, lang)}
+            </button>
+          )}
         </form>
 
         <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">

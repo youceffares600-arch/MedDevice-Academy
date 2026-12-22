@@ -36,6 +36,7 @@ interface AuthContextValue {
   isAdmin: boolean;
   sessionLoading: boolean;
   authConfigured: boolean | null;
+  authProjectHost: string | null;
   verifyAdminAccess: () => Promise<{ authenticated: boolean; authorized: boolean }>;
   authHeaders: (activeToken?: string | null) => HeadersInit;
   login: (email: string, password: string) => Promise<{ ok: boolean; error?: string; code?: string }>;
@@ -57,6 +58,9 @@ interface AuthContextValue {
     institution?: string;
   }) => Promise<{ ok: boolean; error?: string }>;
   logout: () => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<{ ok: boolean; error?: string; code?: string; message?: string }>;
+  confirmPasswordReset: (accessToken: string, newPassword: string) => Promise<{ ok: boolean; error?: string; code?: string; message?: string }>;
+  resendConfirmation: (email: string) => Promise<{ ok: boolean; error?: string; code?: string; message?: string }>;
   toggleFavorite: (deviceId: string) => Promise<void>;
   recordRecent: (deviceId: string) => Promise<void>;
   toggleComplete: (deviceId: string, completed?: boolean) => Promise<void>;
@@ -117,6 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<StudentProgressState>(EMPTY_PROGRESS);
   const [sessionLoading, setSessionLoading] = useState(true);
   const [authConfigured, setAuthConfigured] = useState<boolean | null>(null);
+  const [authProjectHost, setAuthProjectHost] = useState<string | null>(null);
 
   const authHeaders = useCallback(
     (activeToken?: string | null): HeadersInit => {
@@ -142,11 +147,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
       .then(async (res) => {
         if (!res.ok) return null;
-        return (await res.json()) as { configured?: boolean };
+        return (await res.json()) as { configured?: boolean; projectHost?: string | null };
       })
       .then((data) => {
         if (cancelled || !data) return;
         setAuthConfigured(Boolean(data.configured));
+        setAuthProjectHost(typeof data.projectHost === 'string' ? data.projectHost : null);
       })
       .catch(() => {
         if (!cancelled) setAuthConfigured(null);
@@ -781,6 +787,78 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [authHeaders, isAuthenticated, token],
   );
 
+  const requestPasswordReset = useCallback(
+    async (email: string) => {
+      try {
+        const res = await fetch('/api/auth/forgot-password', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
+          },
+          body: JSON.stringify({ email }),
+        });
+        const data = await safeReadJson<{ ok?: boolean; message?: string; error?: string; code?: string }>(res);
+        if (!res.ok) {
+          return { ok: false, code: data?.code, error: data?.error || 'Unable to send reset email.' };
+        }
+        return { ok: true, message: data?.message };
+      } catch {
+        return { ok: false, error: 'Network error. Please try again.' };
+      }
+    },
+    [safeReadJson],
+  );
+
+  const confirmPasswordReset = useCallback(
+    async (accessToken: string, newPassword: string) => {
+      try {
+        const res = await fetch('/api/auth/reset-password', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
+          },
+          body: JSON.stringify({ accessToken, newPassword }),
+        });
+        const data = await safeReadJson<{ ok?: boolean; message?: string; error?: string; code?: string }>(res);
+        if (!res.ok) {
+          return { ok: false, code: data?.code, error: data?.error || 'Unable to update password.' };
+        }
+        return { ok: true, message: data?.message };
+      } catch {
+        return { ok: false, error: 'Network error. Please try again.' };
+      }
+    },
+    [safeReadJson],
+  );
+
+  const resendConfirmation = useCallback(
+    async (email: string) => {
+      try {
+        const res = await fetch('/api/auth/resend-confirmation', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE,
+          },
+          body: JSON.stringify({ email }),
+        });
+        const data = await safeReadJson<{ ok?: boolean; message?: string; error?: string; code?: string }>(res);
+        if (!res.ok) {
+          return { ok: false, code: data?.code, error: data?.error || 'Unable to resend confirmation email.' };
+        }
+        return { ok: true, message: data?.message };
+      } catch {
+        return { ok: false, error: 'Network error. Please try again.' };
+      }
+    },
+    [safeReadJson],
+  );
+
   const value = useMemo<AuthContextValue>(
     () => ({
       student,
@@ -790,12 +868,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin,
       sessionLoading,
       authConfigured,
+      authProjectHost,
       verifyAdminAccess,
       authHeaders,
       login,
       register,
       updateProfile,
       logout,
+      requestPasswordReset,
+      confirmPasswordReset,
+      resendConfirmation,
       toggleFavorite,
       recordRecent,
       toggleComplete,
@@ -820,12 +902,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin,
       sessionLoading,
       authConfigured,
+      authProjectHost,
       verifyAdminAccess,
       authHeaders,
       login,
       register,
       updateProfile,
       logout,
+      requestPasswordReset,
+      confirmPasswordReset,
+      resendConfirmation,
       toggleFavorite,
       recordRecent,
       toggleComplete,

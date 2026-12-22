@@ -62,6 +62,23 @@ function AcademyShell() {
   );
   const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [recoveryToken, setRecoveryToken] = useState<string | null>(null);
+
+  // Capture Supabase password recovery token from URL hash into React memory, then clear URL
+  useEffect(() => {
+    const rawHash = window.location.hash;
+    if (!rawHash || !rawHash.includes('type=recovery') || !rawHash.includes('access_token=')) {
+      return;
+    }
+    const params = new URLSearchParams(rawHash.replace(/^#/, ''));
+    const token = params.get('access_token');
+    const type = params.get('type');
+    if (type === 'recovery' && token) {
+      setRecoveryToken(token);
+      setAuthModalOpen(true);
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
 
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
   const [customCourses, setCustomCourses] = useState<CustomCourseItem[]>([]);
@@ -339,7 +356,12 @@ function AcademyShell() {
       <AuthModal
         isOpen={authModalOpen}
         lang={lang}
-        onClose={() => setAuthModalOpen(false)}
+        recoveryToken={recoveryToken}
+        onRecoveryComplete={() => setRecoveryToken(null)}
+        onClose={() => {
+          setAuthModalOpen(false);
+          setRecoveryToken(null);
+        }}
       />
     </div>
   );

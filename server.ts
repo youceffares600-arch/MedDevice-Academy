@@ -1329,9 +1329,19 @@ export function createApiApp(): express.Express {
 
   // ---- Supabase Authentication Configuration Status ----
   app.get('/api/auth/config-status', (_req, res) => {
+    const configured = isSupabaseAuthConfigured();
+    let projectHost: string | null = null;
+    if (configured) {
+      try {
+        projectHost = new URL(getSupabaseConfig().url).host;
+      } catch {
+        projectHost = null;
+      }
+    }
     res.json({
-      configured: isSupabaseAuthConfigured(),
+      configured,
       provider: 'supabase',
+      projectHost,
     });
   });
 
@@ -1493,14 +1503,20 @@ export function createApiApp(): express.Express {
       });
 
       if (error) {
+        console.warn('Supabase login rejected:', {
+          code: error.code || null,
+          status: error.status || null,
+          message: error.message || null,
+        });
         const mapped = mapSupabaseAuthError(error, 'login');
         res.status(mapped.status).json({ error: mapped.error, code: mapped.code });
         return;
       }
 
       if (!data.user || !data.session) {
+        console.warn('Supabase login returned no session object.');
         res.status(401).json({
-          code: 'INVALID_CREDENTIALS',
+          code: 'NO_SESSION_RETURNED',
           error: 'Unable to establish an authenticated Supabase session.',
         });
         return;
@@ -1550,6 +1566,213 @@ export function createApiApp(): express.Express {
       }
       clearAuthCookies(req, res);
       res.json({ ok: true });
+    }),
+  );
+
+  const resolveSafeRedirectUrl = (req: Request): string => {
+    const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+    if (appUrl && /^https?:\/\//i.test(appUrl) && !appUrl.includes('MY_APP_URL')) {
+      return appUrl;
+    }
+    const rawHost =
+      (typeof req.headers['x-forwarded-host'] === 'string'
+        ? req.headers['x-forwarded-host'].split(',')[0].trim()
+        : req.headers.host) || '';
+    const proto = isSecureRequest(req) ? 'https' : 'http';
+    const originHeader = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+    if (originHeader && rawHost) {
+      try {
+        const parsed = new URL(originHeader);
+        if (
+          (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+          parsed.host.toLowerCase() === rawHost.toLowerCase()
+        ) {
+          return parsed.origin;
+        }
+      } catch {
+        // Fall through to host header
+      }
+    }
+    if (rawHost && /^[a-z0-9.:-]+$/i.test(rawHost)) {
+      return `${proto}://${rawHost}`;
+    }
+    return '';
+  };
+
+  app.post(
+    '/api/auth/forgot-password',
+    asyncHandler(async (req, res) => {
+      if (!isSupabaseAuthConfigured()) {
+        res.status(503).json({
+          code: 'SUPABASE_NOT_CONFIGURED',
+          error:
+            'Supabase Authentication is not configured on the server. Set SUPABASE_URL and SUPABASE_ANON_KEY (or SUPABASE_PUBLISHABLE_KEY).',
+        });
+        return;
+      }
+
+      const email = sanitizeText(req.body?.email, 160).toLowerCase();
+      if (!isValidEmail(email)) {
+        res.status(400).json({ error: 'Please provide a valid email address.' });
+        return;
+      }
+
+      const supabase = createSupabaseClient();
+      const redirectTo = resolveSafeRedirectUrl(req);
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        email,
+        redirectTo ? { redirectTo } : undefined,
+      );
+
+      if (error) {
+        const code = (error.code || '').toLowerCase();
+        const msg = (error.message || '').toLowerCase();
+        if (
+          code === 'over_email_send_rate_limit' ||
+          code === 'over_request_rate_limit' ||
+          msg.includes('rate limit') ||
+          error.status === 429
+        ) {
+          res.status(429).json({
+            code: 'RATE_LIMITED',
+            error: 'Too many requests. Please wait a few minutes and try again.',
+          });
+          return;
+        }
+        // Do not reveal whether the email exists for non-rate-limit errors
+        console.warn('Supabase resetPasswordForEmail notice:', error.message);
+      }
+
+      res.json({
+        ok: true,
+        message: 'If an account exists for this email, a password reset link has been sent.',
+      });
+    }),
+  );
+
+  app.post(
+    '/api/auth/reset-password',
+    asyncHandler(async (req, res) => {
+      if (!isSupabaseAuthConfigured()) {
+        res.status(503).json({
+          code: 'SUPABASE_NOT_CONFIGURED',
+          error: 'Supabase Authentication is not configured on the server.',
+        });
+        return;
+      }
+
+      const recoveryToken =
+        typeof req.body?.accessToken === 'string' ? req.body.accessToken.trim() : '';
+      const newPassword =
+        typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+
+      if (!recoveryToken || recoveryToken.length < 20) {
+        res.status(400).json({
+          code: 'INVALID_RECOVERY_TOKEN',
+          error: 'Recovery link is invalid or expired. Please request a new password reset email.',
+        });
+        return;
+      }
+
+      if (newPassword.length < 8 || newPassword.length > 128) {
+        res.status(400).json({
+          code: 'WEAK_PASSWORD',
+          error: 'Password must contain at least 8 characters.',
+        });
+        return;
+      }
+
+      const supabase = createSupabaseClient();
+      const { data: userData, error: userErr } = await supabase.auth.getUser(recoveryToken);
+      if (userErr || !userData.user) {
+        res.status(401).json({
+          code: 'INVALID_RECOVERY_TOKEN',
+          error: 'Recovery link is invalid or expired. Please request a new password reset email.',
+        });
+        return;
+      }
+
+      const { url, publicKey } = getSupabaseConfig();
+      const updateRes = await fetch(`${url}/auth/v1/user`, {
+        method: 'PUT',
+        headers: {
+          apikey: publicKey,
+          Authorization: `Bearer ${recoveryToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ password: newPassword }),
+      });
+
+      if (!updateRes.ok) {
+        const errPayload = (await updateRes.json().catch(() => ({}))) as {
+          msg?: string;
+          message?: string;
+          error_code?: string;
+        };
+        res.status(updateRes.status >= 400 && updateRes.status < 500 ? updateRes.status : 502).json({
+          code: (errPayload.error_code || 'RESET_FAILED').toUpperCase(),
+          error:
+            sanitizeText(errPayload.msg || errPayload.message, 220) ||
+            'Unable to update password. Please request a new recovery link.',
+        });
+        return;
+      }
+
+      clearAuthCookies(req, res);
+      res.json({
+        ok: true,
+        message: 'Password updated successfully. You can now sign in with your new password.',
+      });
+    }),
+  );
+
+  app.post(
+    '/api/auth/resend-confirmation',
+    asyncHandler(async (req, res) => {
+      if (!isSupabaseAuthConfigured()) {
+        res.status(503).json({
+          code: 'SUPABASE_NOT_CONFIGURED',
+          error: 'Supabase Authentication is not configured on the server.',
+        });
+        return;
+      }
+
+      const email = sanitizeText(req.body?.email, 160).toLowerCase();
+      if (!isValidEmail(email)) {
+        res.status(400).json({ error: 'Please provide a valid email address.' });
+        return;
+      }
+
+      const supabase = createSupabaseClient();
+      const emailRedirectTo = resolveSafeRedirectUrl(req);
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email,
+        ...(emailRedirectTo ? { options: { emailRedirectTo } } : {}),
+      });
+
+      if (error) {
+        const code = (error.code || '').toLowerCase();
+        const msg = (error.message || '').toLowerCase();
+        if (
+          code === 'over_email_send_rate_limit' ||
+          code === 'over_request_rate_limit' ||
+          msg.includes('rate limit') ||
+          error.status === 429
+        ) {
+          res.status(429).json({
+            code: 'RATE_LIMITED',
+            error: 'Too many requests. Please wait a few minutes and try again.',
+          });
+          return;
+        }
+        console.warn('Supabase resend confirmation notice:', error.message);
+      }
+
+      res.json({
+        ok: true,
+        message: 'If this account is awaiting confirmation, a new verification email has been sent.',
+      });
     }),
   );
 
