@@ -223,18 +223,49 @@ const CHALLENGE_MAX_POINTS: Record<ChallengeId, number> = {
   'biomed-calculations': 160,
 };
 
+function stripWrappingQuotes(value: string): string {
+  const trimmed = value.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+function normalizeSupabaseUrl(raw: string): string {
+  const cleaned = stripWrappingQuotes(raw).replace(/\/+$/, '');
+  if (!cleaned) return '';
+  try {
+    const parsed = new URL(cleaned);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '';
+    }
+    const protocol =
+      parsed.hostname.endsWith('.supabase.co') && parsed.protocol === 'http:'
+        ? 'https:'
+        : parsed.protocol;
+    // Strip accidental subpaths such as /rest/v1, /auth/v1, /storage/v1, /graphql/v1, or query strings
+    return `${protocol}//${parsed.host}`;
+  } catch {
+    return '';
+  }
+}
+
 function getSupabaseConfig(): SupabaseConfig {
-  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '')
-    .trim()
-    .replace(/\/+$/, '');
-  const publicKey = (
+  const url = normalizeSupabaseUrl(
+    process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '',
+  );
+  const publicKey = stripWrappingQuotes(
     process.env.SUPABASE_ANON_KEY ||
-    process.env.SUPABASE_PUBLISHABLE_KEY ||
-    process.env.VITE_SUPABASE_ANON_KEY ||
-    process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-    ''
-  ).trim();
-  const serviceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+      process.env.SUPABASE_PUBLISHABLE_KEY ||
+      process.env.VITE_SUPABASE_ANON_KEY ||
+      process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+      '',
+  );
+  const serviceRoleKey = stripWrappingQuotes(process.env.SUPABASE_SERVICE_ROLE_KEY || '');
   return { url, publicKey, serviceRoleKey };
 }
 
