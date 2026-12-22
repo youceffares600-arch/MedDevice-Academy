@@ -379,6 +379,17 @@ function mapSupabaseAuthError(
 
   if (
     rawCode === 'over_email_send_rate_limit' ||
+    rawMsg.includes('email rate limit')
+  ) {
+    return {
+      status: 429,
+      code: 'EMAIL_RATE_LIMITED',
+      error:
+        'The email verification quota has been temporarily reached. Please try again later or ask the administrator to enable instant signup / custom SMTP.',
+    };
+  }
+
+  if (
     rawCode === 'over_request_rate_limit' ||
     rawMsg.includes('rate limit') ||
     err?.status === 429

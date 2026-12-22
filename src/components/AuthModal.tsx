@@ -126,6 +126,15 @@ function localizeAuthError(lang: Language, code?: string, fallback?: string): st
         },
         lang,
       );
+    case 'EMAIL_RATE_LIMITED':
+      return pickText(
+        {
+          fr: "La limite temporaire d'envoi d'e-mails de confirmation est atteinte. Veuillez réessayer plus tard ou contacter l'administrateur.",
+          ar: 'تم بلوغ الحد المؤقت لإرسال رسائل التأكيد عبر البريد الإلكتروني. يرجى المحاولة لاحقاً أو التواصل مع الإدارة.',
+          en: 'The temporary limit for sending confirmation emails has been reached. Please try again later or contact the administrator.',
+        },
+        lang,
+      );
     case 'RATE_LIMITED':
       return pickText(
         {
@@ -279,7 +288,7 @@ export function AuthModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#0F1E31] p-6 shadow-xl border border-[#DDE7F0] dark:border-[#1E334D] transition-colors duration-200">
+      <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0F1E31] p-6 shadow-xl border border-[#DDE7F0] dark:border-[#1E334D] transition-colors duration-200">
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#DDE7F0] dark:border-[#1E334D]">
           <h2 className="text-lg font-bold text-[#0B2545] dark:text-[#F1F5F9]">{UI_TEXT.brand}</h2>
           <button
