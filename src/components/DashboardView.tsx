@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   FlaskConical,
   Lock,
+  ShieldCheck,
   TrendingDown,
   TrendingUp,
   Trophy,
@@ -53,7 +54,7 @@ export function DashboardView({
   onGoToChallenges,
   onNavigate,
 }: DashboardViewProps) {
-  const { student, isAuthenticated, progress, updateProfile } = useAuth();
+  const { student, isAuthenticated, isAdmin, progress, updateProfile } = useAuth();
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
   const [expandedAttemptId, setExpandedAttemptId] = useState<string | null>(null);
@@ -226,6 +227,16 @@ export function DashboardView({
             <Trophy className="h-3.5 w-3.5 text-[#0A5C8A] dark:text-[#38BDF8]" />
             <span>{pickText(UI_TEXT.nav.challenges, lang)}</span>
           </button>
+          {isAdmin && onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate('admin')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0D9488] bg-[#F0FDFA] dark:bg-[#092429] px-3.5 py-2 text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:bg-[#CCFBF1] dark:hover:bg-[#0E363D] transition-colors cursor-pointer"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>{pickText(UI_TEXT.nav.admin, lang)}</span>
+            </button>
+          )}
         </div>
       </div>
 

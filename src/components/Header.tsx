@@ -220,13 +220,14 @@ export function Header({
               onClick={() => go('admin')}
               title={pickText(UI_TEXT.nav.admin, lang)}
               aria-label={pickText(UI_TEXT.nav.admin, lang)}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition cursor-pointer ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition whitespace-nowrap shrink-0 cursor-pointer ${
                 activeView === 'admin'
                   ? 'border-[#0D9488] bg-[#F0FDFA] text-[#0D9488] dark:bg-[#092429] dark:text-[#2DD4BF]'
-                  : 'border-[#DDE7F0] bg-white text-[#475569] hover:text-[#0B2545] dark:border-[#29415E] dark:bg-[#0F1E31] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9]'
+                  : 'border-[#0D9488]/40 bg-[#F0FDFA]/70 text-[#0D9488] hover:border-[#0D9488] dark:border-[#2DD4BF]/40 dark:bg-[#092429]/70 dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF]'
               }`}
             >
-              <Shield className="h-4 w-4" />
+              <Shield className="h-3.5 w-3.5" />
+              <span>{pickText(UI_TEXT.nav.admin, lang)}</span>
             </button>
           )}
 

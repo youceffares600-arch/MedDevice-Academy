@@ -732,8 +732,19 @@ async function fetchProfileRow(client: SupabaseClient, userId: string): Promise<
     }
   }
 
+  if (fullRes.error.code === '42703' || fullRes.error.code === 'PGRST204') {
+    const minimalRes = await client
+      .from('profiles')
+      .select('id, role')
+      .eq('id', userId)
+      .maybeSingle();
+    if (!minimalRes.error) {
+      return (minimalRes.data as ProfileRow | null) ?? null;
+    }
+  }
+
   if (!isMissingTableError(fullRes.error)) {
-    console.error('Supabase fetchProfileRow error:', fullRes.error.message);
+    console.error('Supabase fetchProfileRow error:', fullRes.error.code || null, fullRes.error.message);
   }
   return null;
 }
