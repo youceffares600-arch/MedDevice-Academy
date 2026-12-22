@@ -25,7 +25,6 @@ import type {
   StudentProgressState,
 } from '../types/academy.ts';
 
-const AUTHORIZED_ADMIN_EMAIL = 'youceffares600@gmail.com';
 const CSRF_HEADER_NAME = 'X-Requested-With';
 const CSRF_HEADER_VALUE = 'MedDeviceAcademy';
 
@@ -36,15 +35,23 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   isAdmin: boolean;
   sessionLoading: boolean;
+  authConfigured: boolean | null;
+  verifyAdminAccess: () => Promise<{ authenticated: boolean; authorized: boolean }>;
   authHeaders: (activeToken?: string | null) => HeadersInit;
-  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string; code?: string }>;
   register: (payload: {
     fullName: string;
     email: string;
     password: string;
     institution?: string;
     academicLevel?: AcademicLevel;
-  }) => Promise<{ ok: boolean; error?: string }>;
+  }) => Promise<{
+    ok: boolean;
+    error?: string;
+    code?: string;
+    requiresEmailConfirmation?: boolean;
+    message?: string;
+  }>;
   updateProfile: (payload: {
     academicLevel?: AcademicLevel;
     institution?: string;
@@ -106,8 +113,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // cross-refresh persistence is handled by the server-issued HttpOnly session cookie.
   const [token, setToken] = useState<string | null>(null);
   const [student, setStudent] = useState<StudentProfile | null>(null);
+  const [serverIsAdmin, setServerIsAdmin] = useState(false);
   const [progress, setProgress] = useState<StudentProgressState>(EMPTY_PROGRESS);
   const [sessionLoading, setSessionLoading] = useState(true);
+  const [authConfigured, setAuthConfigured] = useState<boolean | null>(null);
 
   const authHeaders = useCallback(
     (activeToken?: string | null): HeadersInit => {
@@ -124,23 +133,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [token],
   );
 
-  // Restore verified session from HttpOnly cookie on initial load / page refresh
+  // Check server Supabase Auth configuration status & restore verified session on load
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/auth/me', {
+    fetch('/api/auth/config-status', {
       credentials: 'include',
       headers: { [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE },
     })
       .then(async (res) => {
         if (!res.ok) return null;
+        return (await res.json()) as { configured?: boolean };
+      })
+      .then((data) => {
+        if (cancelled || !data) return;
+        setAuthConfigured(Boolean(data.configured));
+      })
+      .catch(() => {
+        if (!cancelled) setAuthConfigured(null);
+      });
+
+    fetch('/api/auth/me', {
+      credentials: 'include',
+      headers: { [CSRF_HEADER_NAME]: CSRF_HEADER_VALUE },
+    })
+      .then(async (res) => {
+        if (res.status === 503) {
+          if (!cancelled) setAuthConfigured(false);
+          return null;
+        }
+        if (!res.ok) return null;
         return (await res.json()) as {
+          isAdmin?: boolean;
           student?: StudentProfile;
           progress?: StudentProgressState;
         };
       })
       .then((data) => {
         if (cancelled || !data?.student) return;
+        setAuthConfigured(true);
         setStudent(data.student);
+        setServerIsAdmin(Boolean(data.isAdmin === true));
         setProgress({
           ...EMPTY_PROGRESS,
           ...(data.progress ?? {}),
@@ -157,12 +189,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const verifyAdminAccess = useCallback(async () => {
+    try {
+      const res = await fetch('/api/admin/status', {
+        credentials: 'include',
+        headers: authHeaders(token),
+      });
+      if (!res.ok) {
+        setServerIsAdmin(false);
+        return { authenticated: false, authorized: false };
+      }
+      const data = (await res.json()) as {
+        authenticated?: boolean;
+        authorized?: boolean;
+      };
+      const authenticated = Boolean(data.authenticated === true);
+      const authorized = Boolean(authenticated && data.authorized === true);
+      setServerIsAdmin(authorized);
+      return { authenticated, authorized };
+    } catch {
+      setServerIsAdmin(false);
+      return { authenticated: false, authorized: false };
+    }
+  }, [authHeaders, token]);
+
   const isAuthenticated = Boolean(student);
-  const isAdmin = Boolean(
-    student &&
-      student.role === 'admin' &&
-      student.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL,
-  );
+  const isAdmin = Boolean(student && serverIsAdmin);
 
   const safeReadJson = useCallback(async <T,>(res: Response): Promise<T | null> => {
     const contentType = res.headers.get('content-type') || '';
@@ -190,13 +242,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         });
         const data = await safeReadJson<{
           token?: string;
+          isAdmin?: boolean;
           student?: StudentProfile;
           progress?: StudentProgressState;
           error?: string;
+          code?: string;
         }>(res);
+        if (data?.code === 'SUPABASE_NOT_CONFIGURED') {
+          setAuthConfigured(false);
+        }
         if (!res.ok || !data?.student) {
           return {
             ok: false,
+            code: data?.code,
             error:
               data?.error ||
               (data === null
@@ -204,8 +262,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 : 'Unable to sign in.'),
           };
         }
+        setAuthConfigured(true);
         setToken(data.token ?? null);
         setStudent(data.student);
+        setServerIsAdmin(Boolean(data.isAdmin === true));
         setProgress({
           ...EMPTY_PROGRESS,
           ...(data.progress ?? {}),
@@ -237,14 +297,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           body: JSON.stringify(payload),
         });
         const data = await safeReadJson<{
+          ok?: boolean;
           token?: string;
+          isAdmin?: boolean;
           student?: StudentProfile;
           progress?: StudentProgressState;
+          requiresEmailConfirmation?: boolean;
+          message?: string;
           error?: string;
+          code?: string;
         }>(res);
-        if (!res.ok || !data?.student) {
+        if (data?.code === 'SUPABASE_NOT_CONFIGURED') {
+          setAuthConfigured(false);
+        }
+        if (!res.ok) {
           return {
             ok: false,
+            code: data?.code,
             error:
               data?.error ||
               (data === null
@@ -252,13 +321,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 : 'Unable to create account.'),
           };
         }
+        setAuthConfigured(true);
+        if (data?.requiresEmailConfirmation) {
+          setToken(null);
+          setStudent(null);
+          setServerIsAdmin(false);
+          setProgress(EMPTY_PROGRESS);
+          return {
+            ok: true,
+            requiresEmailConfirmation: true,
+            message:
+              data.message ||
+              'Account created! Please check your email inbox to confirm your account before signing in.',
+          };
+        }
+        if (!data?.student) {
+          return {
+            ok: false,
+            error: data?.error || 'Unable to create account.',
+          };
+        }
         setToken(data.token ?? null);
         setStudent(data.student);
+        setServerIsAdmin(Boolean(data.isAdmin === true));
         setProgress({
           ...EMPTY_PROGRESS,
           ...(data.progress ?? {}),
         });
-        return { ok: true };
+        return { ok: true, requiresEmailConfirmation: false };
       } catch {
         return { ok: false, error: 'Network error. Please try again.' };
       }
@@ -308,6 +398,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setToken(null);
       setStudent(null);
+      setServerIsAdmin(false);
       setProgress(EMPTY_PROGRESS);
     }
   }, [authHeaders, token]);
@@ -698,6 +789,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated,
       isAdmin,
       sessionLoading,
+      authConfigured,
+      verifyAdminAccess,
       authHeaders,
       login,
       register,
@@ -726,6 +819,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated,
       isAdmin,
       sessionLoading,
+      authConfigured,
+      verifyAdminAccess,
       authHeaders,
       login,
       register,

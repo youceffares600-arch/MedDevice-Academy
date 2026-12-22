@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { X, Lock } from 'lucide-react';
+import { X, Lock, MailCheck, AlertTriangle } from 'lucide-react';
 import type { AcademicLevel, Language } from '../types/academy.ts';
 import { ACADEMIC_LEVEL_OPTIONS } from '../data/masterCurriculum.ts';
 import { UI_TEXT, pickText } from '../data/i18n.ts';
@@ -11,8 +11,71 @@ interface AuthModalProps {
   onClose: () => void;
 }
 
+const NOT_CONFIGURED_TEXT = {
+  fr: "L'authentification Supabase n'est pas encore configurée sur le serveur (SUPABASE_URL et SUPABASE_ANON_KEY / SUPABASE_PUBLISHABLE_KEY requis).",
+  ar: 'لم يتم إعداد مصادقة Supabase على الخادم بعد (يلزم ضبط SUPABASE_URL و SUPABASE_ANON_KEY أو SUPABASE_PUBLISHABLE_KEY).',
+  en: 'Supabase Authentication is not yet configured on the server (set SUPABASE_URL and SUPABASE_ANON_KEY or SUPABASE_PUBLISHABLE_KEY).',
+};
+
+const CONFIRM_EMAIL_TITLE = {
+  fr: 'Vérifiez votre boîte e-mail',
+  ar: 'تحقق من بريدك الإلكتروني',
+  en: 'Check your email inbox',
+};
+
+const CONFIRM_EMAIL_BODY = {
+  fr: 'Votre compte a été créé dans Supabase. Ouvrez le lien de confirmation reçu par e-mail avant de vous connecter.',
+  ar: 'تم إنشاء حسابك في Supabase. افتح رابط التأكيد المرسل إلى بريدك الإلكتروني قبل تسجيل الدخول.',
+  en: 'Your account has been created in Supabase. Please open the confirmation link sent to your email before signing in.',
+};
+
+function localizeAuthError(lang: Language, code?: string, fallback?: string): string {
+  switch (code) {
+    case 'EMAIL_NOT_CONFIRMED':
+      return pickText(
+        {
+          fr: 'Veuillez confirmer votre adresse e-mail avant de vous connecter. Vérifiez votre boîte de réception (et vos spams).',
+          ar: 'يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول. تحقق من صندوق الوارد والرسائل غير المرغوب فيها.',
+          en: 'Please confirm your email address before signing in. Check your inbox (and spam folder).',
+        },
+        lang,
+      );
+    case 'EMAIL_ALREADY_EXISTS':
+      return pickText(
+        {
+          fr: 'Un compte existe déjà avec cette adresse e-mail. Connectez-vous.',
+          ar: 'يوجد حساب بالفعل بهذا البريد الإلكتروني. يرجى تسجيل الدخول.',
+          en: 'An account with this email already exists. Please sign in instead.',
+        },
+        lang,
+      );
+    case 'INVALID_CREDENTIALS':
+      return pickText(
+        {
+          fr: 'E-mail ou mot de passe incorrect. Vérifiez que votre e-mail est confirmé et que le mot de passe est exact.',
+          ar: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. تأكد من تأكيد بريدك الإلكتروني وصحة كلمة المرور.',
+          en: 'Invalid email or password. Make sure your email is confirmed and your password is correct.',
+        },
+        lang,
+      );
+    case 'RATE_LIMITED':
+      return pickText(
+        {
+          fr: 'Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.',
+          ar: 'محاولات كثيرة جداً. يرجى الانتظار بضع دقائق ثم المحاولة مجدداً.',
+          en: 'Too many authentication attempts. Please wait a few minutes and try again.',
+        },
+        lang,
+      );
+    case 'SUPABASE_NOT_CONFIGURED':
+      return pickText(NOT_CONFIGURED_TEXT, lang);
+    default:
+      return fallback || 'Authentication error.';
+  }
+}
+
 export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
-  const { login, register } = useAuth();
+  const { login, register, authConfigured } = useAuth();
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [fullName, setFullName] = useState('');
   const [institution, setInstitution] = useState('');
@@ -20,6 +83,7 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   if (!isOpen) return null;
@@ -27,20 +91,28 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    setConfirmationEmail(null);
     setSubmitting(true);
     try {
+      const normalizedEmail = email.trim();
       const result =
         mode === 'signin'
-          ? await login(email.trim(), password)
+          ? await login(normalizedEmail, password)
           : await register({
               fullName: fullName.trim(),
               institution: institution.trim(),
               academicLevel,
-              email: email.trim(),
+              email: normalizedEmail,
               password,
             });
       if (!result.ok) {
-        setError(result.error ?? 'Error');
+        setError(localizeAuthError(lang, result.code, result.error));
+        return;
+      }
+      if ('requiresEmailConfirmation' in result && result.requiresEmailConfirmation) {
+        setPassword('');
+        setConfirmationEmail(normalizedEmail);
+        setMode('signin');
         return;
       }
       setPassword('');
@@ -69,6 +141,13 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
           </button>
         </div>
 
+        {authConfigured === false && (
+          <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 px-3 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+            <span>{pickText(NOT_CONFIGURED_TEXT, lang)}</span>
+          </div>
+        )}
+
         {/* Mode segmented control */}
         <div className="mt-5 grid grid-cols-2 gap-1 rounded-lg bg-[#F1F5F9] dark:bg-[#14263D] p-1">
           <button
@@ -90,6 +169,7 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
             onClick={() => {
               setMode('register');
               setError(null);
+              setConfirmationEmail(null);
             }}
             className={`rounded-md py-2 text-xs font-semibold transition-colors cursor-pointer ${
               mode === 'register'
@@ -100,6 +180,17 @@ export function AuthModal({ isOpen, lang, onClose }: AuthModalProps) {
             {pickText(UI_TEXT.auth.registerTab, lang)}
           </button>
         </div>
+
+        {confirmationEmail && (
+          <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2.5 text-xs text-emerald-900 dark:text-emerald-200">
+            <MailCheck className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+            <div className="space-y-0.5">
+              <p className="font-semibold">{pickText(CONFIRM_EMAIL_TITLE, lang)}</p>
+              <p>{pickText(CONFIRM_EMAIL_BODY, lang)}</p>
+              <p className="font-mono text-[11px] opacity-90">{confirmationEmail}</p>
+            </div>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {mode === 'register' && (

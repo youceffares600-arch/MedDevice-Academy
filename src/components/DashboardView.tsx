@@ -175,7 +175,7 @@ export function DashboardView({
           </h1>
           <p className="mt-1 text-sm text-[#475569] dark:text-[#CBD5E1]">
             {isAuthenticated && student
-              ? `${student.fullName}${student.institution ? ` · ${student.institution}` : ''}`
+              ? `${student.fullName} · ${student.email}${student.institution ? ` · ${student.institution}` : ''}`
               : pickText(UI_TEXT.dashboard.subtitle, lang)}
           </p>
         </div>

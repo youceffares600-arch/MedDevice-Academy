@@ -27,6 +27,7 @@ import { TutorView } from './components/TutorView.tsx';
 import { ExamCenterView } from './components/ExamCenterView.tsx';
 import { LibraryView } from './components/LibraryView.tsx';
 import { AdminView } from './components/AdminView.tsx';
+import { AdminRoute } from './components/AdminRoute.tsx';
 
 // Lazy-load the heavy Three.js 3D Laboratory chunk for fast initial page loads
 const Lab3DView = lazy(() =>
@@ -104,27 +105,26 @@ function AcademyShell() {
     }
   }, [lang]);
 
-  // Block direct /admin URL navigation for guests and students once session check finishes
-  useEffect(() => {
-    if (sessionLoading) return;
-    if (activeView === 'admin' && !isAdmin) {
-      if (isAdminUrl()) {
-        window.history.replaceState(null, '', '/');
-      }
-      setActiveView(isAuthenticated ? 'dashboard' : 'catalog');
-    }
-  }, [activeView, isAdmin, isAuthenticated, sessionLoading]);
+  const [adminNotice, setAdminNotice] = useState(false);
+
+  const handleAdminRedirectLogin = useCallback(() => {
+    window.history.replaceState(null, '', '/');
+    setActiveView('catalog');
+    setAuthModalOpen(true);
+  }, []);
+
+  const handleAdminRedirectStudent = useCallback(() => {
+    window.history.replaceState(null, '', '/');
+    setActiveView('dashboard');
+    setAdminNotice(true);
+    window.setTimeout(() => setAdminNotice(false), 4000);
+  }, []);
 
   // Listen to browser back/forward history changes targeting /admin
   useEffect(() => {
     const onPopState = () => {
       if (isAdminUrl()) {
-        if (isAdmin) {
-          setActiveView('admin');
-        } else if (!sessionLoading) {
-          window.history.replaceState(null, '', '/');
-          setActiveView(isAuthenticated ? 'dashboard' : 'catalog');
-        }
+        setActiveView('admin');
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -133,12 +133,25 @@ function AcademyShell() {
       window.removeEventListener('popstate', onPopState);
       window.removeEventListener('hashchange', onPopState);
     };
-  }, [isAdmin, isAuthenticated, sessionLoading]);
+  }, []);
+
+  // Immediately exit /admin view if admin logs out
+  useEffect(() => {
+    if (!sessionLoading && activeView === 'admin' && !isAuthenticated) {
+      if (isAdminUrl()) {
+        window.history.replaceState(null, '', '/');
+      }
+      setActiveView('catalog');
+    }
+  }, [activeView, isAuthenticated, sessionLoading]);
 
   const navigate = (view: AppView) => {
     if (view === 'admin' && !isAdmin) {
-      window.history.replaceState(null, '', '/');
-      setActiveView(isAuthenticated ? 'dashboard' : 'catalog');
+      if (!isAuthenticated) {
+        handleAdminRedirectLogin();
+      } else {
+        handleAdminRedirectStudent();
+      }
       return;
     }
     if (view === 'admin') {
@@ -183,6 +196,17 @@ function AcademyShell() {
       />
 
       <main className="flex-1">
+        {adminNotice && (
+          <div className="mx-auto mt-4 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/50 dark:text-rose-200">
+              {lang === 'fr'
+                ? 'Accès réservé à l’administrateur autorisé.'
+                : lang === 'ar'
+                  ? 'هذا القسم مخصص للمسؤول المعتمد فقط.'
+                  : 'Access restricted to the authorized administrator.'}
+            </div>
+          </div>
+        )}
         {activeView === 'catalog' && (
           <CatalogView
             lang={lang}
@@ -288,11 +312,17 @@ function AcademyShell() {
           />
         )}
 
-        {activeView === 'admin' && isAdmin && (
-          <AdminView
+        {activeView === 'admin' && (
+          <AdminRoute
             lang={lang}
-            onContentUpdated={() => void loadPublicContent()}
-          />
+            onRedirectLogin={handleAdminRedirectLogin}
+            onRedirectStudent={handleAdminRedirectStudent}
+          >
+            <AdminView
+              lang={lang}
+              onContentUpdated={() => void loadPublicContent()}
+            />
+          </AdminRoute>
         )}
       </main>
 
