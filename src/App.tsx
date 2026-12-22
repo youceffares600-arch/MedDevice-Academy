@@ -345,10 +345,16 @@ function AcademyShell() {
 
       <footer className="no-print border-t border-[#DDE7F0] bg-white dark:border-[#1E334D] dark:bg-[#0F1E31] transition-colors duration-200">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-[#64748B] dark:text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>
-            <strong className="text-[#0B2545] dark:text-[#F1F5F9]">{UI_TEXT.brand}</strong> ·{' '}
-            {pickText(UI_TEXT.footer.note, lang)}
-          </p>
+          <div className="flex items-center gap-3">
+            <div className="inline-flex items-center rounded-md bg-white px-1.5 py-0.5 shrink-0 dark:ring-1 dark:ring-white/10">
+              <img
+                src="/assets/aistudio/Logo_MedDevice_Academy_bleu_cyan_8b21aa01.png"
+                alt={UI_TEXT.brand}
+                className="h-8 w-auto object-contain"
+              />
+            </div>
+            <p>{pickText(UI_TEXT.footer.note, lang)}</p>
+          </div>
           <p>© {new Date().getFullYear()} {UI_TEXT.brand}</p>
         </div>
       </footer>

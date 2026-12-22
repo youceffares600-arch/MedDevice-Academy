@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Award,
   CheckCircle2,
   Printer,
   ShieldAlert,
@@ -112,14 +111,14 @@ export function CertificateView({ device, lang, onBack }: CertificateViewProps) 
       <div className="print-card rounded-2xl border-2 border-[#0A5C8A] dark:border-[#2DD4BF]/70 bg-white dark:bg-[#0F1E31] print:bg-white p-8 sm:p-14 text-center shadow-sm transition-colors duration-200">
         <div className="mx-auto max-w-2xl space-y-6 border border-[#DDE7F0] dark:border-[#1E334D] print:border-[#DDE7F0] p-8 sm:p-10 rounded-xl">
           <div className="flex justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F7F6] dark:bg-[#0C2E32] print:bg-[#E6F7F6] text-[#0D9488] dark:text-[#2DD4BF] print:text-[#0D9488]">
-              <Award className="h-8 w-8" />
+            <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2 dark:ring-1 dark:ring-white/10 print:px-0 print:py-0">
+              <img
+                src="/assets/aistudio/Logo_MedDevice_Academy_bleu_cyan_8b21aa01.png"
+                alt={UI_TEXT.brand}
+                className="h-20 sm:h-24 w-auto object-contain"
+              />
             </div>
           </div>
-
-          <p className="text-sm font-bold tracking-wide text-[#0A5C8A] dark:text-[#38BDF8] print:text-[#0A5C8A]">
-            {UI_TEXT.brand}
-          </p>
 
           <h1 className="text-3xl sm:text-4xl font-bold text-[#0B2545] dark:text-[#F1F5F9] print:text-[#0B2545]">
             {pickText(UI_TEXT.certificate.title, lang)}

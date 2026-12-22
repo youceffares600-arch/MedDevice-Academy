@@ -72,9 +72,14 @@ export function Header({
         <button
           type="button"
           onClick={() => go('catalog')}
-          className="text-lg font-bold tracking-tight text-[#0B2545] dark:text-[#F1F5F9] whitespace-nowrap shrink-0 cursor-pointer"
+          aria-label={UI_TEXT.brand}
+          className="flex items-center shrink-0 rounded-lg bg-white px-1.5 py-0.5 dark:ring-1 dark:ring-white/10 transition hover:opacity-95 cursor-pointer"
         >
-          {UI_TEXT.brand}
+          <img
+            src="/assets/aistudio/Logo_MedDevice_Academy_bleu_cyan_8b21aa01.png"
+            alt={UI_TEXT.brand}
+            className="h-10 w-auto object-contain"
+          />
         </button>
 
         {/* Clean single-row desktop nav */}

@@ -290,7 +290,13 @@ export function AuthModal({
     >
       <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0F1E31] p-6 shadow-xl border border-[#DDE7F0] dark:border-[#1E334D] transition-colors duration-200">
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#DDE7F0] dark:border-[#1E334D]">
-          <h2 className="text-lg font-bold text-[#0B2545] dark:text-[#F1F5F9]">{UI_TEXT.brand}</h2>
+          <div className="flex items-center rounded-lg bg-white px-2 py-1 dark:ring-1 dark:ring-white/10">
+            <img
+              src="/assets/aistudio/Logo_MedDevice_Academy_bleu_cyan_8b21aa01.png"
+              alt={UI_TEXT.brand}
+              className="h-10 w-auto object-contain"
+            />
+          </div>
           <button
             type="button"
             onClick={onClose}
