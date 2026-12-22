@@ -1329,19 +1329,9 @@ export function createApiApp(): express.Express {
 
   // ---- Supabase Authentication Configuration Status ----
   app.get('/api/auth/config-status', (_req, res) => {
-    const configured = isSupabaseAuthConfigured();
-    let projectHost: string | null = null;
-    if (configured) {
-      try {
-        projectHost = new URL(getSupabaseConfig().url).host;
-      } catch {
-        projectHost = null;
-      }
-    }
     res.json({
-      configured,
+      configured: isSupabaseAuthConfigured(),
       provider: 'supabase',
-      projectHost,
     });
   });
 

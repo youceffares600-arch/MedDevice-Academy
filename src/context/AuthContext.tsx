@@ -36,7 +36,6 @@ interface AuthContextValue {
   isAdmin: boolean;
   sessionLoading: boolean;
   authConfigured: boolean | null;
-  authProjectHost: string | null;
   verifyAdminAccess: () => Promise<{ authenticated: boolean; authorized: boolean }>;
   authHeaders: (activeToken?: string | null) => HeadersInit;
   login: (email: string, password: string) => Promise<{ ok: boolean; error?: string; code?: string }>;
@@ -121,7 +120,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<StudentProgressState>(EMPTY_PROGRESS);
   const [sessionLoading, setSessionLoading] = useState(true);
   const [authConfigured, setAuthConfigured] = useState<boolean | null>(null);
-  const [authProjectHost, setAuthProjectHost] = useState<string | null>(null);
 
   const authHeaders = useCallback(
     (activeToken?: string | null): HeadersInit => {
@@ -147,12 +145,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
       .then(async (res) => {
         if (!res.ok) return null;
-        return (await res.json()) as { configured?: boolean; projectHost?: string | null };
+        return (await res.json()) as { configured?: boolean };
       })
       .then((data) => {
         if (cancelled || !data) return;
         setAuthConfigured(Boolean(data.configured));
-        setAuthProjectHost(typeof data.projectHost === 'string' ? data.projectHost : null);
       })
       .catch(() => {
         if (!cancelled) setAuthConfigured(null);
@@ -868,7 +865,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin,
       sessionLoading,
       authConfigured,
-      authProjectHost,
       verifyAdminAccess,
       authHeaders,
       login,
@@ -902,7 +898,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin,
       sessionLoading,
       authConfigured,
-      authProjectHost,
       verifyAdminAccess,
       authHeaders,
       login,

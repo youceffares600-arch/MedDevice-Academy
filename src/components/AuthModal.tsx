@@ -97,12 +97,6 @@ const BACK_TO_SIGNIN = {
   en: 'Back to sign in',
 };
 
-const INVALID_HINT = {
-  fr: "Si vous n'avez pas encore créé ce compte dans Supabase, cliquez sur « Inscription ».",
-  ar: 'إذا لم تنشئ هذا الحساب بعد داخل Supabase، اضغط على «إنشاء حساب».',
-  en: "If you haven't created this account in Supabase yet, switch to the Register tab.",
-};
-
 function localizeAuthError(lang: Language, code?: string, fallback?: string): string {
   switch (code) {
     case 'EMAIL_NOT_CONFIRMED':
@@ -164,7 +158,6 @@ export function AuthModal({
     confirmPasswordReset,
     resendConfirmation,
     authConfigured,
-    authProjectHost,
   } = useAuth();
   const [mode, setMode] = useState<ModalMode>('signin');
   const [fullName, setFullName] = useState('');
@@ -441,11 +434,12 @@ export function AuthModal({
               </label>
               <input
                 type="email"
+                dir="ltr"
                 required
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
+                className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 text-left text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
               />
             </div>
           )}
@@ -469,9 +463,10 @@ export function AuthModal({
                   </button>
                 )}
               </div>
-              <div className="relative">
+              <div className="relative" dir="ltr">
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  dir="ltr"
                   required
                   minLength={mode === 'register' || mode === 'recovery' ? 8 : 1}
                   autoComplete={
@@ -479,13 +474,13 @@ export function AuthModal({
                   }
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 pe-10 text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
+                  className="w-full rounded-lg border border-[#CBD5E1] dark:border-[#29415E] bg-white dark:bg-[#081220] px-3.5 py-2.5 pr-10 text-left text-sm text-[#0F1F33] dark:text-[#F1F5F9] focus:border-[#0A5C8A] dark:focus:border-[#2DD4BF]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute inset-y-0 end-0 flex items-center px-3 text-[#64748B] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9] cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-[#64748B] hover:text-[#0B2545] dark:text-[#94A3B8] dark:hover:text-[#F1F5F9] cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -501,16 +496,6 @@ export function AuthModal({
           {error && (
             <div className="space-y-1.5 rounded-lg border border-[#FCA5A5] dark:border-rose-500/40 bg-[#FEF2F2] dark:bg-rose-950/50 px-3 py-2 text-xs font-medium text-[#991B1B] dark:text-rose-200">
               <p>{error}</p>
-              {errorCode === 'INVALID_CREDENTIALS' && (
-                <>
-                  <p className="text-[11px] opacity-90">{pickText(INVALID_HINT, lang)}</p>
-                  {authProjectHost && (
-                    <p className="font-mono text-[10px] opacity-75" dir="ltr">
-                      Supabase: {authProjectHost}
-                    </p>
-                  )}
-                </>
-              )}
               {errorCode === 'EMAIL_NOT_CONFIRMED' && email.trim() && (
                 <button
                   type="button"
